@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trsee voice and UI in use</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1340px; box-sizing: border-box; padding: 64px 72px; background: #F6F4EE; color: #14201A; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #4A5A50">VOICE</span>
+    <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -1px">Talk like a good agronomist: plain, sure, numbers first.</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 18px">Azerbaijani first</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Farmer screens default to Azerbaijani, with Russian and English as options. Admin and investor material can lead in English.</span></div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 18px">The number, then the words</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Lead with the count, the row or the hectares. One short sentence of context, never a paragraph.</span></div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 18px">Farm words, not AI words</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Say bağ, sıra, ağac, meyvə. Avoid "model", "inference", "detection". The camera "counts" and "sees".</span></div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 700; font-size: 18px">Honest about accuracy</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">"Visible fruit" is what we count. Say so, and show confidence ranges instead of promising exact yield.</span></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #2E7D4F">SAY</span>
+      <span style="font-size: 16px; line-height: 1.5">"Sıra 12 hazırdır: 47 ağac, 9 870 alma." · "Row 12 done: 47 trees, 9,870 apples."</span>
+      <span style="font-size: 16px; line-height: 1.5">"GPS zəifdir. Sayım davam edir, xəritə sonra dəqiqləşəcək."</span>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #B3261E">DON'T SAY</span>
+      <span style="font-size: 16px; line-height: 1.5; color: #3B4A41">"AI-powered yield intelligence platform revolutionizing agriculture."</span>
+      <span style="font-size: 16px; line-height: 1.5; color: #3B4A41">"Error 0x3F: inference pipeline stalled."</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; color: #4A5A50">IN USE · direction for the app thread, not final screens</span>
+    <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 24px; align-items: start">
+      <div style="background: #14201A; border-radius: 22px; padding: 14px">
+        <div style="background: #F6F4EE; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="background: #1F5D3A; color: #F6F4EE; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center">
+            <span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 800; font-size: 20px">trsee</span>
+            <span style="font-size: 14px; display: flex; gap: 14px"><span>Alma · Bağ 3</span><span style="color: #CFE3D3">GPS ±1.4 m</span></span>
+          </div>
+          <div style="padding: 20px 22px; display: grid; grid-template-columns: 3fr 2fr; gap: 18px">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 14px; color: #4A5A50">Sıra 12 · ağac</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 20px">B03-R12-T047</span>
+              <span style="font-size: 14px; color: #4A5A50; margin-top: 10px">Bu sırada sayılan meyvə</span>
+              <span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 800; font-size: 72px; line-height: 1; color: #B4520F; font-variant-numeric: tabular-nums">9 870</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div style="background: #FFFFFF; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between"><span style="font-size: 14px">Ağac</span><span style="font-weight: 700">47</span></div>
+              <div style="background: #FFFFFF; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between"><span style="font-size: 14px">Orta / ağac</span><span style="font-weight: 700">210</span></div>
+              <div style="background: #FFFFFF; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between"><span style="font-size: 14px">Sürət</span><span style="font-weight: 700">4.2 km/s</span></div>
+            </div>
+          </div>
+          <div style="padding: 0 22px 20px; display: flex; gap: 12px">
+            <button type="button" style="flex: 1; height: 56px; border: 0; border-radius: 12px; background: #1F5D3A; color: #F6F4EE; font-family: Inter, sans-serif; font-size: 18px; font-weight: 700">Sıranı bitir</button>
+            <button type="button" style="height: 56px; padding: 0 22px; border: 2px solid #1F5D3A; border-radius: 12px; background: transparent; color: #1F5D3A; font-family: Inter, sans-serif; font-size: 18px; font-weight: 700">Fasilə</button>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 600; color: #4A5A50">ADMIN · Farm overview</span>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; border-bottom: 1px solid #EDEAE1; padding-bottom: 8px"><span>Bağ 3 · Alma</span><span style="font-variant-numeric: tabular-nums; font-weight: 600">412 800</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; border-bottom: 1px solid #EDEAE1; padding-bottom: 8px"><span>Bağ 5 · Nar</span><span style="font-variant-numeric: tabular-nums; font-weight: 600">88 140</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Bağ 7 · Xurma</span><span style="font-variant-numeric: tabular-nums; font-weight: 600; color: #4A5A50">skan gözlənilir</span></div>
+        </div>
+        <div style="background: #DDEBD9; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-weight: 700; font-size: 15px; color: #1F5D3A">Sample numbers only</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #1F5D3A">Counts and IDs here show style, not real farm data. Full screens come from the farmer app thread.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

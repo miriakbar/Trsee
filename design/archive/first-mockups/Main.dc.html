@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trsee driver app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5D3A}a:hover{color:#14201A}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #2F6FB0;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#14201A;font-variant-numeric:tabular-nums;display:flex;flex-direction:column">
+
+<header style="height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px">
+<div style="display:flex;align-items:center;gap:8px">
+<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"></rect><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"></circle><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"></circle></svg>
+<span style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.02em">trsee</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid #E4E2DA;font-size:12px;font-weight:600"><span style="width:7px;height:7px;border-radius:4px;background:#2E7D4F"></span><span style="font-family:'IBM Plex Mono',monospace">TR-A01</span></div>
+</header>
+
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+<main style="flex:1;display:flex;flex-direction:column;padding:4px 20px 24px">
+<div style="font-size:15px;color:#5D6660">Good morning, Rashad</div>
+<h1 style="margin:2px 0 18px;font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.015em;line-height:1.15">Ready to scan</h1>
+
+<section style="background:#fff;border:1px solid #E4E2DA;border-radius:16px;overflow:hidden">
+<svg width="348" height="132" viewBox="0 0 348 132" role="img" aria-label="Map of Block 3 with your tractor at the start of row 1" style="display:block;background:#3A4634">
+<g transform="rotate(-7 174 66)">
+<rect x="34" y="14" width="280" height="104" fill="#26311F" fill-opacity=".6"></rect>
+<sc-for list="{{rowsIdle}}" as="r" hint-placeholder-count="12"><line x1="42" x2="306" y1="{{r.y}}" y2="{{r.y}}" stroke="#DAD6C8" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 6"></line></sc-for>
+</g>
+<circle cx="40" cy="28" r="9" fill="#2F6FB0" fill-opacity=".3"></circle><circle cx="40" cy="28" r="5" fill="#2F6FB0" stroke="#fff" stroke-width="2"></circle>
+</svg>
+<div style="padding:14px 16px 16px">
+<div style="font-size:12px;font-weight:600;color:#5D6660">Found by GPS</div>
+<div style="font-size:20px;font-weight:700;margin-top:2px">Block 3 · Golden Delicious</div>
+<div style="font-size:14px;color:#5D6660;margin-top:2px">Quba Apple Farm · 24 rows · 4.5 ha</div>
+</div>
+</section>
+<button style="align-self:flex-start;border:0;background:none;padding:10px 2px;font-size:14px;font-weight:600;color:#1F5D3A">Not this block?</button>
+
+<ul style="list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column">
+<li style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #E4E2DA"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#DDEBD9"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#2E7D4F" stroke-width="2"></path></svg><span style="flex:1;font-size:15px">Camera</span><span style="font-size:14px;color:#5D6660">Clean, ready</span></li>
+<li style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #E4E2DA"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#DDEBD9"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#2E7D4F" stroke-width="2"></path></svg><span style="flex:1;font-size:15px">GPS</span><span style="font-size:14px;color:#5D6660">Good, ±1.2 m</span></li>
+<li style="display:flex;align-items:center;gap:12px;padding:12px 0"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#DDEBD9"></circle><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#2E7D4F" stroke-width="2"></path></svg><span style="flex:1;font-size:15px">Storage</span><span style="font-size:14px;color:#5D6660">31 h of scanning left</span></li>
+</ul>
+
+<div style="flex:1"></div>
+<button onClick="{{start}}" style="height:64px;border:0;border-radius:16px;background:#1F5D3A;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5l11 6.5-11 6.5z" fill="#fff"></path></svg>Start scan</button>
+<div style="text-align:center;font-size:13px;color:#5D6660;margin-top:10px">Drive at 3–5 km/h. Rows are counted on their own.</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isScanning}}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;display:flex;flex-direction:column;padding:4px 20px 24px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#B3261E"><span style="width:10px;height:10px;border-radius:5px;background:#B3261E;box-shadow:0 0 0 4px rgba(179,38,30,.18)"></span>Scanning</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600">01:12:40</div>
+</div>
+
+<div style="margin-top:22px">
+<div style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:72px;line-height:1;letter-spacing:-.03em">1,284</div>
+<div style="font-size:17px;color:#5D6660;margin-top:6px">trees counted</div>
+</div>
+
+<section style="margin-top:22px;background:#fff;border:1px solid #E4E2DA;border-radius:16px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 10px"><span style="font-size:16px;font-weight:600">Block 3</span><span style="font-size:14px;color:#5D6660">Row 15 of 24</span></div>
+<svg width="348" height="132" viewBox="0 0 348 132" role="img" aria-label="Block 3 coverage: 14 rows done, row 15 in progress" style="display:block;background:#3A4634">
+<g transform="rotate(-7 174 66)">
+<rect x="34" y="14" width="280" height="104" fill="#26311F" fill-opacity=".6"></rect>
+<sc-for list="{{rowsLive}}" as="r" hint-placeholder-count="12"><line x1="42" x2="{{r.x2}}" y1="{{r.y}}" y2="{{r.y}}" stroke="{{r.c}}" stroke-opacity="{{r.o}}" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 6"></line></sc-for>
+</g>
+</svg>
+<div style="display:flex;gap:16px;padding:10px 16px 12px;font-size:12px;color:#5D6660"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#7FC48F"></span>Done</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#E36F1E"></span>Now</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#B9B5A8"></span>To do</span></div>
+</section>
+
+<section style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="background:#fff;border:1px solid #E4E2DA;border-radius:14px;padding:12px 14px"><div style="font-size:12px;color:#5D6660">Speed</div><div style="font-size:20px;font-weight:700;margin-top:2px">4.2 <span style="font-size:13px;font-weight:500;color:#5D6660">km/h</span></div><div style="font-size:12px;font-weight:600;color:#2E7D4F;margin-top:2px">Good</div></div>
+<div style="background:#fff;border:1px solid #E4E2DA;border-radius:14px;padding:12px 14px"><div style="font-size:12px;color:#5D6660">Camera and GPS</div><div style="font-size:20px;font-weight:700;margin-top:2px">OK</div><div style="font-size:12px;color:#5D6660;margin-top:2px">±1.2 m</div></div>
+</section>
+
+<div style="flex:1"></div>
+<button onClick="{{askEnd}}" style="height:64px;border:2px solid #14201A;border-radius:16px;background:#fff;color:#14201A;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="#14201A"></rect></svg>End scan</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;display:flex;flex-direction:column;padding:28px 20px 24px">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#DDEBD9"></circle><path d="M17 29l7.5 7.5L40 21" fill="none" stroke="#1F5D3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<h1 style="margin:18px 0 4px;font-family:'Inter Tight',Inter,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.015em">Scan saved</h1>
+<div style="font-size:15px;color:#5D6660">Block 3 · Golden Delicious</div>
+
+<dl style="margin:24px 0 0;display:grid;grid-template-columns:1fr auto;row-gap:0;font-size:16px">
+<dt style="padding:13px 0;border-bottom:1px solid #E4E2DA;color:#5D6660">Trees counted</dt><dd style="margin:0;padding:13px 0;border-bottom:1px solid #E4E2DA;font-weight:600;text-align:right">1,284</dd>
+<dt style="padding:13px 0;border-bottom:1px solid #E4E2DA;color:#5D6660">Rows covered</dt><dd style="margin:0;padding:13px 0;border-bottom:1px solid #E4E2DA;font-weight:600;text-align:right">14 of 24</dd>
+<dt style="padding:13px 0;border-bottom:1px solid #E4E2DA;color:#5D6660">Time</dt><dd style="margin:0;padding:13px 0;border-bottom:1px solid #E4E2DA;font-weight:600;text-align:right">1 h 13 min</dd>
+<dt style="padding:13px 0;color:#5D6660">Area</dt><dd style="margin:0;padding:13px 0;font-weight:600;text-align:right">2.6 ha</dd>
+</dl>
+
+<section style="margin-top:18px;background:#fff;border:1px solid #E4E2DA;border-radius:14px;padding:14px 16px">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="font-weight:600">Sending to the farm map</span><span style="color:#5D6660">62%</span></div>
+<div style="height:6px;border-radius:3px;background:#EEECE5;margin-top:10px;overflow:hidden"><div style="width:62%;height:6px;background:#1F5D3A"></div></div>
+<div style="font-size:13px;color:#5D6660;margin-top:10px;line-height:1.45">No signal? It sends when the tractor is back in range. You can switch off the engine.</div>
+</section>
+
+<div style="flex:1"></div>
+<button onClick="{{reset}}" style="height:64px;border:0;border-radius:16px;background:#1F5D3A;color:#fff;font-size:19px;font-weight:700">Done</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(20,32,26,.45);display:flex;flex-direction:column;justify-content:flex-end">
+<div role="dialog" aria-modal="true" aria-labelledby="end-title" style="background:#fff;border-radius:20px 20px 0 0;padding:12px 20px 24px">
+<div style="width:36px;height:4px;border-radius:2px;background:#D6D3C8;margin:0 auto 18px"></div>
+<h2 id="end-title" style="margin:0;font-size:22px;font-weight:700">End the scan?</h2>
+<p style="margin:8px 0 20px;font-size:15px;line-height:1.5;color:#5D6660">Trsee saves what is scanned so far: 1,284 trees, rows 1–14. Next time it picks up at row 15.</p>
+<button onClick="{{endNow}}" style="width:100%;height:60px;border:0;border-radius:14px;background:#14201A;color:#fff;font-size:18px;font-weight:700">End scan</button>
+<button onClick="{{keep}}" style="width:100%;height:56px;margin-top:8px;border:0;border-radius:14px;background:#F1EFE8;color:#14201A;font-size:17px;font-weight:600">Keep scanning</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { screen: 'ready' }; }
+  renderVals() {
+    const sc = this.state.screen;
+    const ys = Array.from({ length: 24 }, (_, i) => 20 + i * 4.1);
+    return {
+      isReady: sc === 'ready', isScanning: sc === 'scanning' || sc === 'confirm', isConfirm: sc === 'confirm', isDone: sc === 'done',
+      start: () => this.setState({ screen: 'scanning' }),
+      askEnd: () => this.setState({ screen: 'confirm' }),
+      keep: () => this.setState({ screen: 'scanning' }),
+      endNow: () => this.setState({ screen: 'done' }),
+      reset: () => this.setState({ screen: 'ready' }),
+      rowsIdle: ys.map((y) => ({ y })),
+      rowsLive: ys.map((y, i) => ({ y, x2: i === 14 ? 196 : 306, c: i < 14 ? '#7FC48F' : i === 14 ? '#E36F1E' : '#B9B5A8', o: i < 14 ? 1 : i === 14 ? 1 : 0.5 }))
+    };
+  }
+}
+</script>
+</body>
+</html>

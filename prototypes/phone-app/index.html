@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trsee app prototype</title>
+<meta name="claude:search" content="A clickable phone app prototype for an orchard tree and fruit counting service. You sign in, follow a short tour, browse a satellite map where every tree can be tapped to see its photo with detected fruit, open block reports, and run a tractor scan from start to end. Looks like a shipped mobile app in green and orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident field tool. IDEA: the orchard seen from above, every tree a point you can open.
+   PICTURE: the satellite map itself. COLOUR: Orchard green, Persimmon accent, Chalk ground, Soil ink.
+   TYPE: Inter Tight for numbers and titles, Inter for UI, Plex Mono for tree IDs. LAYOUT: one phone app, tab bar, sheets. */
+:root{--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--p:#E36F1E;--pd:#B4520F;--ink:#14201A;--mut:#5D6660;--line:#E6E3DA;--bg:#F6F4EE;--card:#fff;--err:#B3261E;--blue:#2F6FB0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#DCD8CC;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:48px;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.side{max-width:260px;color:#3c443e;font-size:14px}.side b{display:block;font:700 22px/1.2 'Inter Tight',Inter;color:var(--ink);margin-bottom:8px}
+.side button{margin-top:16px;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
+#dev{width:390px;height:844px;border-radius:44px;background:#0d120f;padding:10px;box-shadow:0 30px 80px rgba(20,32,26,.35);flex:none}
+#app{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg)}
+@media(max-width:640px){body{display:block;background:var(--bg)}.side{display:none}#dev{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}#app{border-radius:0}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}.scr.on{display:flex}
+.h1{font:700 28px/1.12 'Inter Tight',Inter;letter-spacing:-.02em;margin:0}
+.mut{color:var(--mut)}.mono{font-family:'IBM Plex Mono',monospace}
+.btn{height:56px;border-radius:16px;background:var(--g);color:#fff;font-weight:700;font-size:17px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn.dark{background:var(--ink)}.btn.ghost{background:#EFECE4;color:var(--ink)}.btn.line{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+/* sign in */
+#signin{background:var(--g);color:#fff;padding:0 28px 36px}
+#signin .hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 30px 'Inter Tight';letter-spacing:-.03em}
+.field{background:#fff;color:var(--ink);border-radius:16px;height:56px;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:17px}
+.field input{border:0;outline:0;font:inherit;flex:1;background:transparent}
+.otp{display:flex;gap:10px;margin:20px 0}.otp span{flex:1;height:64px;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 26px 'Inter Tight'}
+/* shell */
+.top{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between}
+.av{width:40px;height:40px;border-radius:20px;background:var(--leaf);color:var(--g);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.view{flex:1;overflow-y:auto;display:none;padding-bottom:96px}.view.on{display:block}
+#v-map{padding:0;overflow:hidden;position:relative}
+nav.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 22px;z-index:5}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#8A918B}
+nav.tabs button.on{color:var(--g)}
+nav.tabs svg{width:24px;height:24px}
+.card{background:var(--card);border-radius:20px;margin:0 16px 12px;padding:16px;box-shadow:0 1px 2px rgba(31,93,58,.06),0 4px 16px rgba(31,93,58,.05)}
+#v-scan.on{display:flex;flex-direction:column}
+.dock{margin-top:auto;padding:16px 16px 8px}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.glow{position:relative}.glow:before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(rgba(46,125,79,.28),transparent 70%);z-index:-1}
+.rise{animation:rise .5s .15s ease-out both}@keyframes rise{from{transform:translateY(10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.big{font:800 44px/1 'Inter Tight';letter-spacing:-.03em}
+.row{display:flex;align-items:center;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--leaf);color:var(--g);font-size:12px;font-weight:600}
+.chip.warn{background:#FBE7D7;color:var(--pd)}
+.list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.list button:first-child{border-top:0}
+.dot{width:10px;height:10px;border-radius:5px;flex:none}
+.sec{font:600 13px Inter;color:var(--mut);margin:20px 20px 10px}
+.thumb{width:64px;height:64px;border-radius:12px;flex:none;display:block}
+/* map */
+#mapc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mtop{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:8px;z-index:2}
+.seg{display:flex;background:rgba(255,255,255,.95);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.seg button{height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.fab{position:absolute;right:12px;width:44px;height:44px;border-radius:22px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:2;font-size:20px}
+.legend{position:absolute;left:12px;bottom:100px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--mut);box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.ramp{display:flex;width:150px;height:6px;border-radius:3px;overflow:hidden;margin:4px 0 2px}.ramp i{flex:1}
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(10,16,12,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:88%;overflow-y:auto;padding:10px 20px 28px}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#D8D4C8;margin:0 auto 14px}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:#3a4a34}
+.photo canvas{display:block;width:100%;height:auto}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kv div{background:var(--bg);border-radius:14px;padding:10px 12px}.kv b{display:block;font:700 20px 'Inter Tight'}.kv span{font-size:12px;color:var(--mut)}
+.spark{display:flex;align-items:flex-end;gap:6px;height:56px}.spark div{flex:1;border-radius:6px 6px 2px 2px;background:var(--leaf);position:relative}
+.spark div.cur{background:var(--g)}.spark small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+/* photo viewer */
+#viewer{position:absolute;inset:0;background:#000;z-index:30;display:none;flex-direction:column;color:#fff}
+#viewer.on{display:flex}
+#viewer canvas{width:100%;height:auto;display:block;margin:auto 0}
+.vbar{display:flex;align-items:center;justify-content:space-between;padding:16px 16px}
+.vbar .seg{background:rgba(255,255,255,.14);box-shadow:none}.vbar .seg button{color:#ddd}.vbar .seg button.on{background:#fff;color:#000}
+.tog{display:flex;align-items:center;gap:10px;font-size:14px}
+.sw{width:46px;height:28px;border-radius:14px;background:#555;position:relative;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .2s}
+.sw.on{background:var(--g2)}.sw.on::after{left:21px}
+/* block detail */
+#blk{background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex}
+#blk.on{transform:none}
+.bars .r{display:flex;align-items:center;gap:10px;font-size:12px;height:18px;margin:3px 0;width:100%}
+.bars .r span:first-child{width:22px;color:var(--mut);text-align:right}
+.bars .r i{display:block;height:10px;border-radius:5px;background:#8FBF98}
+.bars .r.low i{background:var(--p)}.bars .r b{font-weight:600;width:30px}
+/* scan */
+.pulse{width:12px;height:12px;border-radius:6px;background:var(--err);box-shadow:0 0 0 0 rgba(179,38,30,.5);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+.check{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.check:first-child{border-top:0}
+.ok{width:24px;height:24px;border-radius:12px;background:var(--leaf);display:flex;align-items:center;justify-content:center;flex:none}
+.prog{height:6px;border-radius:3px;background:#EEECE5;overflow:hidden}.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+/* tour */
+#tour{position:absolute;inset:0;z-index:40;display:none}
+#tour.on{display:block}
+#hole{position:absolute;border-radius:18px;box-shadow:0 0 0 2000px rgba(10,16,12,.62);transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tip{position:absolute;left:16px;right:16px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.3);transition:top .3s}
+#tip h3{margin:0 0 6px;font:700 19px 'Inter Tight'}
+#tip p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:#D8D4C8}.dots i.on{background:var(--g);width:18px}
+.toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:50;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="side"><b>Trsee</b>A working prototype of the farmer app. Sign in, follow the tour, tap any tree on the map.<br><br><span class="mut">Sample farm and numbers. Tree photos are real frames from your pilot scans. The satellite map is drawn.</span><br><button id="restart">Restart demo</button></div>
+<div id="dev"><div id="app">
+
+<section class="scr on" id="signin">
+ <div class="hero">
+  <div class="logo"><svg width="44" height="44" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#fff"/><circle cx="13" cy="11" r="6" fill="none" stroke="#1F5D3A" stroke-width="2"/><path d="M13 17v5" stroke="#1F5D3A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
+  <div style="font:600 24px/1.25 'Inter Tight';max-width:290px">Know every tree. Count every fruit.</div>
+ </div>
+ <label for="phone" style="font-size:13px;opacity:.85;margin-bottom:8px">Phone number</label>
+ <div class="field"><span class="mut">+994</span><input id="phone" inputmode="tel" value="50 123 45 67" aria-label="Phone number"></div>
+ <button class="btn" id="toOtp" style="background:#fff;color:var(--g);margin-top:12px">Continue</button>
+</section>
+
+<section class="scr" id="otp" style="padding:24px 24px 32px">
+ <button aria-label="Back" id="otpBack" style="width:44px;height:44px;margin-left:-10px;font-size:22px">←</button>
+ <h1 class="h1" style="margin-top:20px">Enter the code</h1>
+ <div class="mut" style="margin-top:6px">Sent by SMS to +994 50 123 45 67</div>
+ <div class="otp" aria-label="Code"><span></span><span></span><span></span><span></span></div>
+ <div class="mut" style="font-size:13px">Filling in the demo code…</div>
+</section>
+
+<section class="scr" id="main">
+ <div class="view on" id="v-home">
+  <div class="top"><div><div class="mut" style="font-size:13px">Quba Apple Farm</div><div class="h1" style="font-size:24px">Good morning, Leyla</div></div><button class="av" id="openProfile" aria-label="Profile">LH</button></div>
+  <div class="card" id="harvestCard" style="margin-top:6px">
+   <div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px">Expected harvest</span><span class="chip">Scanned 3 Oct</span></div>
+   <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big" id="hTons">412</span><span style="font:600 18px 'Inter Tight'">tonnes</span></div>
+   <div class="mut" style="font-size:13px;margin-top:4px" id="hRange">378–446 t · 28.4 ha · 6 blocks</div>
+   <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px" id="hBar"></div>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden"><button id="latest" style="display:block;width:100%;text-align:left"><img src="img/big.jpg" alt="Latest scan photo with detected apples" style="width:100%;aspect-ratio:16/8;object-fit:cover;display:block"><div class="row" style="padding:12px 16px;justify-content:space-between"><span><b style="font-weight:600">Latest scan · Block 3</b><br><span class="mut" style="font-size:13px" id="latestSub"></span></span><span class="mut">›</span></div></button></div>
+  <div class="sec">Needs a look</div>
+  <div class="card list" id="alerts" style="padding:6px 18px"></div>
+  <div class="sec">Blocks</div>
+  <div class="card list" id="homeBlocks" style="padding:6px 18px"></div>
+ </div>
+
+ <div class="view" id="v-map">
+  <canvas id="mapc" aria-label="Satellite map of the farm. Tap a tree to open it."></canvas>
+  <div class="mtop"><div class="seg" role="tablist" aria-label="Layer"><button class="on" data-layer="fruit">Fruit</button><button data-layer="missing">Missing</button><button data-layer="none">Plain</button></div></div>
+  <button class="fab" style="top:66px" id="zin" aria-label="Zoom in">+</button>
+  <button class="fab" style="top:116px" id="zout" aria-label="Zoom out">−</button>
+  <button class="fab" style="top:166px" id="zfit" aria-label="Show whole farm"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="#14201A" stroke-width="2"/></svg></button>
+  <div class="legend" id="legend"></div>
+ </div>
+
+ <div class="view" id="v-blocks">
+  <div class="top"><h1 class="h1">Blocks</h1></div>
+  <div id="blockList"></div>
+ </div>
+
+ <div class="view" id="v-scan"></div>
+
+ <nav class="tabs" aria-label="Main">
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</button>
+  <button data-tab="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Blocks</button>
+  <button data-tab="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Scan</button>
+ </nav>
+</section>
+
+<section class="scr" id="blk"></section>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="treeSheet" role="dialog" aria-label="Tree"></div>
+<div class="sheet" id="profile" role="dialog" aria-label="Profile">
+ <div class="grab"></div>
+ <div class="row"><div class="av" style="width:56px;height:56px;border-radius:28px;font-size:18px">LH</div><div><b style="font-size:17px">Leyla Hasanova</b><div class="mut" style="font-size:13px">Owner · Quba Apple Farm</div></div></div>
+ <div class="list" style="margin-top:16px">
+  <button id="replayTour"><span style="flex:1">Show the tour again</span><span class="mut">›</span></button>
+  <button><span style="flex:1">Language</span><span class="mut">Azərbaycan ›</span></button>
+  <button><span style="flex:1">Fruit weight for harvest estimate</span><span class="mut">200 g ›</span></button>
+  <button id="signOut"><span style="flex:1;color:var(--err)">Sign out</span></button>
+ </div>
+</div>
+
+<div id="viewer" role="dialog" aria-label="Tree photo">
+ <div class="vbar"><button id="vClose" aria-label="Close" style="width:44px;height:44px;font-size:22px">✕</button><span class="mono" id="vId"></span><span style="width:44px"></span></div>
+ <img id="vImg" alt="" style="width:100%;height:auto;display:block;margin:auto 0">
+ <div class="vbar" style="padding-bottom:28px"><div class="seg" id="vFace" style="margin:0 auto"><button class="on" data-f="0">Close-up</button><button data-f="1">Full frame</button></div></div>
+ <div style="text-align:center;padding:0 0 22px;font-size:13px;color:#bbb" id="vCount"></div>
+</div>
+
+<div id="tour" aria-live="polite"><div id="hole"></div><div id="tip"><h3 id="tT"></h3><p id="tP"></p><div class="row" style="justify-content:space-between"><div class="dots" id="tD"></div><div class="row" style="gap:8px"><button id="tSkip" class="mut" style="height:40px;padding:0 10px;font-weight:600">Skip</button><button id="tNext" style="height:40px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;font-weight:700">Next</button></div></div></div></div>
+<div class="toast" id="toast"></div>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app');
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const fmt=n=>n.toLocaleString('en-US');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* ---------- data: 6 blocks, every tree ---------- */
+const SP=1.6, RS=4.2; // tree spacing in row, row spacing (m)
+const BL=[
+ {n:1,v:'Golden Delicious',x:20,y:20,rows:24,len:82,base:151,weak:[]},
+ {n:2,v:'Red Delicious',x:140,y:26,rows:23,len:80,base:132,weak:[]},
+ {n:3,v:'Golden Delicious',x:20,y:140,rows:24,len:80,base:147,weak:[4,17]},
+ {n:4,v:'Gala',x:140,y:144,rows:24,len:79,base:120,weak:[18,19,20,21,22,23,24]},
+ {n:5,v:'Fuji',x:20,y:258,rows:23,len:78,base:165,weak:[]},
+ {n:6,v:'Gala',x:140,y:262,rows:24,len:76,base:131,weak:[]}];
+const W=270,H=370; // farm extent in m
+const trees=[];
+BL.forEach(b=>{const r=rng(b.n*99);b.trees=[];b.miss=0;b.fruit=0;b.w=(b.rows-1)*RS+6;
+ for(let i=0;i<b.rows;i++){const rowW=b.weak.includes(i+1)?0.64:1;
+  for(let j=0;j*SP<b.len;j++){
+   const t={b:b.n,row:i+1,k:j+1,x:b.x+3+i*RS,y:b.y+3+j*SP+(r()-.5)*.25};
+   t.miss=r()<0.016;
+   const f=Math.max(18,Math.round(b.base*rowW*(1+0.09*Math.sin(i*.55+b.n)+0.08*Math.sin(j*.13+b.n*2)+(r()-.5)*0.16)));
+   t.f=t.miss?0:f;t.w=Math.round(t.f*(.5+(r()-.5)*.12));t.e=t.f-t.w+Math.round(t.f*.06);
+   t.july=Math.round(t.f*(1.32+r()*.2));t.h=+(2.9+r()*.8).toFixed(1);t.cw=+(1.6+r()*.6).toFixed(1);
+   t.id=`B${String(b.n).padStart(2,'0')}-R${String(i+1).padStart(2,'0')}-T${String(j+1).padStart(3,'0')}`;
+   b.trees.push(t);trees.push(t);if(t.miss)b.miss++;else b.fruit+=t.f}}
+ b.count=b.trees.length;b.live=b.count-b.miss;b.per=Math.round(b.fruit/b.live);b.ha=+(b.w*b.len/10000*1.05).toFixed(1);
+ b.tons=Math.round(b.fruit*1.22*0.2/1000)});
+const farmPer=Math.round(BL.reduce((s,b)=>s+b.fruit,0)/BL.reduce((s,b)=>s+b.live,0));
+const tons=BL.reduce((s,b)=>s+b.tons,0);
+const pct=v=>Math.round((v-farmPer)/farmPer*100);
+const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?'#F1EEE4':d<=.15?'#9FD3A8':'#3FA466';
+
+/* ---------- satellite texture (drawn once) ---------- */
+const PX=4, sat=document.createElement('canvas');sat.width=W*PX;sat.height=H*PX;
+(()=>{const c=sat.getContext('2d'),r=rng(7);
+ c.fillStyle='#8B8A64';c.fillRect(0,0,sat.width,sat.height);
+ for(let i=0;i<2600;i++){const x=r()*sat.width,y=r()*sat.height,s=20+r()*140;c.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;c.beginPath();c.ellipse(x,y,s,s*(.5+r()),r()*3,0,7);c.fill()}
+ // tracks
+ c.fillStyle='#C9BB96';[[0,124,W,6],[0,240,W,7],[128,0,7,H]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
+ c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<400;i++){c.fillRect(r()*sat.width,124*PX+r()*24,6,3)}
+ BL.forEach(b=>{ // grass strips + soil between rows
+  c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
+  for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});
+ trees.forEach(t=>{if(t.miss)return;const x=t.x*PX,y=t.y*PX,rad=(t.cw/2)*PX*(t.f/170*.25+.85);
+  c.fillStyle='rgba(20,28,14,.45)';c.beginPath();c.arc(x+2.5,y+2.5,rad,0,7);c.fill();
+  const g=c.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);g.addColorStop(0,'#6E9645');g.addColorStop(.6,'#3F6A2B');g.addColorStop(1,'#2C4E21');
+  c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,7);c.fill()});
+ const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)})();
+
+/* ---------- real pilot photos (from the Trsee one-pager) ---------- */
+const GREEN=['c0','c1','c2'],RED=['c3','c4'];
+const photoOf=t=>{const set=(t.b===1||t.b===3)?GREEN:RED;return set[(t.row*7+t.k*3)%set.length]};
+const fullOf=t=>(t.b===1||t.b===3)?'big':'redfull';
+const TILES=[[19,5],[20,36],[21,284],[22,25],[23,14],[24,222],[25,94],[26,246],[27,48],[28,140],[29,177],[30,174],[31,124],[32,138],[33,24],[34,146],[35,222],[36,15]];
+
+/* ---------- navigation ---------- */
+const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id||(id==='blk'&&s.id==='main')))};
+let tab='home';
+function go(t){tab=t;$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='map'){sizeMap();if(!fitted)fit()}if(t==='scan')renderScan()}
+$$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+/* sign in */
+$('#toOtp').onclick=()=>{show('otp');const sp=$$('.otp span');sp.forEach(s=>s.textContent='');[4,7,1,9].forEach((d,i)=>setTimeout(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));setTimeout(()=>{show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,350)},1900)};
+$('#otpBack').onclick=()=>show('signin');
+
+/* ---------- home ---------- */
+function renderHome(){
+ $('#hTons').textContent=tons;$('#latestSub').textContent=`3 Oct · ${fmt(BL[2].count)} trees · Rashad M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} t · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ha · 6 blocks`;
+ $('#hBar').innerHTML=BL.map(b=>`<i style="flex:${b.tons};background:${ramp(pct(b.per)/100)}" title="Block ${b.n}"></i>`).join('');
+ const b4=BL[3],b3=BL[2];
+ $('#alerts').innerHTML=`
+ <button data-go="rows3"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">Block 3, rows 4 and 17</b><br><span class="mut" style="font-size:13px">35% less fruit than the rest</span></span><span class="mut">›</span></button>
+ <button data-go="b4"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">Block 4, east side</b><br><span class="mut" style="font-size:13px">${pct(b4.per)}% vs farm average</span></span><span class="mut">›</span></button>
+ <button data-go="miss"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1"><b style="font-weight:600">${BL.reduce((s,b)=>s+b.miss,0)} missing trees</b><br><span class="mut" style="font-size:13px">Replant list ready</span></span><span class="mut">›</span></button>`;
+ $('#homeBlocks').innerHTML=BL.map(b=>blockRow(b)).join('');
+ $$('#alerts button').forEach(e=>e.onclick=()=>{const g=e.dataset.go;if(g==='miss'){go('map');setLayer('missing');fit()}else if(g==='b4')openBlock(4);else{go('map');setLayer('fruit');focus(BL[2])}});
+ $$('[data-blk]').forEach(e=>e.onclick=()=>openBlock(+e.dataset.blk));$('#latest').onclick=()=>openBlock(3);
+ BL.forEach(b=>$$(`canvas[data-th="${b.n}"]`).forEach(cv=>thumb(cv,b)));
+}
+const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">Block ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${b.ha} ha</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
+function thumb(cv,b){const c=cv.getContext('2d');c.drawImage(sat,b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height)}
+
+/* ---------- blocks tab ---------- */
+$('#blockList').innerHTML=`<div class="card list" style="padding:6px 18px">${BL.map(b=>blockRow(b)).join('')}</div><div class="mut" style="font-size:12px;margin:4px 20px">Fruit per tree, visible fruit. Farm average ${farmPer}.</div>`;
+
+function openBlock(n){const b=BL[n-1],p=pct(b.per);
+ const rows=[];for(let i=1;i<=b.rows;i++){const tr=b.trees.filter(t=>t.row===i&&!t.miss);rows.push(Math.round(tr.reduce((s,t)=>s+t.f,0)/tr.length))}
+ const mx=Math.max(...rows),avg=b.per;
+ $('#blk').innerHTML=`<div style="position:relative;height:210px;flex:none"><canvas id="bHead" width="780" height="420" style="width:100%;height:100%;display:block"></canvas>
+ <button id="bBack" aria-label="Back" style="position:absolute;top:16px;left:14px;width:44px;height:44px;border-radius:22px;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)">←</button>
+ <button id="bMap" style="position:absolute;top:16px;right:14px;height:40px;padding:0 14px;border-radius:20px;background:#fff;font-weight:600;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)">Open on map</button></div>
+ <div style="overflow-y:auto;flex:1;padding-bottom:30px">
+ <div style="padding:18px 20px 6px"><h1 class="h1">Block ${b.n}</h1><div class="mut">${b.v} · ${b.ha} ha · ${b.rows} rows</div></div>
+ <div class="kv" style="margin:12px 16px"><div><b>${b.tons} t</b><span>expected</span></div><div><b>${b.per}</b><span>fruit / tree <span style="color:${p<0?'#B4520F':'#2E7D4F'};font-weight:600">${p>0?'+':''}${p}%</span></span></div><div><b>${fmt(b.live)}</b><span>trees</span></div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><b style="font-weight:600">Fruit per tree by row</b><span class="mut" style="font-size:12px">avg ${avg}</span></div>
+ <div class="bars" style="margin-top:10px">${rows.map((v,i)=>`<div class="r ${v<avg*.8?'low':''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div>`).join('')}</div></div>
+ <div class="sec" style="margin-top:8px">Row 9 photos</div>
+ <div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px">${TILES.map(([n,f])=>`<figure style="margin:0;flex:none;width:132px;scroll-snap-align:start"><img src="img/t${n}.jpg" alt="Tree ${n}" style="width:132px;height:99px;object-fit:cover;border-radius:12px;display:block"><figcaption style="font-size:12px;margin-top:4px"><b style="font-weight:600">Tree ${n}</b> <span class="mut">${f} fruit</span></figcaption></figure>`).join('')}</div>
+ <div class="card list" style="padding:6px 18px"><button id="bMiss"><span class="dot" style="background:#E36F1E"></span><span style="flex:1">${b.miss} missing trees</span><span class="mut">Show ›</span></button><button id="bPdf"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1">Block report (PDF)</span><span class="mut">Share ›</span></button></div>
+ <div class="sec">Scans</div>
+ <div class="card list" style="padding:6px 18px"><button><span style="flex:1">3 Oct · before harvest</span><b>${b.per}</b></button><button><span style="flex:1">14 Jul · fruitlets</span><b>${Math.round(b.per*1.4)}</b></button><button><span style="flex:1">22 Mar · trees only</span><span class="mut">—</span></button></div>
+ </div>`;
+ const cv=$('#bHead'),c=cv.getContext('2d'),sw=b.w+20,sh=sw*420/780;c.drawImage(sat,(b.x-9)*PX,(b.y+b.len/2-sh/2)*PX,sw*PX,sh*PX,0,0,780,420);
+ $('#blk').classList.add('on');
+ $('#bBack').onclick=()=>$('#blk').classList.remove('on');
+ $('#bMap').onclick=()=>{$('#blk').classList.remove('on');go('map');setLayer('fruit');focus(b)};
+ $('#bMiss').onclick=()=>{$('#blk').classList.remove('on');go('map');setLayer('missing');focus(b)};
+ $('#bPdf').onclick=()=>toast('Report ready to share');
+}
+
+/* ---------- map ---------- */
+const cv=$('#mapc'),cx=cv.getContext('2d');let vw=0,vh=0,dpr=1,S=2,TX=0,TY=0,layer='fruit',sel=null,fitted=false;
+function sizeMap(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;vw=r.width;vh=r.height;cv.width=vw*dpr;cv.height=vh*dpr;draw()}
+function fit(){S=Math.min(vw/(W+10),(vh-160)/(H+10));TX=(vw-W*S)/2;TY=60+(vh-160-H*S)/2;fitted=true;draw()}
+function focus(b){S=Math.min(vw/(b.w+30),(vh-200)/(b.len+30));TX=vw/2-(b.x+b.w/2)*S;TY=(vh-60)/2-(b.y+b.len/2)*S;fitted=true;draw()}
+function draw(){if(!vw)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#6C6A4C';cx.fillRect(0,0,vw,vh);
+ cx.imageSmoothingQuality='high';cx.drawImage(sat,TX,TY,W*S,H*S);
+ const rad=Math.max(1.3,Math.min(SP*S*.3,7));
+ if(layer!=='none'){trees.forEach(t=>{const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)return;
+  if(layer==='fruit'){if(t.miss)return;cx.fillStyle=ramp((t.f-farmPer)/farmPer);cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill()}
+  else if(t.miss){cx.fillStyle='#E36F1E';cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,Math.max(rad,4),0,7);cx.fill();cx.stroke()}})}
+ cx.font="700 13px Inter";cx.textBaseline='bottom';BL.forEach(b=>{const x=TX+b.x*S,y=TY+b.y*S-4;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.45)';cx.strokeText('Block '+b.n,x,y);cx.fillStyle='#fff';cx.fillText('Block '+b.n,x,y)});
+ if(sel){const x=TX+sel.x*S,y=TY+sel.y*S;cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,Math.max(rad+5,10),0,7);cx.stroke()}
+ // scale bar
+ const m=S<1.5?100:S<4?50:20;cx.fillStyle='#fff';cx.font='600 11px Inter';cx.fillText(m+' m',vw-16-m*S,vh-102);cx.fillRect(vw-16-m*S,vh-98,m*S,3);
+}
+function setLayer(l){layer=l;$$('[data-layer]').forEach(b=>b.classList.toggle('on',b.dataset.layer===l));
+ $('#legend').innerHTML=l==='fruit'?`Fruit per tree vs farm (${farmPer})<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="row" style="justify-content:space-between"><span>less</span><span>more</span></div>`:l==='missing'?`<span class="row" style="gap:6px"><span class="dot" style="background:#E36F1E"></span>${BL.reduce((s,b)=>s+b.miss,0)} missing or dead trees</span>`:'Tap any tree';draw()}
+$$('[data-layer]').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
+const zoom=(f,px=vw/2,py=vh/2)=>{const ns=Math.max(.8,Math.min(40,S*f));TX=px-(px-TX)*ns/S;TY=py-(py-TY)*ns/S;S=ns;draw()};
+$('#zin').onclick=()=>zoom(1.6);$('#zout').onclick=()=>zoom(1/1.6);$('#zfit').onclick=fit;
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let moved=0,pinch=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];
+ if(pts.size===1){TX+=dx;TY+=dy;moved+=Math.abs(dx)+Math.abs(dy);pts.set(e.pointerId,[e.clientX,e.clientY]);draw()}
+ else{pts.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();zoom(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;moved=99}};
+cv.onpointerup=e=>{pts.delete(e.pointerId);if(moved<6&&pts.size===0){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-TX)/S,y=(e.clientY-r.top-TY)/S;let best=null,bd=1e9;
+ trees.forEach(t=>{const d=((t.x-x)**2+(t.y-y)**2)*(t.miss&&layer!=='missing'?9:1);if(d<bd){bd=d;best=t}});const lim=Math.max(2.5,14/S);if(best&&Math.sqrt(bd)<lim){if(S<5){TX=e.clientX-r.left-best.x*S;TY=e.clientY-r.top-best.y*S;zoom(6/S,e.clientX-r.left,e.clientY-r.top)}openTree(best)}else toast('Zoom in and tap a tree')}};
+cv.onpointercancel=e=>pts.delete(e.pointerId);
+
+/* ---------- tree sheet ---------- */
+const scrim=$('#scrim');const closeSheets=()=>{$$('.sheet').forEach(s=>s.classList.remove('on'));scrim.classList.remove('on');sel=null;draw()};scrim.onclick=closeSheets;
+function openTree(t){sel=t;draw();const b=BL[t.b-1],row=b.trees.filter(x=>x.row===t.row&&!x.miss),ra=Math.round(row.reduce((s,x)=>s+x.f,0)/row.length);
+ const sh=$('#treeSheet');
+ if(t.miss){sh.innerHTML=`<div class="grab"></div><div class="mono" style="font-weight:600">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · Row ${t.row} · Tree ${t.k}</div><div class="card" style="margin:14px 0;background:#FBE7D7;color:#7A3A0B">No tree found at this spot in the last two scans. Added to the replant list.</div><button class="btn ghost" id="tClose">Close</button>`}
+ else{const d=Math.round((t.f-ra)/ra*100),mx=Math.max(t.july,t.f);
+ sh.innerHTML=`<div class="grab"></div>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="mono" style="font-weight:600;font-size:15px">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · ${b.v} · Row ${t.row} · Tree ${t.k}</div></div><button id="tClose" aria-label="Close" style="width:36px;height:36px;border-radius:18px;background:var(--bg)">✕</button></div>
+ <button class="photo" id="tPhoto" style="display:block;width:100%;margin-top:14px;aspect-ratio:4/3" aria-label="Open photo"><img src="img/${photoOf(t)}.jpg" alt="Scan photo of the tree with detected fruit outlined" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600">Tap to open</span></button>
+ <div style="display:flex;align-items:baseline;gap:8px;margin-top:16px"><span class="big" style="font-size:40px">${t.f}</span><span class="mut">visible fruit</span><span class="chip ${d<0?'warn':''}" style="margin-left:auto">${d>0?'+':''}${d}% vs row</span></div>
+ <div class="kv"><div><b>${t.w}</b><span>west face</span></div><div><b>${t.e}</b><span>east face</span></div><div><b>${t.h} m</b><span>height</span></div></div>
+ <div style="font-weight:600;margin:6px 0 10px">This season</div>
+ <div class="spark"><div style="height:${t.july/mx*100}%"><small>14 Jul</small></div><div class="cur" style="height:${t.f/mx*100}%"><small>3 Oct</small></div><div style="height:${t.f*.97/mx*100}%;background:repeating-linear-gradient(45deg,#EEECE5 0 4px,#fff 4px 8px)"><small>Harvest est.</small></div></div>
+ <div class="mut" style="font-size:12px;margin-top:28px">${t.july} fruitlets in July · ${Math.round(t.f*0.2*1.22)} kg expected · canopy ${t.cw} m wide</div>`;
+ $('#tPhoto').onclick=()=>openViewer(t)}
+ $('#tClose').onclick=closeSheets;scrim.classList.add('on');sh.classList.add('on')}
+let vt=null,vf=0;
+function openViewer(t){vt=t;vf=0;$('#vId').textContent=t.id;renderV();$('#viewer').classList.add('on')}
+function renderV(){$('#vImg').src=`img/${vf?fullOf(vt):photoOf(vt)}.jpg`;$$('#vFace button').forEach(b=>b.classList.toggle('on',+b.dataset.f===vf));$('#vCount').textContent=`Green boxes: fruit found by the Trsee model · ${vt.f} fruit on this tree`}
+$$('#vFace button').forEach(b=>b.onclick=()=>{vf=+b.dataset.f;renderV()});$('#vClose').onclick=()=>$('#viewer').classList.remove('on');
+
+/* ---------- profile ---------- */
+$('#openProfile').onclick=()=>{scrim.classList.add('on');$('#profile').classList.add('on')};
+$('#replayTour').onclick=()=>{closeSheets();startTour()};
+$('#signOut').onclick=()=>{closeSheets();show('signin')};
+
+/* ---------- scan (driver) ---------- */
+let scanState='ready',sec=0,cnt=0,timer=null,rowNow=1;
+function renderScan(){const v=$('#v-scan');clearInterval(timer);
+ if(scanState==='ready')v.innerHTML=`<div class="top"><h1 class="h1">Scan</h1><span class="chip"><span class="dot" style="background:#2E7D4F;width:8px;height:8px"></span>TR-A01</span></div>
+  <div class="card" style="padding:0;overflow:hidden"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div style="padding:14px 18px"><div class="mut" style="font-size:12px;font-weight:600">You are at</div><div style="font:700 20px 'Inter Tight'">Block 3 · Golden Delicious</div></div></div>
+  <div class="card" style="padding:4px 18px"><div class="check"><span class="ok">${ck}</span><span style="flex:1">Camera</span><span class="mut">Ready</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">GPS</span><span class="mut">±1.2 m</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">Storage</span><span class="mut">31 h left</span></div></div>
+  <div class="dock"><button class="btn" id="sStart"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="#fff"/></svg>Start scan</button><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">Drive at 3–5 km/h. Rows are counted on their own.</div></div>`;
+ if(scanState==='run')v.innerHTML=`<div class="top"><div class="row" style="gap:8px;font-weight:700;color:var(--err)"><span class="pulse"></span>Scanning</div><span class="mono" style="font-weight:600;font-size:17px" id="sT">00:00:00</span></div>
+  <div style="padding:8px 20px 0"><div class="big" style="font-size:76px" id="sC">0</div><div class="mut" style="font-size:16px">trees counted</div></div>
+  <div class="card" style="padding:0;overflow:hidden;margin-top:18px"><div class="row" style="justify-content:space-between;padding:14px 18px 10px"><b style="font-weight:600">Block 3</b><span class="mut" id="sR">Row 1 of 24</span></div><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas></div>
+  <div class="kv" style="margin:0 16px 14px"><div><b>4.2</b><span>km/h · good</span></div><div><b>OK</b><span>camera</span></div><div><b>±1.2</b><span>m GPS</span></div></div>
+  <div class="dock"><button class="btn line" id="sEnd"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#14201A"/></svg>End scan</button></div>`;
+ if(scanState==='done')v.innerHTML=`<div style="padding:40px 24px 0"><div class="ok pop glow" style="width:72px;height:72px;border-radius:36px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F5D3A" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+  <div class="rise"><h1 class="h1" style="margin-top:24px">Nice work, Elvin</h1><div class="mut">Block 3 scanned in ${fmtT(sec).replace(/^00:/,'')}</div></div></div>
+  <div class="kv" style="margin:20px 16px"><div><b>${fmt(cnt)}</b><span>trees</span></div><div><b>${Math.max(1,rowNow-1)}</b><span>rows</span></div><div><b>${Math.max(0.1,cnt*SP*RS/10000).toFixed(1)}</b><span>ha</span></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;font-size:14px"><b style="font-weight:600">Sending to the map</b><span class="mut" id="upP">0%</span></div><div class="prog" style="margin-top:10px"><i id="upB"></i></div><div class="mut" style="font-size:13px;margin-top:10px">No signal? It sends when you are back in range.</div></div>
+  <div class="dock"><button class="btn" id="sDone">See it on the map</button></div>`;
+ drawMini();
+ if(scanState==='ready')$('#sStart').onclick=()=>{scanState='run';sec=0;cnt=0;rowNow=1;renderScan()};
+ if(scanState==='run'){timer=setInterval(()=>{sec+=7;cnt+=Math.round(7+Math.random()*4);rowNow=Math.min(24,1+Math.floor(cnt/26));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=`Row ${rowNow} of 24`;drawMini()},400);
+  $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">End the scan?</h2><p class="mut" style="margin:8px 0 18px">Trsee saves what is scanned so far. Next time it picks up at row ${rowNow}.</p><button class="btn dark" id="eYes">End scan</button><button class="btn ghost" id="eNo" style="margin-top:8px">Keep scanning</button>`;s.classList.add('on');
+   $('#eYes').onclick=()=>{closeSheets();scanState='done';renderScan()};$('#eNo').onclick=closeSheets}}
+ if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML='<b style="color:#2E7D4F">Sent ✓</b>';toast('Results are on the map')}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
+}
+const ck='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/></svg>';
+const fmtT=s=>[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function drawMini(){const m=$('#sMap');if(!m)return;const c=m.getContext('2d'),b=BL[2],sw=b.w+16,sh=sw*300/700;c.drawImage(sat,(b.x-6)*PX,(b.y+b.len/2-sh/2)*PX,sw*PX,sh*PX,0,0,700,300);
+ if(scanState!=='ready'){const k=700/sw;for(let i=0;i<b.rows;i++){const x=(3+i*RS+6)*k;if(i+1<rowNow||scanState==='done'&&i+1<rowNow){c.fillStyle='rgba(124,240,176,.55)';c.fillRect(x-5,0,10,300)}else if(i+1===rowNow&&scanState==='run'){c.fillStyle='rgba(227,111,30,.8)';c.fillRect(x-5,0,10,300)}}}
+ else{c.fillStyle='#2F6FB0';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(40,40,12,0,7);c.fill();c.stroke()}}
+
+/* ---------- tour ---------- */
+const steps=[
+ {el:'#harvestCard',t:'Your harvest, at a glance',p:'Every scan updates the expected tonnes for the whole farm.',pre:()=>go('home')},
+ {el:'#alerts',t:'What needs a look',p:'Weak rows and missing trees, found for you. Tap one to see it on the map.',pre:()=>go('home')},
+ {el:'nav.tabs [data-tab=map]',t:'Every tree on the map',p:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',pre:()=>go('home')},
+ {el:'#mapc',t:'Tap a tree',p:'Try it: tap any dot to open the tree’s photo and counts.',pre:()=>{go('map');focus(BL[2])},pad:-60},
+ {el:'nav.tabs [data-tab=scan]',t:'Scanning is two taps',p:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.',pre:()=>go('home')}];
+let si=0;
+function startTour(){si=0;$('#tour').classList.add('on');stepTour()}
+function stepTour(){const s=steps[si];s.pre&&s.pre();setTimeout(()=>{const a=app.getBoundingClientRect(),r=$(s.el).getBoundingClientRect(),p=s.pad??6;
+ const hole=$('#hole');hole.style.left=(r.left-a.left-p)+'px';hole.style.top=(r.top-a.top-p)+'px';hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
+ $('#tT').textContent=s.t;$('#tP').textContent=s.p;$('#tD').innerHTML=steps.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('');$('#tNext').textContent=si===steps.length-1?'Got it':'Next';
+ const tip=$('#tip'),below=r.top-a.top+r.height/2<a.height/2;tip.style.top=below?Math.min(r.bottom-a.top+p+14,a.height-190)+'px':Math.max(16,r.top-a.top-p-14-tip.offsetHeight)+'px'},60)}
+const endTour=()=>{$('#tour').classList.remove('on');try{localStorage.setItem('trsee-tour','1')}catch(e){}};
+$('#tNext').onclick=()=>{si++;si<steps.length?stepTour():endTour()};$('#tSkip').onclick=endTour;
+$('#restart').onclick=()=>{try{localStorage.removeItem('trsee-tour')}catch(e){}closeSheets();$('#blk').classList.remove('on');$('#viewer').classList.remove('on');$('#tour').classList.remove('on');scanState='ready';show('signin')};
+
+new ResizeObserver(()=>{if(tab==='map')sizeMap()}).observe(cv);
+renderHome();setLayer('fruit');
+}
+</script>
+</body>
+</html>

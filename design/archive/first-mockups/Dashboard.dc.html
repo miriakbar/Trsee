@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trsee farm dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5D3A}a:hover{color:#14201A}
+button{font-family:inherit;cursor:pointer}
+th{font-weight:600;color:#5B635C;font-size:13px;text-align:left;padding:10px 12px;border-bottom:1px solid #DDE1DA}
+td{padding:12px;border-bottom:1px solid #EEF0EC;font-size:14px}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#14201A;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap">
+
+<nav style="flex:1 1 220px;max-width:260px;background:#14201A;color:#F6F4EE;padding:24px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px 24px">
+<div style="width:32px;height:32px;border-radius:8px;background:#1F5D3A;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 22V13"/><circle cx="12" cy="8" r="6"/><circle cx="15" cy="7" r="2" fill="#E36F1E" stroke="none"/></svg></div>
+<div style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:22px">trsee</div>
+</div>
+<div style="font-size:12px;color:#A9B3AB;padding:0 8px 8px;text-transform:uppercase;letter-spacing:.06em">Quba Apple Farm</div>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<sc-if value="{{t.sel}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.pick}}" aria-current="page" style="text-align:left;height:44px;border:0;border-radius:8px;background:#1F5D3A;color:#fff;font-size:15px;font-weight:600;padding:0 12px">{{t.label}}</button></sc-if>
+<sc-if value="{{t.unsel}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.pick}}" style="text-align:left;height:44px;border:0;border-radius:8px;background:transparent;color:#DCE3DD;font-size:15px;font-weight:500;padding:0 12px">{{t.label}}</button></sc-if>
+</sc-for>
+<div style="flex:1"></div>
+<div style="font-size:13px;color:#A9B3AB;padding:8px">Leyla H. · Owner</div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div>
+<div style="font-size:13px;color:#5B635C">Season 2026 · last scan 3 Oct 2026 · sample data</div>
+<h1 style="margin:4px 0 0;font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:32px">{{heading}}</h1>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button style="height:40px;padding:0 16px;border-radius:8px;border:1px solid #C9CEC6;background:#fff;font-size:14px;font-weight:600">All blocks ▾</button>
+<button style="height:40px;padding:0 16px;border-radius:8px;border:0;background:#E36F1E;color:#14201A;font-size:14px;font-weight:700">Download report</button>
+</div>
+</div>
+
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Trees mapped</div><div style="font-size:32px;font-weight:700;margin-top:4px">11,482</div><div style="font-size:13px;color:#B3261E;margin-top:4px">164 missing or dead</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Visible fruit counted</div><div style="font-size:32px;font-weight:700;margin-top:4px">1.62 M</div><div style="font-size:13px;color:#5B635C;margin-top:4px">both faces, de-duplicated</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Avg fruit per tree</div><div style="font-size:32px;font-weight:700;margin-top:4px">141</div><div style="font-size:13px;color:#5B635C;margin-top:4px">range 38–260</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Area scanned</div><div style="font-size:32px;font-weight:700;margin-top:4px">28.4 ha</div><div style="font-size:13px;color:#5B635C;margin-top:4px">6 blocks · 9 scan days</div></div>
+</div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px;overflow-x:auto">
+<div style="font-size:16px;font-weight:600;margin-bottom:8px">Blocks</div>
+<table style="width:100%;border-collapse:collapse;min-width:640px">
+<thead><tr><th>Block</th><th>Variety</th><th style="text-align:right">Trees</th><th style="text-align:right">Missing</th><th style="text-align:right">Visible fruit</th><th style="text-align:right">Per tree</th><th>Last scan</th></tr></thead>
+<tbody>
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="6">
+<tr><td style="font-weight:600">{{b.name}}</td><td>{{b.variety}}</td><td style="text-align:right">{{b.trees}}</td><td style="text-align:right">{{b.missing}}</td><td style="text-align:right">{{b.fruit}}</td><td style="text-align:right;font-weight:600">{{b.per}}</td><td style="color:#5B635C">{{b.date}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div style="flex:3 1 520px;min-width:0;background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px"><div style="font-size:16px;font-weight:600">Block 3 · each dot is one tree</div>
+<div style="display:flex;gap:14px;font-size:13px;color:#5B635C;align-items:center"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:6px;background:#DDEBD9;border:1px solid #9FBFA0"></span>under 100</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:6px;background:#6FA57F"></span>100–180</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:6px;background:#1F5D3A"></span>over 180</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:6px;border:2px solid #B3261E;box-sizing:border-box"></span>missing</span></div></div>
+<div style="background:#EEF0E8;border-radius:8px;padding:12px">
+<svg viewBox="0 0 640 400" width="100%" role="img" aria-label="Map of block 3, trees coloured by visible fruit count">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="40"><circle cx="{{d.x}}" cy="{{d.y}}" r="6" fill="{{d.fill}}" stroke="{{d.stroke}}" stroke-width="{{d.sw}}"></circle></sc-for>
+<circle cx="{{selX}}" cy="{{selY}}" r="11" fill="none" stroke="#E36F1E" stroke-width="3"></circle>
+</svg>
+</div>
+<div style="font-size:13px;color:#5B635C;margin-top:8px">Rows run left to right. Row 1 at the top. Satellite layer and block outline come from the farm's own boundary file.</div>
+</div>
+<aside style="flex:1 1 260px;background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:13px;color:#5B635C">Selected tree</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600">B03-R09-T042</div>
+<div style="height:140px;border-radius:8px;background:#2F4A33;display:flex;align-items:center;justify-content:center;color:#DDEBD9;font-size:13px">Photo from scan, 3 Oct</div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+<div><div style="font-size:13px;color:#5B635C">Face A</div><div style="font-size:24px;font-weight:700">94</div></div>
+<div><div style="font-size:13px;color:#5B635C">Face B</div><div style="font-size:24px;font-weight:700">88</div></div>
+<div><div style="font-size:13px;color:#5B635C">Visible total</div><div style="font-size:24px;font-weight:700">171</div></div>
+<div><div style="font-size:13px;color:#5B635C">Row average</div><div style="font-size:24px;font-weight:700">147</div></div>
+</div>
+<div style="font-size:13px;color:#5B635C;line-height:1.5">Total is de-duplicated where both faces see the same fruit. GPS 40.3612, 48.5121 (±1.2 m).</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isRows}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px">
+<div style="font-size:16px;font-weight:600">Block 3 · visible fruit per tree, by row</div>
+<div style="font-size:13px;color:#5B635C;margin:4px 0 16px">Rows 4 and 17 are lowest: check irrigation lines</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span style="width:56px;color:#5B635C">Row {{r.n}}</span><div style="flex:1;height:16px;background:#EEF0EC;border-radius:4px;overflow:hidden"><svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><rect width="{{r.w}}" height="16" fill="{{r.fill}}"></rect></svg></div><span style="width:40px;text-align:right;font-weight:600">{{r.v}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isReports}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:640px">
+<thead><tr><th>Scan</th><th>Block</th><th>Date</th><th>Operator</th><th style="text-align:right">Trees</th><th>Status</th><th>Files</th></tr></thead>
+<tbody>
+<sc-for list="{{scans}}" as="s" hint-placeholder-count="5">
+<tr><td style="font-family:'IBM Plex Mono',monospace">{{s.id}}</td><td>{{s.block}}</td><td>{{s.date}}</td><td>{{s.op}}</td><td style="text-align:right">{{s.trees}}</td><td>{{s.status}}</td><td><a href="#">PDF</a> · <a href="#">Excel</a> · <a href="#">Share</a></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+
+<sc-if value="{{isAccuracy}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Tree count error</div><div style="font-size:32px;font-weight:700;color:#2E7D4F">0.8%</div><div style="font-size:13px;color:#5B635C">target under 2%</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">Visible vs hand count</div><div style="font-size:32px;font-weight:700;color:#8A5A0B">−18%</div><div style="font-size:13px;color:#5B635C">hidden fruit; correction factor 1.22 applied</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px"><div style="font-size:13px;color:#5B635C">After correction</div><div style="font-size:32px;font-weight:700;color:#2E7D4F">±6%</div><div style="font-size:13px;color:#5B635C">on 25 sample trees</div></div>
+</div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:20px;overflow-x:auto">
+<div style="font-size:16px;font-weight:600;margin-bottom:8px">Sample trees counted by hand</div>
+<table style="width:100%;border-collapse:collapse;min-width:560px">
+<thead><tr><th>Tree</th><th style="text-align:right">Hand count</th><th style="text-align:right">Trsee visible</th><th style="text-align:right">Trsee corrected</th><th style="text-align:right">Error</th></tr></thead>
+<tbody>
+<sc-for list="{{truth}}" as="g" hint-placeholder-count="5">
+<tr><td style="font-family:'IBM Plex Mono',monospace">{{g.id}}</td><td style="text-align:right">{{g.hand}}</td><td style="text-align:right">{{g.vis}}</td><td style="text-align:right">{{g.cor}}</td><td style="text-align:right;font-weight:600">{{g.err}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+<button style="margin-top:16px;height:40px;padding:0 16px;border-radius:8px;border:1px solid #1F5D3A;background:#fff;color:#1F5D3A;font-size:14px;font-weight:600">Add hand count</button>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'overview' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const T = [['overview', 'Overview', 'Farm overview'], ['map', 'Orchard map', 'Orchard map'], ['rows', 'Rows', 'Block 3 rows'], ['reports', 'Reports', 'Scans and reports'], ['accuracy', 'Accuracy', 'Count accuracy']];
+    const cur = T.find((t) => t[0] === tab);
+    let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const dots = [];
+    for (let r = 0; r < 20; r++) for (let t = 0; t < 40; t++) {
+      const v = rnd(); const miss = v < 0.02;
+      const low = (r === 3 || r === 16) ? 0.35 : 0;
+      const c = v + low;
+      dots.push({ x: 16 + t * 15.6, y: 14 + r * 19.2, fill: miss ? '#FFFFFF' : c > 0.75 ? '#DDEBD9' : c > 0.3 ? '#6FA57F' : '#1F5D3A', stroke: miss ? '#B3261E' : 'none', sw: miss ? 2 : 0 });
+    }
+    const rowVals = [152, 148, 160, 96, 151, 147, 155, 149, 147, 158, 143, 150, 146, 141, 153, 149, 92, 150, 144, 139];
+    return {
+      heading: cur[2],
+      isOverview: tab === 'overview', isMap: tab === 'map', isRows: tab === 'rows', isReports: tab === 'reports', isAccuracy: tab === 'accuracy',
+      tabs: T.map((t) => ({ label: t[1], sel: t[0] === tab, unsel: t[0] !== tab, pick: () => this.setState({ tab: t[0] }) })),
+      blocks: [
+        { name: 'Block 1', variety: 'Golden Delicious', trees: '2,104', missing: 31, fruit: '318,400', per: 151, date: '28 Sep' },
+        { name: 'Block 2', variety: 'Red Delicious', trees: '1,986', missing: 22, fruit: '262,100', per: 132, date: '29 Sep' },
+        { name: 'Block 3', variety: 'Golden Delicious', trees: '1,912', missing: 18, fruit: '281,000', per: 147, date: '3 Oct' },
+        { name: 'Block 4', variety: 'Gala', trees: '1,870', missing: 40, fruit: '224,400', per: 120, date: '1 Oct' },
+        { name: 'Block 5', variety: 'Fuji', trees: '1,804', missing: 27, fruit: '297,700', per: 165, date: '2 Oct' },
+        { name: 'Block 6', variety: 'Gala', trees: '1,806', missing: 26, fruit: '236,600', per: 131, date: '3 Oct' }
+      ],
+      dots, selX: 16 + 21 * 15.6, selY: 14 + 8 * 19.2,
+      rows: rowVals.map((v, i) => ({ n: i + 1, v, w: Math.round(v / 1.8), fill: v < 120 ? '#E36F1E' : '#1F5D3A' })),
+      scans: [
+        { id: 'SC-0412', block: 'Block 3', date: '3 Oct 2026', op: 'Rashad M.', trees: '1,912', status: 'Ready' },
+        { id: 'SC-0411', block: 'Block 6', date: '3 Oct 2026', op: 'Rashad M.', trees: '1,806', status: 'Ready' },
+        { id: 'SC-0409', block: 'Block 5', date: '2 Oct 2026', op: 'Elvin Q.', trees: '1,804', status: 'Ready' },
+        { id: 'SC-0407', block: 'Block 4', date: '1 Oct 2026', op: 'Elvin Q.', trees: '1,870', status: 'Ready' },
+        { id: 'SC-0403', block: 'Block 2', date: '29 Sep 2026', op: 'Rashad M.', trees: '1,986', status: 'Ready' }
+      ],
+      truth: [
+        { id: 'B03-R02-T011', hand: 212, vis: 171, cor: 209, err: '−1%' },
+        { id: 'B03-R09-T042', hand: 198, vis: 171, cor: 209, err: '+6%' },
+        { id: 'B03-R14-T027', hand: 165, vis: 128, cor: 156, err: '−5%' },
+        { id: 'B05-R03-T060', hand: 240, vis: 201, cor: 245, err: '+2%' },
+        { id: 'B05-R11-T018', hand: 186, vis: 149, cor: 182, err: '−2%' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trsee admin panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F5D3A}a:hover{color:#14201A}
+button{font-family:inherit;cursor:pointer}
+th{font-weight:600;color:#5B635C;font-size:13px;text-align:left;padding:10px 12px;border-bottom:1px solid #DDE1DA;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEF0EC;font-size:14px;white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F4EE;font-family:Inter,system-ui,sans-serif;color:#14201A;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap">
+
+<nav style="flex:1 1 220px;max-width:240px;background:#fff;border-right:1px solid #DDE1DA;padding:24px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px 8px">
+<div style="width:30px;height:30px;border-radius:8px;background:#1F5D3A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 22V13"/><circle cx="12" cy="8" r="6"/><circle cx="15" cy="7" r="2" fill="#E36F1E" stroke="none"/></svg></div>
+<div style="font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:20px">trsee</div>
+<span style="font-size:11px;font-weight:700;background:#14201A;color:#fff;border-radius:999px;padding:3px 8px">ADMIN</span>
+</div>
+<div style="height:16px"></div>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+<sc-if value="{{t.sel}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.pick}}" aria-current="page" style="text-align:left;height:40px;border:0;border-radius:8px;background:#DDEBD9;color:#1F5D3A;font-size:14px;font-weight:700;padding:0 12px">{{t.label}}</button></sc-if>
+<sc-if value="{{t.unsel}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.pick}}" style="text-align:left;height:40px;border:0;border-radius:8px;background:transparent;color:#3A413B;font-size:14px;font-weight:500;padding:0 12px">{{t.label}}</button></sc-if>
+</sc-for>
+<div style="flex:1"></div>
+<div style="font-size:13px;color:#5B635C;padding:8px">Miri · Super admin</div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div><div style="font-size:13px;color:#5B635C">Sample data</div><h1 style="margin:2px 0 0;font-family:'Inter Tight',Inter,sans-serif;font-weight:800;font-size:28px">{{heading}}</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<label style="display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #C9CEC6;border-radius:8px;background:#fff;font-size:14px;color:#5B635C;min-width:220px">Search<input aria-label="Search" style="border:0;outline:0;flex:1;font:inherit;background:transparent" placeholder="farm, unit, scan…"></label>
+<button style="height:40px;padding:0 16px;border-radius:8px;border:0;background:#1F5D3A;color:#fff;font-size:14px;font-weight:600">{{primary}}</button>
+</div>
+</div>
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:14px">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Units online</div><div style="font-size:28px;font-weight:700">3 / 4</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Scans today</div><div style="font-size:28px;font-weight:700">7</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Hectares this month</div><div style="font-size:28px;font-weight:700">46.2</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Failed syncs</div><div style="font-size:28px;font-weight:700;color:#B3261E">1</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Active pilots</div><div style="font-size:28px;font-weight:700">3</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 380px;background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px">
+<div style="font-size:16px;font-weight:600;margin-bottom:10px">Alerts</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:5px;background:#B3261E;margin-top:5px;flex-shrink:0"></span><span><b>TR-A03</b> sync failed 3 times · Ganja Pomegranate · 2 h ago</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:5px;background:#8A5A0B;margin-top:5px;flex-shrink:0"></span><span><b>TR-A02</b> storage at 91% · request upload over Wi-Fi</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:5px;background:#8A5A0B;margin-top:5px;flex-shrink:0"></span><span>Scan <b>SC-0415</b> low GPS quality on 30% of rows</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="width:10px;height:10px;border-radius:5px;background:#2F6FB0;margin-top:5px;flex-shrink:0"></span><span>Model <b>apple-v0.6</b> ready for rollout · test error 5.8%</span></div>
+</div>
+</div>
+<div style="flex:1 1 380px;background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px">
+<div style="font-size:16px;font-weight:600;margin-bottom:10px">Pilots</div>
+<table style="width:100%;border-collapse:collapse"><thead><tr><th>Client</th><th>Crop</th><th style="text-align:right">ha</th><th>Stage</th></tr></thead><tbody>
+<tr><td>Quba Apple Farm</td><td>Apple</td><td style="text-align:right">28.4</td><td>Pilot, month 2</td></tr>
+<tr><td>Ganja Pomegranate Co.</td><td>Pomegranate</td><td style="text-align:right">12.0</td><td>Setup</td></tr>
+<tr><td>Lankaran Citrus</td><td>Citrus</td><td style="text-align:right">5.8</td><td>Field test</td></tr>
+</tbody></table>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isUnits}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:820px"><thead><tr><th>Unit</th><th>Variant</th><th>Farm</th><th>Status</th><th>Last seen</th><th>Software</th><th>Model</th><th style="text-align:right">GPS</th><th style="text-align:right">Storage</th></tr></thead><tbody>
+<sc-for list="{{units}}" as="u" hint-placeholder-count="4">
+<tr><td style="font-family:'IBM Plex Mono',monospace;font-weight:600">{{u.id}}</td><td>{{u.v}}</td><td>{{u.farm}}</td><td><span style="display:inline-flex;align-items:center;gap:6px"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="{{u.dot}}"></circle></svg>{{u.status}}</span></td><td>{{u.seen}}</td><td>{{u.sw}}</td><td style="font-family:'IBM Plex Mono',monospace">{{u.model}}</td><td style="text-align:right">{{u.gps}}</td><td style="text-align:right">{{u.disk}}</td></tr>
+</sc-for>
+</tbody></table>
+</div>
+</sc-if>
+
+<sc-if value="{{isFarms}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th>Organisation</th><th>Farm</th><th>Region</th><th style="text-align:right">Blocks</th><th style="text-align:right">ha</th><th>Units</th><th>Contract</th><th>Users</th></tr></thead><tbody>
+<tr><td>Quba Bağ MMC</td><td>Quba Apple Farm</td><td>Quba</td><td style="text-align:right">6</td><td style="text-align:right">28.4</td><td>TR-A01</td><td>Pilot to 31 Mar</td><td>3</td></tr>
+<tr><td>Ganja Pomegranate Co.</td><td>Main orchard</td><td>Goygol</td><td style="text-align:right">4</td><td style="text-align:right">12.0</td><td>TR-A03</td><td>Pilot setup</td><td>2</td></tr>
+<tr><td>Lankaran Citrus</td><td>Hirkan grove</td><td>Lankaran</td><td style="text-align:right">2</td><td style="text-align:right">5.8</td><td>TR-B01</td><td>Field test (free)</td><td>2</td></tr>
+</tbody></table>
+<div style="font-size:13px;color:#5B635C;margin-top:12px">Open a farm to edit blocks, import boundary files (KML, GeoJSON) and set crop and variety per block.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isScans}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:820px"><thead><tr><th>Scan</th><th>Farm · block</th><th>Unit</th><th>Date</th><th>Model</th><th style="text-align:right">Trees</th><th>Status</th><th>Action</th></tr></thead><tbody>
+<sc-for list="{{scans}}" as="s" hint-placeholder-count="5">
+<tr><td style="font-family:'IBM Plex Mono',monospace">{{s.id}}</td><td>{{s.where}}</td><td style="font-family:'IBM Plex Mono',monospace">{{s.unit}}</td><td>{{s.date}}</td><td style="font-family:'IBM Plex Mono',monospace">{{s.model}}</td><td style="text-align:right">{{s.trees}}</td><td><span style="display:inline-flex;align-items:center;gap:6px"><svg width="10" height="10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="{{s.dot}}"></circle></svg>{{s.status}}</span></td><td><a href="#">{{s.action}}</a></td></tr>
+</sc-for>
+</tbody></table>
+</div>
+</sc-if>
+
+<sc-if value="{{isModels}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th>Model</th><th>Crop</th><th>Trained on</th><th style="text-align:right">Tree error</th><th style="text-align:right">Fruit error</th><th>Units running</th><th>Action</th></tr></thead><tbody>
+<tr><td style="font-family:'IBM Plex Mono',monospace">apple-v0.6</td><td>Apple</td><td>14,200 images</td><td style="text-align:right">0.7%</td><td style="text-align:right">5.8%</td><td>0 (staged)</td><td><a href="#">Roll out to TR-A01</a></td></tr>
+<tr><td style="font-family:'IBM Plex Mono',monospace">apple-v0.5</td><td>Apple</td><td>9,800 images</td><td style="text-align:right">0.8%</td><td style="text-align:right">7.1%</td><td>TR-A01, TR-A02</td><td><a href="#">Details</a></td></tr>
+<tr><td style="font-family:'IBM Plex Mono',monospace">pom-v0.2</td><td>Pomegranate</td><td>3,100 images</td><td style="text-align:right">1.4%</td><td style="text-align:right">12.4%</td><td>TR-A03</td><td><a href="#">Details</a></td></tr>
+<tr><td style="font-family:'IBM Plex Mono',monospace">citrus-v0.1</td><td>Citrus</td><td>1,200 images</td><td style="text-align:right">2.1%</td><td style="text-align:right">16.0%</td><td>TR-B01</td><td><a href="#">Details</a></td></tr>
+</tbody></table>
+<div style="font-size:13px;color:#5B635C;margin-top:12px">Errors are against hand-counted test trees. A unit downloads a new model the next time it is online and keeps the previous one for roll-back.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isUsers}}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;min-width:640px"><thead><tr><th>Name</th><th>Organisation</th><th>Role</th><th>Language</th><th>Last active</th></tr></thead><tbody>
+<tr><td>Leyla H.</td><td>Quba Bağ MMC</td><td>Owner</td><td>AZ</td><td>Today</td></tr>
+<tr><td>Kamran A.</td><td>Quba Bağ MMC</td><td>Agronomist</td><td>AZ</td><td>Yesterday</td></tr>
+<tr><td>Rashad M.</td><td>Quba Bağ MMC</td><td>Operator (tablet)</td><td>AZ</td><td>Today</td></tr>
+<tr><td>Elvin Q.</td><td>Trsee</td><td>Field technician</td><td>AZ</td><td>Today</td></tr>
+<tr><td>Miri</td><td>Trsee</td><td>Super admin</td><td>EN</td><td>Now</td></tr>
+</tbody></table>
+</div>
+</sc-if>
+
+<sc-if value="{{isQuality}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px">
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Hand-counted trees</div><div style="font-size:28px;font-weight:700">61</div><div style="font-size:13px;color:#5B635C">across 3 farms</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Flagged scans</div><div style="font-size:28px;font-weight:700;color:#8A5A0B">2</div><div style="font-size:13px;color:#5B635C">low light, GPS drift</div></div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px"><div style="font-size:13px;color:#5B635C">Raw video requested</div><div style="font-size:28px;font-weight:700">3 clips</div><div style="font-size:13px;color:#5B635C">for pomegranate training</div></div>
+</div>
+<div style="background:#fff;border:1px solid #DDE1DA;border-radius:14px;padding:18px;font-size:14px;color:#3A413B;line-height:1.6">Each farm's error after correction is tracked per model version. A farm above ±10% gets more hand counts and a training request before its next report is sent.</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'home' }; }
+  renderVals() {
+    const tab = this.state.tab;
+    const T = [['home', 'Dashboard', 'Today', 'New alert rule'], ['farms', 'Organisations and farms', 'Organisations and farms', 'Add client'], ['users', 'Users and roles', 'Users and roles', 'Invite user'], ['units', 'Devices', 'Trsee units', 'Register unit'], ['scans', 'Scans', 'All scans', 'Export list'], ['models', 'Models', 'Model versions', 'Upload model'], ['quality', 'Data quality', 'Data quality', 'Request hand count']];
+    const cur = T.find((t) => t[0] === tab);
+    const G = '#2E7D4F', W = '#8A5A0B', R = '#B3261E', B = '#2F6FB0';
+    return {
+      heading: cur[2], primary: cur[3],
+      isHome: tab === 'home', isFarms: tab === 'farms', isUsers: tab === 'users', isUnits: tab === 'units', isScans: tab === 'scans', isModels: tab === 'models', isQuality: tab === 'quality',
+      tabs: T.map((t) => ({ label: t[1], sel: t[0] === tab, unsel: t[0] !== tab, pick: () => this.setState({ tab: t[0] }) })),
+      units: [
+        { id: 'TR-A01', v: 'A · 1 camera', farm: 'Quba Apple Farm', status: 'Scanning', dot: G, seen: 'now', sw: '0.4.2', model: 'apple-v0.5', gps: '1.2 m', disk: '71%' },
+        { id: 'TR-A02', v: 'A · 1 camera', farm: 'Spare / demo', status: 'Online', dot: G, seen: '4 min', sw: '0.4.2', model: 'apple-v0.5', gps: '1.8 m', disk: '91%' },
+        { id: 'TR-A03', v: 'A · 1 camera', farm: 'Ganja Pomegranate', status: 'Sync failed', dot: R, seen: '2 h', sw: '0.4.1', model: 'pom-v0.2', gps: '2.0 m', disk: '64%' },
+        { id: 'TR-B01', v: 'B · 2 cameras', farm: 'Lankaran Citrus', status: 'Offline', dot: W, seen: '1 day', sw: '0.4.2', model: 'citrus-v0.1', gps: '0.05 m RTK', disk: '22%' }
+      ],
+      scans: [
+        { id: 'SC-0416', where: 'Quba · Block 3', unit: 'TR-A01', date: 'Today 09:40', model: 'apple-v0.5', trees: '642', status: 'Recording', dot: B, action: 'Watch' },
+        { id: 'SC-0415', where: 'Lankaran · Grove 1', unit: 'TR-B01', date: 'Yesterday', model: 'citrus-v0.1', trees: '1,104', status: 'Flagged: GPS', dot: W, action: 'Review' },
+        { id: 'SC-0414', where: 'Ganja · Block 2', unit: 'TR-A03', date: 'Yesterday', model: 'pom-v0.2', trees: '—', status: 'Upload failed', dot: R, action: 'Retry' },
+        { id: 'SC-0412', where: 'Quba · Block 3', unit: 'TR-A01', date: '3 Oct', model: 'apple-v0.5', trees: '1,912', status: 'Processed', dot: G, action: 'Reprocess' },
+        { id: 'SC-0411', where: 'Quba · Block 6', unit: 'TR-A01', date: '3 Oct', model: 'apple-v0.5', trees: '1,806', status: 'Processed', dot: G, action: 'Reprocess' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
