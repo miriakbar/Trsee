@@ -11,7 +11,7 @@
 /* VOICE: calm, confident field tool. IDEA: the orchard seen from above, every tree a point you can open.
    PICTURE: the satellite map itself. COLOUR: Orchard green, Persimmon accent, Chalk ground, Soil ink.
    TYPE: Inter Tight for numbers and titles, Inter for UI, Plex Mono for tree IDs. LAYOUT: one phone app, tab bar, sheets. */
-:root{--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--p:#E36F1E;--pd:#B4520F;--ink:#14201A;--mut:#5D6660;--line:#E6E3DA;--bg:#F6F4EE;--card:#fff;--err:#B3261E;--blue:#2F6FB0}
+:root{--tabOff:#69716B;--warnTxt:#9A4209;--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--p:#E36F1E;--pd:#B4520F;--ink:#14201A;--mut:#5D6660;--line:#E6E3DA;--bg:#F6F4EE;--card:#fff;--err:#B3261E;--blue:#2F6FB0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:#DCD8CC;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:48px;overflow:hidden}
@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .view{flex:1;overflow-y:auto;display:none;padding-bottom:96px}.view.on{display:block}
 #v-map{padding:0;overflow:hidden;position:relative}
 nav.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 22px;z-index:5}
-nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:#8A918B}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--tabOff);text-align:center;line-height:1.15}
 nav.tabs button.on{color:var(--g)}
 nav.tabs svg{width:24px;height:24px}
 .card{background:var(--card);border-radius:20px;margin:0 16px 12px;padding:16px;box-shadow:0 1px 2px rgba(31,93,58,.06),0 4px 16px rgba(31,93,58,.05)}
@@ -54,7 +54,7 @@ nav.tabs svg{width:24px;height:24px}
 .big{font:800 44px/1 'Inter Tight';letter-spacing:-.03em}
 .row{display:flex;align-items:center;gap:12px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:var(--leaf);color:var(--g);font-size:12px;font-weight:600}
-.chip.warn{background:#FBE7D7;color:var(--pd)}
+.chip.warn{background:#FBE7D7;color:var(--warnTxt)}
 .list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
 .list button:first-child{border-top:0}
 .dot{width:10px;height:10px;border-radius:5px;flex:none}
@@ -64,7 +64,7 @@ nav.tabs svg{width:24px;height:24px}
 #mapc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .mtop{position:absolute;top:14px;left:12px;right:12px;display:flex;gap:8px;z-index:2}
 .seg{display:flex;background:rgba(255,255,255,.95);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.seg button{height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
+.seg button{height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--ink);color:#fff}
 .fab{position:absolute;right:12px;width:44px;height:44px;border-radius:22px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:2;font-size:20px}
 .legend{position:absolute;left:12px;bottom:100px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--mut);box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
@@ -96,7 +96,7 @@ nav.tabs svg{width:24px;height:24px}
 .bars .r{display:flex;align-items:center;gap:10px;font-size:12px;height:18px;margin:3px 0;width:100%}
 .bars .r span:first-child{width:22px;color:var(--mut);text-align:right}
 .bars .r i{display:block;height:10px;border-radius:5px;background:#8FBF98}
-.bars .r.low i{background:var(--p)}.bars .r b{font-weight:600;width:30px}
+.bars .r.low i{background:var(--p)}.bars .r b{font-weight:600;width:58px;white-space:nowrap}
 /* scan */
 .pulse{width:12px;height:12px;border-radius:6px;background:var(--err);box-shadow:0 0 0 0 rgba(179,38,30,.5);animation:pl 1.6s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 10px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
@@ -111,6 +111,10 @@ nav.tabs svg{width:24px;height:24px}
 #tip h3{margin:0 0 6px;font:700 19px 'Inter Tight'}
 #tip p{margin:0 0 14px;color:var(--mut);font-size:14px}
 .dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:#D8D4C8}.dots i.on{background:var(--g);width:18px}
+.skel .card,.skel .list button{position:relative;overflow:hidden}.skel .card>*{visibility:hidden}.skel .card{background:linear-gradient(90deg,#ECE9E1 0,#F6F4EE 50%,#ECE9E1 100%);background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.spin{width:18px;height:18px;border-radius:9px;border:2.5px solid rgba(31,93,58,.25);border-top-color:#1F5D3A;animation:rot .8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px}@keyframes rot{to{transform:rotate(360deg)}}
+.lang{position:absolute;top:18px;right:20px;display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}.lang button{height:36px;min-width:44px;padding:0 10px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}.lang button.on{background:#fff;color:var(--g)}
+.stepn{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
 .toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:50;white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -121,42 +125,43 @@ nav.tabs svg{width:24px;height:24px}
 <div id="dev"><div id="app">
 
 <section class="scr on" id="signin">
+ <div class="lang" role="group" aria-label="Language"><button data-lang="az">AZ</button><button data-lang="en" class="on">EN</button></div>
  <div class="hero">
   <div class="logo"><svg width="44" height="44" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#fff"/><circle cx="13" cy="11" r="6" fill="none" stroke="#1F5D3A" stroke-width="2"/><path d="M13 17v5" stroke="#1F5D3A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
-  <div style="font:600 24px/1.25 'Inter Tight';max-width:290px">Know every tree. Count every fruit.</div>
+  <div style="font:600 24px/1.25 'Inter Tight';max-width:290px" data-t="tag">Know every tree. Count every fruit.</div>
  </div>
- <label for="phone" style="font-size:13px;opacity:.85;margin-bottom:8px">Phone number</label>
+ <label for="phone" style="font-size:13px;opacity:.85;margin-bottom:8px" data-t="phone">Phone number</label>
  <div class="field"><span class="mut">+994</span><input id="phone" inputmode="tel" value="50 123 45 67" aria-label="Phone number"></div>
- <button class="btn" id="toOtp" style="background:#fff;color:var(--g);margin-top:12px">Continue</button>
+ <button class="btn" id="toOtp" style="background:#fff;color:var(--g);margin-top:12px" data-t="cont">Continue</button>
 </section>
 
 <section class="scr" id="otp" style="padding:24px 24px 32px">
  <button aria-label="Back" id="otpBack" style="width:44px;height:44px;margin-left:-10px;font-size:22px">←</button>
- <h1 class="h1" style="margin-top:20px">Enter the code</h1>
- <div class="mut" style="margin-top:6px">Sent by SMS to +994 50 123 45 67</div>
+ <h1 class="h1" style="margin-top:20px" data-t="code">Enter the code</h1>
+ <div class="mut" style="margin-top:6px"><span data-t="sent">Sent by SMS to</span> +994 50 123 45 67</div>
  <div class="otp" aria-label="Code"><span></span><span></span><span></span><span></span></div>
- <div class="mut" style="font-size:13px">Filling in the demo code…</div>
+ <div class="mut" style="font-size:13px" id="otpMsg"><span data-t="otpFill">Filling in the demo code…</span></div>
 </section>
 
 <section class="scr" id="main">
  <div class="view on" id="v-home">
-  <div class="top"><div><div class="mut" style="font-size:13px">Quba Apple Farm</div><div class="h1" style="font-size:24px">Good morning, Leyla</div></div><button class="av" id="openProfile" aria-label="Profile">LH</button></div>
+  <div class="top"><div><div class="mut" style="font-size:13px">Quba Apple Farm</div><div class="h1" style="font-size:24px" data-t="morning">Good morning, Leyla</div></div><button class="av" id="openProfile" aria-label="Profile">LH</button></div>
   <div class="card" id="harvestCard" style="margin-top:6px">
-   <div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px">Expected harvest</span><span class="chip">Scanned 3 Oct</span></div>
-   <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big" id="hTons">412</span><span style="font:600 18px 'Inter Tight'">tonnes</span></div>
+   <div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px" data-t="expH">Expected harvest</span><span class="chip" data-t="scanned3">Scanned 3 Oct</span></div>
+   <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big" id="hTons">412</span><span style="font:600 18px 'Inter Tight'" data-t="tonnes">tonnes</span></div>
    <div class="mut" style="font-size:13px;margin-top:4px" id="hRange">378–446 t · 28.4 ha · 6 blocks</div>
    <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px" id="hBar"></div>
   </div>
-  <div class="card" style="padding:0;overflow:hidden"><button id="latest" style="display:block;width:100%;text-align:left"><img src="img/big.jpg" alt="Latest scan photo with detected apples" style="width:100%;aspect-ratio:16/8;object-fit:cover;display:block"><div class="row" style="padding:12px 16px;justify-content:space-between"><span><b style="font-weight:600">Latest scan · Block 3</b><br><span class="mut" style="font-size:13px" id="latestSub"></span></span><span class="mut">›</span></div></button></div>
-  <div class="sec">Needs a look</div>
+  <div class="card" style="padding:0;overflow:hidden"><button id="latest" style="display:block;width:100%;text-align:left"><img src="img/big.jpg" alt="Latest scan photo with detected apples" style="width:100%;aspect-ratio:16/8;object-fit:cover;display:block"><div class="row" style="padding:12px 16px;justify-content:space-between"><span><b style="font-weight:600" data-t="latest">Latest scan · Block 3</b><br><span class="mut" style="font-size:13px" id="latestSub"></span></span><span class="mut">›</span></div></button></div>
+  <div class="sec" data-t="needs">Needs a look</div>
   <div class="card list" id="alerts" style="padding:6px 18px"></div>
-  <div class="sec">Blocks</div>
+  <div class="sec" data-t="blocks">Blocks</div>
   <div class="card list" id="homeBlocks" style="padding:6px 18px"></div>
  </div>
 
  <div class="view" id="v-map">
   <canvas id="mapc" aria-label="Satellite map of the farm. Tap a tree to open it."></canvas>
-  <div class="mtop"><div class="seg" role="tablist" aria-label="Layer"><button class="on" data-layer="fruit">Fruit</button><button data-layer="missing">Missing</button><button data-layer="none">Plain</button></div></div>
+  <div class="mtop"><div class="seg" role="tablist" aria-label="Layer"><button class="on" data-layer="fruit" data-t="fruitL">Fruit</button><button data-layer="missing" data-t="missL">Missing</button><button data-layer="none" data-t="photoL">Satellite</button></div></div>
   <button class="fab" style="top:66px" id="zin" aria-label="Zoom in">+</button>
   <button class="fab" style="top:116px" id="zout" aria-label="Zoom out">−</button>
   <button class="fab" style="top:166px" id="zfit" aria-label="Show whole farm"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="#14201A" stroke-width="2"/></svg></button>
@@ -164,44 +169,44 @@ nav.tabs svg{width:24px;height:24px}
  </div>
 
  <div class="view" id="v-blocks">
-  <div class="top"><h1 class="h1">Blocks</h1></div>
+  <div class="top"><h1 class="h1" data-t="blocks">Blocks</h1></div>
   <div id="blockList"></div>
  </div>
 
  <div class="view" id="v-scan"></div>
 
  <nav class="tabs" aria-label="Main">
-  <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
-  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</button>
-  <button data-tab="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Blocks</button>
-  <button data-tab="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Scan</button>
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="tab_home">Home</span></button>
+  <button data-tab="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span data-t="tab_map">Map</span></button>
+  <button data-tab="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="tab_blocks">Blocks</span></button>
+  <button data-tab="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span data-t="tab_scan">Scan</span></button>
  </nav>
 </section>
 
 <section class="scr" id="blk"></section>
 
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="treeSheet" role="dialog" aria-label="Tree"></div>
+<div class="sheet" id="treeSheet" role="dialog" aria-modal="true" aria-label="Tree"></div>
 <div class="sheet" id="profile" role="dialog" aria-label="Profile">
  <div class="grab"></div>
  <div class="row"><div class="av" style="width:56px;height:56px;border-radius:28px;font-size:18px">LH</div><div><b style="font-size:17px">Leyla Hasanova</b><div class="mut" style="font-size:13px">Owner · Quba Apple Farm</div></div></div>
  <div class="list" style="margin-top:16px">
-  <button id="replayTour"><span style="flex:1">Show the tour again</span><span class="mut">›</span></button>
-  <button><span style="flex:1">Language</span><span class="mut">Azərbaycan ›</span></button>
-  <button><span style="flex:1">Fruit weight for harvest estimate</span><span class="mut">200 g ›</span></button>
-  <button id="signOut"><span style="flex:1;color:var(--err)">Sign out</span></button>
+  <button id="replayTour"><span style="flex:1" data-t="replay">Show the tour again</span><span class="mut">›</span></button>
+  <button id="langRow"><span style="flex:1" data-t="langL">Language</span><span class="mut" id="langV">English ›</span></button>
+  <button id="fwRow"><span style="flex:1" data-t="fwL">Fruit weight for harvest estimate</span><span class="mut" id="fwV">200 g ›</span></button>
+  <button id="signOut"><span style="flex:1;color:var(--err)" data-t="out">Sign out</span></button>
  </div>
 </div>
 
-<div id="viewer" role="dialog" aria-label="Tree photo">
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Tree photo">
  <div class="vbar"><button id="vClose" aria-label="Close" style="width:44px;height:44px;font-size:22px">✕</button><span class="mono" id="vId"></span><span style="width:44px"></span></div>
  <img id="vImg" alt="" style="width:100%;height:auto;display:block;margin:auto 0">
  <div class="vbar" style="padding-bottom:28px"><div class="seg" id="vFace" style="margin:0 auto"><button class="on" data-f="0">Close-up</button><button data-f="1">Full frame</button></div></div>
  <div style="text-align:center;padding:0 0 22px;font-size:13px;color:#bbb" id="vCount"></div>
 </div>
 
-<div id="tour" aria-live="polite"><div id="hole"></div><div id="tip"><h3 id="tT"></h3><p id="tP"></p><div class="row" style="justify-content:space-between"><div class="dots" id="tD"></div><div class="row" style="gap:8px"><button id="tSkip" class="mut" style="height:40px;padding:0 10px;font-weight:600">Skip</button><button id="tNext" style="height:40px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;font-weight:700">Next</button></div></div></div></div>
-<div class="toast" id="toast"></div>
+<div id="tour" aria-live="polite"><div id="hole"></div><div id="tip"><h3 id="tT"></h3><p id="tP"></p><div class="row" style="justify-content:space-between"><div class="dots" id="tD"></div><div class="row" style="gap:8px"><button id="tSkip" class="mut" style="height:44px;padding:0 12px;font-weight:600">Skip</button><button id="tNext" style="height:44px;padding:0 18px;border-radius:999px;background:var(--g);color:#fff;font-weight:700">Next</button></div></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div></div>
 
 <script>
@@ -263,6 +268,37 @@ const photoOf=t=>{const set=(t.b===1||t.b===3)?GREEN:RED;return set[(t.row*7+t.k
 const fullOf=t=>(t.b===1||t.b===3)?'big':'redfull';
 const TILES=[[19,5],[20,36],[21,284],[22,25],[23,14],[24,222],[25,94],[26,246],[27,48],[28,140],[29,177],[30,174],[31,124],[32,138],[33,24],[34,146],[35,222],[36,15]];
 
+
+/* ---------- language: Azerbaijani first (localization-design) ---------- */
+const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nömrəsi',cont:'Davam et',code:'Kodu daxil edin',sent:'SMS ilə göndərildi:',otpFill:'Demo kod daxil edilir…',otpCheck:'Kod yoxlanılır…',
+ morning:'Sabahınız xeyir, Leyla',expH:'Gözlənilən məhsul',scanned3:'3 okt skan edildi',tonnes:'ton',latest:'Son skan · Blok 3',needs:'Diqqət tələb edir',blocks:'Bloklar',
+ tab_home:'Əsas',tab_map:'Xəritə',tab_blocks:'Bloklar',tab_scan:'Skan',fruitL:'Meyvə',missL:'İtkin',photoL:'Peyk',tapTree:'İstənilən ağaca toxunun',
+ replay:'Turu yenidən göstər',langL:'Dil',fwL:'Məhsul hesabı üçün meyvə çəkisi',out:'Çıxış',
+ scan:'Skan',youAt:'Siz buradasınız',cam:'Kamera',ready:'Hazır',store:'Yaddaş',left:'31 saat qalıb',start:'Skanı başlat',drive:'3–5 km/saat sürün. Cərgələr avtomatik sayılır.',
+ scanning:'Skan edilir',counted:'ağac sayıldı',rowOf:'Cərgə {r} / 24',kmh:'km/saat',block:'Blok',a1t:'Blok 3, cərgə 4 və 17',a1p:'Qalanlardan 35% az meyvə',a2t:'Blok 4, şərq tərəfi',a2p:'Təsərrüfat ortalamasından {p}%',a3t:'{n} itkin ağac',a3p:'Yenidən əkin siyahısı hazırdır',nbl:'6 blok',treesW:'ağac',camera:'kamera',end:'Skanı bitir',endQ:'Skan bitirilsin?',endP:'Skan edilənlər saxlanılır. Növbəti dəfə {r}-ci cərgədən davam edilir.',keep:'Skana davam et',
+ nice:'Əla iş, Elvin',scannedIn:'Blok 3 skan edildi:',trees:'ağac',rows:'cərgə',sending:'Xəritəyə göndərilir',nosig:'Siqnal yoxdur? Əhatə zonasına qayıdanda göndəriləcək.',sentOk:'Göndərildi ✓',seeMap:'Xəritədə bax',onMap:'Nəticələr xəritədədir',
+ next:'Növbəti',skip:'Keç',got:'Aydındır',of:'{i} / {n}',
+ t1:'Məhsulunuz bir baxışda',p1:'Hər skan bütün təsərrüfat üçün gözlənilən tonu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Xəritədə görmək üçün birinə toxunun.',
+ t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni göstərir. Yaxınlaşdırın və ağaca toxunaraq fotosunu görün.',t4:'Ağaca toxunun',p4:'Sınayın: fotosunu və saylarını açmaq üçün istənilən nöqtəyə toxunun.',
+ t5:'Skan iki toxunuşdur',p5:'Sürücü bir dəfə Başlat, bir dəfə Bitir basır. Trsee bloku tapır və cərgələri özü sayır.'},
+ en:{tag:'Know every tree. Count every fruit.',phone:'Phone number',cont:'Continue',code:'Enter the code',sent:'Sent by SMS to',otpFill:'Filling in the demo code…',otpCheck:'Checking the code…',
+ morning:'Good morning, Leyla',expH:'Expected harvest',scanned3:'Scanned 3 Oct',tonnes:'tonnes',latest:'Latest scan · Block 3',needs:'Needs a look',blocks:'Blocks',
+ tab_home:'Home',tab_map:'Map',tab_blocks:'Blocks',tab_scan:'Scan',fruitL:'Fruit',missL:'Missing',photoL:'Satellite',tapTree:'Tap any tree',
+ replay:'Show the tour again',langL:'Language',fwL:'Fruit weight for harvest estimate',out:'Sign out',
+ scan:'Scan',youAt:'You are at',cam:'Camera',ready:'Ready',store:'Storage',left:'31 h left',start:'Start scan',drive:'Drive at 3–5 km/h. Rows are counted on their own.',
+ scanning:'Scanning',counted:'trees counted',rowOf:'Row {r} of 24',kmh:'km/h · good',block:'Block',a1t:'Block 3, rows 4 and 17',a1p:'35% less fruit than the rest',a2t:'Block 4, east side',a2p:'{p}% vs farm average',a3t:'{n} missing trees',a3p:'Replant list ready',nbl:'6 blocks',treesW:'trees',camera:'camera',end:'End scan',endQ:'End the scan?',endP:'Trsee saves what is scanned so far. Next time it picks up at row {r}.',keep:'Keep scanning',
+ nice:'Nice work, Elvin',scannedIn:'Block 3 scanned in',trees:'trees',rows:'rows',sending:'Sending to the map',nosig:'No signal? It sends when you are back in range.',sentOk:'Sent ✓',seeMap:'See it on the map',onMap:'Results are on the map',
+ next:'Next',skip:'Skip',got:'Got it',of:'Step {i} of {n}',
+ t1:'Your harvest, at a glance',p1:'Every scan updates the expected tonnes for the whole farm.',t2:'What needs a look',p2:'Weak rows and missing trees, found for you. Tap one to see it on the map.',
+ t3:'Every tree on the map',p3:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',t4:'Tap a tree',p4:'Try it: tap any dot to open the tree’s photo and counts.',
+ t5:'Scanning is two taps',p5:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.'}};
+let lang='en';try{lang=localStorage.getItem('trsee-lang')||'en'}catch(e){}
+const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+function setLang(l){lang=l;try{localStorage.setItem('trsee-lang',l)}catch(e){}document.documentElement.lang=l;
+ $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('.lang [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ const lv=$('#langV');if(lv)lv.textContent=(l==='az'?'Azərbaycan':'English')+' ›';if(tab==='scan')renderScan();setLayer(layer);renderHome();$('#blockList .list').innerHTML=BL.map(b=>blockRow(b)).join('');$$('#blockList [data-blk]').forEach(e=>e.onclick=()=>openBlock(+e.dataset.blk));BL.forEach(b=>$$(`canvas[data-th="${b.n}"]`).forEach(cv=>thumb(cv,b)))}
+$$('.lang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
 /* ---------- navigation ---------- */
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id||(id==='blk'&&s.id==='main')))};
 let tab='home';
@@ -270,24 +306,24 @@ function go(t){tab=t;$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
 /* sign in */
-$('#toOtp').onclick=()=>{show('otp');const sp=$$('.otp span');sp.forEach(s=>s.textContent='');[4,7,1,9].forEach((d,i)=>setTimeout(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));setTimeout(()=>{show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,350)},1900)};
+$('#toOtp').onclick=()=>{show('otp');$('#otpMsg').innerHTML=`<span>${T('otpFill')}</span>`;const sp=$$('.otp span');sp.forEach(s=>s.textContent='');[4,7,1,9].forEach((d,i)=>setTimeout(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));setTimeout(()=>{$('#otpMsg').innerHTML=`<span class="spin"></span>${T('otpCheck')}`},1500);setTimeout(()=>{$('#v-home').classList.add('skel');setTimeout(()=>$('#v-home').classList.remove('skel'),650);show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,400)},2300)};
 $('#otpBack').onclick=()=>show('signin');
 
 /* ---------- home ---------- */
 function renderHome(){
- $('#hTons').textContent=tons;$('#latestSub').textContent=`3 Oct · ${fmt(BL[2].count)} trees · Rashad M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} t · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ha · 6 blocks`;
+ $('#hTons').textContent=tons;$('#latestSub').textContent=`3 Oct · ${fmt(BL[2].count)} ${T('treesW')} · Rashad M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} t · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ha · ${T('nbl')}`;
  $('#hBar').innerHTML=BL.map(b=>`<i style="flex:${b.tons};background:${ramp(pct(b.per)/100)}" title="Block ${b.n}"></i>`).join('');
  const b4=BL[3],b3=BL[2];
  $('#alerts').innerHTML=`
- <button data-go="rows3"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">Block 3, rows 4 and 17</b><br><span class="mut" style="font-size:13px">35% less fruit than the rest</span></span><span class="mut">›</span></button>
- <button data-go="b4"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">Block 4, east side</b><br><span class="mut" style="font-size:13px">${pct(b4.per)}% vs farm average</span></span><span class="mut">›</span></button>
- <button data-go="miss"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1"><b style="font-weight:600">${BL.reduce((s,b)=>s+b.miss,0)} missing trees</b><br><span class="mut" style="font-size:13px">Replant list ready</span></span><span class="mut">›</span></button>`;
+ <button data-go="rows3"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a1t')}</b><br><span class="mut" style="font-size:13px">${T('a1p')}</span></span><span class="mut">›</span></button>
+ <button data-go="b4"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a2t')}</b><br><span class="mut" style="font-size:13px">${T('a2p',{p:pct(b4.per)})}</span></span><span class="mut">›</span></button>
+ <button data-go="miss"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1"><b style="font-weight:600">${T('a3t',{n:BL.reduce((s,b)=>s+b.miss,0)})}</b><br><span class="mut" style="font-size:13px">${T('a3p')}</span></span><span class="mut">›</span></button>`;
  $('#homeBlocks').innerHTML=BL.map(b=>blockRow(b)).join('');
  $$('#alerts button').forEach(e=>e.onclick=()=>{const g=e.dataset.go;if(g==='miss'){go('map');setLayer('missing');fit()}else if(g==='b4')openBlock(4);else{go('map');setLayer('fruit');focus(BL[2])}});
  $$('[data-blk]').forEach(e=>e.onclick=()=>openBlock(+e.dataset.blk));$('#latest').onclick=()=>openBlock(3);
  BL.forEach(b=>$$(`canvas[data-th="${b.n}"]`).forEach(cv=>thumb(cv,b)));
 }
-const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">Block ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${b.ha} ha</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
+const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">${T('block')} ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${b.ha} ha</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
 function thumb(cv,b){const c=cv.getContext('2d');c.drawImage(sat,b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height)}
 
 /* ---------- blocks tab ---------- */
@@ -303,19 +339,19 @@ function openBlock(n){const b=BL[n-1],p=pct(b.per);
  <div style="padding:18px 20px 6px"><h1 class="h1">Block ${b.n}</h1><div class="mut">${b.v} · ${b.ha} ha · ${b.rows} rows</div></div>
  <div class="kv" style="margin:12px 16px"><div><b>${b.tons} t</b><span>expected</span></div><div><b>${b.per}</b><span>fruit / tree <span style="color:${p<0?'#B4520F':'#2E7D4F'};font-weight:600">${p>0?'+':''}${p}%</span></span></div><div><b>${fmt(b.live)}</b><span>trees</span></div></div>
  <div class="card"><div class="row" style="justify-content:space-between"><b style="font-weight:600">Fruit per tree by row</b><span class="mut" style="font-size:12px">avg ${avg}</span></div>
- <div class="bars" style="margin-top:10px">${rows.map((v,i)=>`<div class="r ${v<avg*.8?'low':''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}</b></div>`).join('')}</div></div>
+ <div class="bars" style="margin-top:10px" role="list">${rows.map((v,i)=>`<div class="r ${v<avg*.8?'low':''}" role="listitem" aria-label="Row ${i+1}: ${v} fruit per tree${v<avg*.8?', low':''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}${v<avg*.8?' <small style="color:var(--warnTxt);font-weight:700">low</small>':''}</b></div>`).join('')}</div></div>
  <div class="sec" style="margin-top:8px">Row 9 photos</div>
- <div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px">${TILES.map(([n,f])=>`<figure style="margin:0;flex:none;width:132px;scroll-snap-align:start"><img src="img/t${n}.jpg" alt="Tree ${n}" style="width:132px;height:99px;object-fit:cover;border-radius:12px;display:block"><figcaption style="font-size:12px;margin-top:4px"><b style="font-weight:600">Tree ${n}</b> <span class="mut">${f} fruit</span></figcaption></figure>`).join('')}</div>
+ <div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px">${TILES.map(([n,f])=>`<button data-tile="${n}" style="margin:0;flex:none;width:132px;scroll-snap-align:start;text-align:left" aria-label="Open photo of tree ${n}, ${f} fruit"><img src="img/t${n}.jpg" alt="" style="width:132px;height:99px;object-fit:cover;border-radius:12px;display:block"><span style="display:block;font-size:12px;margin-top:4px"><b style="font-weight:600">Tree ${n}</b> <span class="mut">${f} fruit</span></span></button>`).join('')}</div>
  <div class="card list" style="padding:6px 18px"><button id="bMiss"><span class="dot" style="background:#E36F1E"></span><span style="flex:1">${b.miss} missing trees</span><span class="mut">Show ›</span></button><button id="bPdf"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1">Block report (PDF)</span><span class="mut">Share ›</span></button></div>
  <div class="sec">Scans</div>
- <div class="card list" style="padding:6px 18px"><button><span style="flex:1">3 Oct · before harvest</span><b>${b.per}</b></button><button><span style="flex:1">14 Jul · fruitlets</span><b>${Math.round(b.per*1.4)}</b></button><button><span style="flex:1">22 Mar · trees only</span><span class="mut">—</span></button></div>
+ <div class="card" style="padding:6px 18px">${[['3 Oct · before harvest',b.per],['14 Jul · fruitlets',Math.round(b.per*1.4)],['22 Mar · trees only','—']].map(([l,v],i)=>`<div class="row" style="justify-content:space-between;padding:12px 0;${i?'border-top:1px solid var(--line)':''}"><span>${l}</span><b>${v}</b></div>`).join('')}<div class="mut" style="font-size:12px;padding:0 0 8px">Fruit per tree</div></div>
  </div>`;
  const cv=$('#bHead'),c=cv.getContext('2d'),sw=b.w+20,sh=sw*420/780;c.drawImage(sat,(b.x-9)*PX,(b.y+b.len/2-sh/2)*PX,sw*PX,sh*PX,0,0,780,420);
  $('#blk').classList.add('on');
  $('#bBack').onclick=()=>$('#blk').classList.remove('on');
  $('#bMap').onclick=()=>{$('#blk').classList.remove('on');go('map');setLayer('fruit');focus(b)};
  $('#bMiss').onclick=()=>{$('#blk').classList.remove('on');go('map');setLayer('missing');focus(b)};
- $('#bPdf').onclick=()=>toast('Report ready to share');
+ $('#bPdf').onclick=()=>toast('Report ready to share');$$('#blk [data-tile]').forEach(x=>x.onclick=()=>{const t=b.trees.find(z=>z.row===9&&!z.miss);vt=t;vf=0;$('#vId').textContent='Row 9 · Tree '+x.dataset.tile;$('#vImg').src=`img/t${x.dataset.tile}.jpg`;$('#vFace').style.display='none';$('#vCount').textContent='Pilot scan frame. Boxes show fruit found by the Trsee model.';$('#viewer').classList.add('on')});
 }
 
 /* ---------- map ---------- */
@@ -335,7 +371,7 @@ function draw(){if(!vw)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#6C
  const m=S<1.5?100:S<4?50:20;cx.fillStyle='#fff';cx.font='600 11px Inter';cx.fillText(m+' m',vw-16-m*S,vh-102);cx.fillRect(vw-16-m*S,vh-98,m*S,3);
 }
 function setLayer(l){layer=l;$$('[data-layer]').forEach(b=>b.classList.toggle('on',b.dataset.layer===l));
- $('#legend').innerHTML=l==='fruit'?`Fruit per tree vs farm (${farmPer})<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="row" style="justify-content:space-between"><span>less</span><span>more</span></div>`:l==='missing'?`<span class="row" style="gap:6px"><span class="dot" style="background:#E36F1E"></span>${BL.reduce((s,b)=>s+b.miss,0)} missing or dead trees</span>`:'Tap any tree';draw()}
+ $('#legend').innerHTML=l==='fruit'?`Fruit per tree vs farm (${farmPer})<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="row" style="justify-content:space-between"><span>less</span><span>more</span></div>`:l==='missing'?`<span class="row" style="gap:6px"><span class="dot" style="background:#E36F1E"></span>${BL.reduce((s,b)=>s+b.miss,0)} missing or dead trees</span>`:T('tapTree');draw()}
 $$('[data-layer]').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
 const zoom=(f,px=vw/2,py=vh/2)=>{const ns=Math.max(.8,Math.min(40,S*f));TX=px-(px-TX)*ns/S;TY=py-(py-TY)*ns/S;S=ns;draw()};
 $('#zin').onclick=()=>zoom(1.6);$('#zout').onclick=()=>zoom(1/1.6);$('#zfit').onclick=fit;
@@ -356,7 +392,7 @@ function openTree(t){sel=t;draw();const b=BL[t.b-1],row=b.trees.filter(x=>x.row=
  if(t.miss){sh.innerHTML=`<div class="grab"></div><div class="mono" style="font-weight:600">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · Row ${t.row} · Tree ${t.k}</div><div class="card" style="margin:14px 0;background:#FBE7D7;color:#7A3A0B">No tree found at this spot in the last two scans. Added to the replant list.</div><button class="btn ghost" id="tClose">Close</button>`}
  else{const d=Math.round((t.f-ra)/ra*100),mx=Math.max(t.july,t.f);
  sh.innerHTML=`<div class="grab"></div>
- <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="mono" style="font-weight:600;font-size:15px">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · ${b.v} · Row ${t.row} · Tree ${t.k}</div></div><button id="tClose" aria-label="Close" style="width:36px;height:36px;border-radius:18px;background:var(--bg)">✕</button></div>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="mono" style="font-weight:600;font-size:15px">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · ${b.v} · Row ${t.row} · Tree ${t.k}</div></div><button id="tClose" aria-label="Close" style="width:44px;height:44px;border-radius:22px;background:var(--bg);flex:none">✕</button></div>
  <button class="photo" id="tPhoto" style="display:block;width:100%;margin-top:14px;aspect-ratio:4/3" aria-label="Open photo"><img src="img/${photoOf(t)}.jpg" alt="Scan photo of the tree with detected fruit outlined" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600">Tap to open</span></button>
  <div style="display:flex;align-items:baseline;gap:8px;margin-top:16px"><span class="big" style="font-size:40px">${t.f}</span><span class="mut">visible fruit</span><span class="chip ${d<0?'warn':''}" style="margin-left:auto">${d>0?'+':''}${d}% vs row</span></div>
  <div class="kv"><div><b>${t.w}</b><span>west face</span></div><div><b>${t.e}</b><span>east face</span></div><div><b>${t.h} m</b><span>height</span></div></div>
@@ -366,38 +402,40 @@ function openTree(t){sel=t;draw();const b=BL[t.b-1],row=b.trees.filter(x=>x.row=
  $('#tPhoto').onclick=()=>openViewer(t)}
  $('#tClose').onclick=closeSheets;scrim.classList.add('on');sh.classList.add('on')}
 let vt=null,vf=0;
-function openViewer(t){vt=t;vf=0;$('#vId').textContent=t.id;renderV();$('#viewer').classList.add('on')}
+function openViewer(t){vt=t;vf=0;$('#vFace').style.display='';$('#vId').textContent=t.id;renderV();$('#viewer').classList.add('on')}
 function renderV(){$('#vImg').src=`img/${vf?fullOf(vt):photoOf(vt)}.jpg`;$$('#vFace button').forEach(b=>b.classList.toggle('on',+b.dataset.f===vf));$('#vCount').textContent=`Green boxes: fruit found by the Trsee model · ${vt.f} fruit on this tree`}
 $$('#vFace button').forEach(b=>b.onclick=()=>{vf=+b.dataset.f;renderV()});$('#vClose').onclick=()=>$('#viewer').classList.remove('on');
 
 /* ---------- profile ---------- */
 $('#openProfile').onclick=()=>{scrim.classList.add('on');$('#profile').classList.add('on')};
 $('#replayTour').onclick=()=>{closeSheets();startTour()};
+let fwg=200;$('#fwRow').onclick=()=>{fwg=fwg>=240?160:fwg+20;$('#fwV').textContent=fwg+' g ›';const nt=Math.round(BL.reduce((s,b)=>s+b.fruit,0)*1.22*fwg/1e6);$('#hTons').textContent=nt;toast(`Expected harvest: ${nt} t`)};
+$('#langRow').onclick=()=>setLang(lang==='az'?'en':'az');
 $('#signOut').onclick=()=>{closeSheets();show('signin')};
 
 /* ---------- scan (driver) ---------- */
 let scanState='ready',sec=0,cnt=0,timer=null,rowNow=1;
 function renderScan(){const v=$('#v-scan');clearInterval(timer);
- if(scanState==='ready')v.innerHTML=`<div class="top"><h1 class="h1">Scan</h1><span class="chip"><span class="dot" style="background:#2E7D4F;width:8px;height:8px"></span>TR-A01</span></div>
-  <div class="card" style="padding:0;overflow:hidden"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div style="padding:14px 18px"><div class="mut" style="font-size:12px;font-weight:600">You are at</div><div style="font:700 20px 'Inter Tight'">Block 3 · Golden Delicious</div></div></div>
-  <div class="card" style="padding:4px 18px"><div class="check"><span class="ok">${ck}</span><span style="flex:1">Camera</span><span class="mut">Ready</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">GPS</span><span class="mut">±1.2 m</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">Storage</span><span class="mut">31 h left</span></div></div>
-  <div class="dock"><button class="btn" id="sStart"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="#fff"/></svg>Start scan</button><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">Drive at 3–5 km/h. Rows are counted on their own.</div></div>`;
- if(scanState==='run')v.innerHTML=`<div class="top"><div class="row" style="gap:8px;font-weight:700;color:var(--err)"><span class="pulse"></span>Scanning</div><span class="mono" style="font-weight:600;font-size:17px" id="sT">00:00:00</span></div>
-  <div style="padding:8px 20px 0"><div class="big" style="font-size:76px" id="sC">0</div><div class="mut" style="font-size:16px">trees counted</div></div>
-  <div class="card" style="padding:0;overflow:hidden;margin-top:18px"><div class="row" style="justify-content:space-between;padding:14px 18px 10px"><b style="font-weight:600">Block 3</b><span class="mut" id="sR">Row 1 of 24</span></div><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas></div>
-  <div class="kv" style="margin:0 16px 14px"><div><b>4.2</b><span>km/h · good</span></div><div><b>OK</b><span>camera</span></div><div><b>±1.2</b><span>m GPS</span></div></div>
-  <div class="dock"><button class="btn line" id="sEnd"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#14201A"/></svg>End scan</button></div>`;
+ if(scanState==='ready')v.innerHTML=`<div class="top"><h1 class="h1">${T('scan')}</h1><span class="chip"><span class="dot" style="background:#2E7D4F;width:8px;height:8px"></span>TR-A01</span></div>
+  <div class="card" style="padding:0;overflow:hidden"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div style="padding:14px 18px"><div class="mut" style="font-size:12px;font-weight:600">${T('youAt')}</div><div style="font:700 20px 'Inter Tight'">${T('block')} 3 · Golden Delicious</div></div></div>
+  <div class="card" style="padding:4px 18px"><div class="check"><span class="ok">${ck}</span><span style="flex:1">${T('cam')}</span><span class="mut">${T('ready')}</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">GPS</span><span class="mut">±1.2 m</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">${T('store')}</span><span class="mut">${T('left')}</span></div></div>
+  <div class="dock"><button class="btn" id="sStart"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="#fff"/></svg>${T('start')}</button><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">${T('drive')}</div></div>`;
+ if(scanState==='run')v.innerHTML=`<div class="top"><div class="row" style="gap:8px;font-weight:700;color:var(--err)"><span class="pulse"></span>${T('scanning')}</div><span class="mono" style="font-weight:600;font-size:17px" id="sT">00:00:00</span></div>
+  <div style="padding:8px 20px 0"><div class="big" style="font-size:76px" id="sC">0</div><div class="mut" style="font-size:16px">${T('counted')}</div></div>
+  <div class="card" style="padding:0;overflow:hidden;margin-top:18px"><div class="row" style="justify-content:space-between;padding:14px 18px 10px"><b style="font-weight:600">${T('block')} 3</b><span class="mut" id="sR">${T('rowOf',{r:rowNow})}</span></div><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas></div>
+  <div class="kv" style="margin:0 16px 14px"><div><b>4.2</b><span>${T('kmh')}</span></div><div><b>OK</b><span>${T('camera')}</span></div><div><b>±1.2</b><span>m GPS</span></div></div>
+  <div class="dock"><button class="btn line" id="sEnd"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#14201A"/></svg>${T('end')}</button></div>`;
  if(scanState==='done')v.innerHTML=`<div style="padding:40px 24px 0"><div class="ok pop glow" style="width:72px;height:72px;border-radius:36px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F5D3A" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-  <div class="rise"><h1 class="h1" style="margin-top:24px">Nice work, Elvin</h1><div class="mut">Block 3 scanned in ${fmtT(sec).replace(/^00:/,'')}</div></div></div>
-  <div class="kv" style="margin:20px 16px"><div><b>${fmt(cnt)}</b><span>trees</span></div><div><b>${Math.max(1,rowNow-1)}</b><span>rows</span></div><div><b>${Math.max(0.1,cnt*SP*RS/10000).toFixed(1)}</b><span>ha</span></div></div>
-  <div class="card"><div class="row" style="justify-content:space-between;font-size:14px"><b style="font-weight:600">Sending to the map</b><span class="mut" id="upP">0%</span></div><div class="prog" style="margin-top:10px"><i id="upB"></i></div><div class="mut" style="font-size:13px;margin-top:10px">No signal? It sends when you are back in range.</div></div>
-  <div class="dock"><button class="btn" id="sDone">See it on the map</button></div>`;
+  <div class="rise"><h1 class="h1" style="margin-top:24px">${T('nice')}</h1><div class="mut">${T('scannedIn')} ${fmtT(sec).replace(/^00:/,'')}</div></div></div>
+  <div class="kv" style="margin:20px 16px"><div><b>${fmt(cnt)}</b><span>${T('trees')}</span></div><div><b>${Math.max(1,rowNow-1)}</b><span>${T('rows')}</span></div><div><b>${Math.max(0.1,cnt*SP*RS/10000).toFixed(1)}</b><span>ha</span></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;font-size:14px"><b style="font-weight:600">${T('sending')}</b><span class="mut" id="upP">0%</span></div><div class="prog" style="margin-top:10px"><i id="upB"></i></div><div class="mut" style="font-size:13px;margin-top:10px">${T('nosig')}</div></div>
+  <div class="dock"><button class="btn" id="sDone">${T('seeMap')}</button></div>`;
  drawMini();
  if(scanState==='ready')$('#sStart').onclick=()=>{scanState='run';sec=0;cnt=0;rowNow=1;renderScan()};
- if(scanState==='run'){timer=setInterval(()=>{sec+=7;cnt+=Math.round(7+Math.random()*4);rowNow=Math.min(24,1+Math.floor(cnt/26));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=`Row ${rowNow} of 24`;drawMini()},400);
-  $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">End the scan?</h2><p class="mut" style="margin:8px 0 18px">Trsee saves what is scanned so far. Next time it picks up at row ${rowNow}.</p><button class="btn dark" id="eYes">End scan</button><button class="btn ghost" id="eNo" style="margin-top:8px">Keep scanning</button>`;s.classList.add('on');
+ if(scanState==='run'){timer=setInterval(()=>{sec+=7;cnt+=Math.round(7+Math.random()*4);rowNow=Math.min(24,1+Math.floor(cnt/26));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=T('rowOf',{r:rowNow});drawMini()},400);
+  $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">${T('endQ')}</h2><p class="mut" style="margin:8px 0 18px">${T('endP',{r:rowNow})}</p><button class="btn dark" id="eYes">${T('end')}</button><button class="btn ghost" id="eNo" style="margin-top:8px">${T('keep')}</button>`;s.classList.add('on');
    $('#eYes').onclick=()=>{closeSheets();scanState='done';renderScan()};$('#eNo').onclick=closeSheets}}
- if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML='<b style="color:#2E7D4F">Sent ✓</b>';toast('Results are on the map')}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
+ if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML=`<b style="color:#2E7D4F">${T('sentOk')}</b>`;toast(T('onMap'))}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
 }
 const ck='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/></svg>';
 const fmtT=s=>[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -407,23 +445,23 @@ function drawMini(){const m=$('#sMap');if(!m)return;const c=m.getContext('2d'),b
 
 /* ---------- tour ---------- */
 const steps=[
- {el:'#harvestCard',t:'Your harvest, at a glance',p:'Every scan updates the expected tonnes for the whole farm.',pre:()=>go('home')},
- {el:'#alerts',t:'What needs a look',p:'Weak rows and missing trees, found for you. Tap one to see it on the map.',pre:()=>go('home')},
- {el:'nav.tabs [data-tab=map]',t:'Every tree on the map',p:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',pre:()=>go('home')},
- {el:'#mapc',t:'Tap a tree',p:'Try it: tap any dot to open the tree’s photo and counts.',pre:()=>{go('map');focus(BL[2])},pad:-60},
- {el:'nav.tabs [data-tab=scan]',t:'Scanning is two taps',p:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.',pre:()=>go('home')}];
+ {el:'#harvestCard',t:'t1',p:'p1',pre:()=>go('home')},
+ {el:'#alerts',t:'t2',p:'p2',pre:()=>go('home')},
+ {el:'nav.tabs [data-tab=map]',t:'t3',p:'p3',pre:()=>go('home')},
+ {el:'#mapc',t:'t4',p:'p4',pre:()=>{go('map');focus(BL[2])},pad:-60},
+ {el:'nav.tabs [data-tab=scan]',t:'t5',p:'p5',pre:()=>go('home')}];
 let si=0;
 function startTour(){si=0;$('#tour').classList.add('on');stepTour()}
 function stepTour(){const s=steps[si];s.pre&&s.pre();setTimeout(()=>{const a=app.getBoundingClientRect(),r=$(s.el).getBoundingClientRect(),p=s.pad??6;
  const hole=$('#hole');hole.style.left=(r.left-a.left-p)+'px';hole.style.top=(r.top-a.top-p)+'px';hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
- $('#tT').textContent=s.t;$('#tP').textContent=s.p;$('#tD').innerHTML=steps.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('');$('#tNext').textContent=si===steps.length-1?'Got it':'Next';
+ $('#tT').innerHTML=`<div class="stepn">${T('of',{i:si+1,n:steps.length})}</div>${T(s.t)}`;$('#tP').textContent=T(s.p);$('#tSkip').textContent=T('skip');$('#tD').innerHTML=steps.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('');$('#tNext').textContent=si===steps.length-1?T('got'):T('next');
  const tip=$('#tip'),below=r.top-a.top+r.height/2<a.height/2;tip.style.top=below?Math.min(r.bottom-a.top+p+14,a.height-190)+'px':Math.max(16,r.top-a.top-p-14-tip.offsetHeight)+'px'},60)}
 const endTour=()=>{$('#tour').classList.remove('on');try{localStorage.setItem('trsee-tour','1')}catch(e){}};
 $('#tNext').onclick=()=>{si++;si<steps.length?stepTour():endTour()};$('#tSkip').onclick=endTour;
 $('#restart').onclick=()=>{try{localStorage.removeItem('trsee-tour')}catch(e){}closeSheets();$('#blk').classList.remove('on');$('#viewer').classList.remove('on');$('#tour').classList.remove('on');scanState='ready';show('signin')};
 
 new ResizeObserver(()=>{if(tab==='map')sizeMap()}).observe(cv);
-renderHome();setLayer('fruit');
+renderHome();setLayer('fruit');setLang(lang);
 }
 </script>
 </body>
