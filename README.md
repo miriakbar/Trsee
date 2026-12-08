@@ -16,6 +16,8 @@ This repository holds the product design work so far. There is no production cod
 
 Both prototypes are single HTML files with no build step. They load fonts from Google Fonts; everything else is local.
 
+Both prototypes switch between Azerbaijani, Russian and English (sign-in screen or settings).
+
 ## Live versions
 
 - Phone app: https://claude.ai/artifact/KWBVVfqZoER9eriBmXqXAf
@@ -25,7 +27,7 @@ Both prototypes are single HTML files with no build step. They load fonts from G
 
 ## About the data
 
-- Farm, blocks, numbers and people are sample data.
+- Farm, blocks, numbers and people are sample data. Both apps show the same farm: Quba Orchard, 5.1 ha in 6 blocks, owned by Leyla Həsənova.
 - Tree photos are real detection frames from the Trsee pilot (partnership one-pager).
 - The satellite map is drawn in code, not a real image. Swap in a real orchard image when one is available.
 
