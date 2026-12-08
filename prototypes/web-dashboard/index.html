@@ -355,16 +355,19 @@ const BL=[
  {n:6,v:'Gala',x:140,y:262,rows:24,len:76,base:131,weak:[]}];
 const W=270,H=370;
 const trees=[];
-BL.forEach(b=>{const r=rng(b.n*99);b.trees=[];b.miss=0;b.fruit=0;b.july=0;b.w=(b.rows-1)*RS+6;
+BL.forEach(b=>{const r=rng(b.n*99),rb=rng(b.n*31+5);b.trees=[];b.miss=0;b.fruit=0;b.july=0;b.w=(b.rows-1)*RS+6;
+ const bumps=[0,1,2,3,4].map(()=>({x:rb()*b.w,y:rb()*b.len,a:(rb()-.5)*.3,s:15+rb()*15})); // soft yield patches
+ const patch=(x,y)=>bumps.reduce((s,p)=>s+p.a*Math.exp(-((x-p.x)**2+(y-p.y)**2)/(2*p.s*p.s)),0);
  for(let i=0;i<b.rows;i++){const rowW=b.weak.includes(i+1)?0.64:1;
   for(let j=0;j*SP<b.len;j++){
    const t={b:b.n,row:i+1,k:j+1,x:b.x+3+i*RS,y:b.y+3+j*SP+(r()-.5)*.25};
    t.miss=r()<0.016;
-   const f=Math.max(18,Math.round(b.base*rowW*(1+0.09*Math.sin(i*.55+b.n)+0.08*Math.sin(j*.13+b.n*2)+(r()-.5)*0.16)));
+   const f=Math.max(18,Math.round(b.base*rowW*(1+patch(i*RS,j*SP)+(r()-.5)*0.16)));
    t.f=t.miss?0:f;t.w=Math.round(t.f*(.5+(r()-.5)*.12));t.e=t.f-t.w+Math.round(t.f*.06);
    t.july=t.miss?0:Math.round(f*(1.32+r()*.2)*(rowW<1?1.32:1));t.h=+(2.9+r()*.8).toFixed(1);t.cw=+(1.6+r()*.6).toFixed(1);
    t.id=`B${String(b.n).padStart(2,'0')}-R${String(i+1).padStart(2,'0')}-T${String(j+1).padStart(3,'0')}`;
    b.trees.push(t);trees.push(t);if(t.miss)b.miss++;else{b.fruit+=t.f;b.july+=t.july}}}
+ b.trees.forEach(t=>{const nb=b.trees.filter(x=>x.row===t.row&&!x.miss&&Math.abs(x.k-t.k)<=3);t.fs=nb.length?nb.reduce((s,x)=>s+x.f,0)/nb.length:0;t.js=nb.length?nb.reduce((s,x)=>s+x.july,0)/nb.length:0});
  b.count=b.trees.length;b.live=b.count-b.miss;b.per=Math.round(b.fruit/b.live);b.ha=+(b.w*b.len/10000*1.05).toFixed(1);
  b.rowsAvg=[];for(let i=1;i<=b.rows;i++){const rt=b.trees.filter(t=>t.row===i&&!t.miss);b.rowsAvg.push(Math.round(rt.reduce((s,t)=>s+t.f,0)/rt.length))}});
 let fw=200; // grams
@@ -373,22 +376,32 @@ const totalTrees=BL.reduce((s,b)=>s+b.count,0),totalMiss=BL.reduce((s,b)=>s+b.mi
 const farmPer=Math.round(BL.reduce((s,b)=>s+b.fruit,0)/BL.reduce((s,b)=>s+b.live,0));
 const farmJul=Math.round(BL.reduce((s,b)=>s+b.july,0)/BL.reduce((s,b)=>s+b.live,0));
 const pct=v=>Math.round((v-farmPer)/farmPer*100);
-const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?'#F1EEE4':d<=.15?'#9FD3A8':'#3FA466';
+// how much less fruit the given rows carry than the rest of their block, in %
+const rowGap=(b,rows)=>{const tr=b.trees.filter(t=>!t.miss),inn=tr.filter(t=>rows.includes(t.row)),out=tr.filter(t=>!rows.includes(t.row)),av=a=>a.reduce((s,t)=>s+t.f,0)/a.length;return Math.round((1-av(inn)/av(out))*100)};
+const NEUTRAL='#f1eee4'; // lower-case: canvas fillStyle reads back lower-case
+const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?NEUTRAL:d<=.15?'#9FD3A8':'#3FA466';
 const SCAN_OF={1:'2 Oct',2:'2 Oct',3:'3 Oct',4:'3 Oct',5:'1 Oct',6:'1 Oct'};
 
 /* ---------- satellite texture ---------- */
-const PX=4, sat=document.createElement('canvas');sat.width=W*PX;sat.height=H*PX;
-(()=>{const c=sat.getContext('2d'),r=rng(7);
- c.fillStyle='#8B8A64';c.fillRect(0,0,sat.width,sat.height);
- for(let i=0;i<2600;i++){const x=r()*sat.width,y=r()*sat.height,s=20+r()*140;c.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;c.beginPath();c.ellipse(x,y,s,s*(.5+r()),r()*3,0,7);c.fill()}
- c.fillStyle='#C9BB96';[[0,124,W,6],[0,240,W,7],[128,0,7,H]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
- c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<400;i++){c.fillRect(r()*sat.width,124*PX+r()*24,6,3)}
+// M: metres of farmland drawn around the farm so the map never shows an empty edge
+// field: seamless farmland tile, also used to fill the view beyond the drawn area
+const PX=4, M=160, TL=M*PX, sat=document.createElement('canvas'), field=document.createElement('canvas');
+sat.width=(W+2*M)*PX;sat.height=(H+2*M)*PX;field.width=field.height=TL;
+(()=>{const c=sat.getContext('2d'),f=field.getContext('2d'),r=rng(7);
+ f.fillStyle='#8B8A64';f.fillRect(0,0,TL,TL);
+ for(let i=0;i<700;i++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;f.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
+  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){f.beginPath();f.ellipse(x+ox,y+oy,s,q,a,0,7);f.fill()}}
+ c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
+ c.translate(M*PX,M*PX);
+ c.fillStyle='#C9BB96';[[-M,124,W+2*M,6],[-M,240,W+2*M,7],[128,-M,7,H+2*M]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
+ c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<800;i++){c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3)}
  BL.forEach(b=>{c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
   for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});
  trees.forEach(t=>{if(t.miss)return;const x=t.x*PX,y=t.y*PX,rad=(t.cw/2)*PX*(t.f/170*.25+.85);
   c.fillStyle='rgba(20,28,14,.45)';c.beginPath();c.arc(x+2.5,y+2.5,rad,0,7);c.fill();
   const g=c.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);g.addColorStop(0,'#6E9645');g.addColorStop(.6,'#3F6A2B');g.addColorStop(1,'#2C4E21');
   c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,7);c.fill()});
+ c.setTransform(1,0,0,1,0,0);
  const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)})();
 
 /* ---------- real pilot photos ---------- */
@@ -399,14 +412,15 @@ const TILES=[[19,5],[20,36],[21,284],[22,25],[23,14],[24,222],[25,94],[26,246],[
 
 /* ---------- generic map renderer ---------- */
 function paint(c,vw,vh,S,TX,TY,layer,opt={}){
- c.fillStyle='#7F7E5A';c.fillRect(0,0,vw,vh);c.imageSmoothingQuality='high';c.drawImage(sat,TX,TY,W*S,H*S);
- const rad=Math.max(opt.minR||1.2,Math.min(SP*S*.3,7));
+ const pat=c.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([S/PX,0,0,S/PX,TX-M*S,TY-M*S]));c.fillStyle=pat;c.fillRect(0,0,vw,vh);c.fillStyle='#C9BB96';c.fillRect(0,TY+124*S,vw,6*S);c.fillRect(0,TY+240*S,vw,7*S);c.fillRect(TX+128*S,0,7*S,vh);c.imageSmoothingQuality='high';c.drawImage(sat,TX-M*S,TY-M*S,(W+2*M)*S,(H+2*M)*S);
+ const rad=Math.max(opt.minR||1.2,Math.min(SP*S*.3,7)),near=SP*S>=5;
  if(layer!=='none')for(const t of trees){const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)continue;
   if(opt.only&&t.b!==opt.only)continue;
-  if(layer==='fruit'){if(t.miss)continue;c.fillStyle=ramp((t.f-farmPer)/farmPer)}
-  else if(layer==='change'){if(t.miss)continue;const d=(t.f/t.july)-(farmPer/farmJul);c.fillStyle=ramp(d*1.6)}
+  if(layer==='fruit'){if(t.miss)continue;c.fillStyle=ramp(((near?t.f:t.fs)-farmPer)/farmPer)}
+  else if(layer==='change'){if(t.miss)continue;const d=(near?t.f/t.july:t.fs/t.js)-(farmPer/farmJul);c.fillStyle=ramp(d*1.6)}
   else if(layer==='missing'){if(!t.miss)continue;c.fillStyle='#E36F1E';c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.arc(x,y,Math.max(rad,4),0,7);c.fill();c.stroke();continue}
-  c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
+  c.globalAlpha=c.fillStyle===NEUTRAL?.5:1;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
+ c.globalAlpha=1;
  if(opt.labels!==false){c.font="700 13px Inter";c.textBaseline='bottom';BL.forEach(b=>{if(opt.only&&b.n!==opt.only)return;const x=TX+b.x*S,y=TY+b.y*S-4;c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.5)';c.strokeText('Block '+b.n,x,y);c.fillStyle='#fff';c.fillText('Block '+b.n,x,y)})}
 }
 function sizeC(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,r.width,r.height]}
@@ -427,7 +441,10 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
  kExp:'Ожидаемый урожай',kRange:'вероятный диапазон',kTrees:'Деревьев посчитано',kMiss:'Пропавшие или сухие',needs:'Требует внимания',oMap:'Карта сада',openMap:'Открыть карту',
  lChange:'Сохранено плодов с июля',all:'Все',month:'Этот месяц',sLow:'Деревья с наименьшим числом плодов',sNone:'«{q}» не найдено. Формат: B03-R04-T012',
- next:'Далее',skip:'Пропустить',done:'Готово',of:'{i} из {n}'},
+ next:'Далее',skip:'Пропустить',done:'Готово',of:'{i} из {n}',
+ t1:'Сезон в четырёх цифрах',p1:'Каждый скан обновляет ожидаемый урожай по всему хозяйству.',t2:'Что требует внимания',p2:'Слабые ряды и пропавшие деревья находятся автоматически. Нажмите на пункт, чтобы сразу перейти к нему.',
+ t3:'Каждое дерево на карте',p3:'Цвет показывает число плодов на дереве относительно среднего по хозяйству. Прокрутите для масштаба и нажмите на любое дерево.',t4:'У каждого дерева есть фото',p4:'Фото скана с отмеченными плодами, обе стороны дерева и изменения с июля.',
+ t5:'Блоки и ряды',p5:'Сравните блоки, затем откройте один, чтобы увидеть плоды по рядам и фото.',t6:'Поделитесь отчётом',p6:'Скачайте прогноз урожая или список для подсадки в PDF или Excel.'},
  en:{nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
@@ -473,8 +490,8 @@ function renderOverview(){
  <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">${totalHa.toFixed(1)} ha in ${BL.length} blocks</div></div>
  <div class="card kpi"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${(totalMiss/totalTrees*100).toFixed(1)}% of tree spots</div></div>`;
  $('#att').innerHTML=`
- <button data-a="4"><span class="ic">${ICON.warn}</span><span><b>Block 4, rows 18–24</b><span>${Math.round((1-BL[3].rowsAvg.slice(17).reduce((a,b)=>a+b,0)/7/BL[3].per)*100)}% less fruit than the rest of the block</span></span></button>
- <button data-a="3"><span class="ic">${ICON.warn}</span><span><b>Block 3, rows 4 and 17</b><span>Low fruit on two single rows</span></span></button>
+ <button data-a="4"><span class="ic">${ICON.warn}</span><span><b>Block 4, rows 18–24</b><span>${rowGap(BL[3],BL[3].weak)}% less fruit than the rest of the block</span></span></button>
+ <button data-a="3"><span class="ic">${ICON.warn}</span><span><b>Block 3, rows 4 and 17</b><span>${rowGap(BL[2],BL[2].weak)}% less fruit than the rest of the block</span></span></button>
  <button data-a="m"><span class="ic" style="background:#EFECE4;color:var(--mut)">${ICON.tree}</span><span><b>${totalMiss} missing trees</b><span>Replant list is ready</span></span></button>`;
  $$('#att [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='m'){go('map');setLayer('missing');fit()}else{go('block',+a)}});
  $('#ovBlocks').innerHTML=blockTable(true);bindBlockRows('#ovBlocks');
@@ -492,7 +509,9 @@ function blockTable(compact){
  <td class="r mut">${SCAN_OF[b.n]}</td>
  ${compact?'':`<td class="r">${b.weak.length?'<span class="chip warn">Low rows</span>':'<span class="chip">OK</span>'}</td>`}</tr>`}).join('');
  return`<thead><tr><th>Block</th>${compact?'':'<th class="r">Hectares</th><th class="r">Trees</th><th class="r">Missing</th>'}<th>Fruit per tree</th><th class="r">vs farm</th><th class="r">Expected</th><th class="r">Scanned</th>${compact?'':'<th class="r">Status</th>'}</tr></thead><tbody>${rows}</tbody>`}
-function bindBlockRows(sel){$$(sel+' [data-b]').forEach(r=>{r.tabIndex=0;r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});$$(sel+' [data-th]').forEach(cv=>{const b=BL[cv.dataset.th-1];cv.getContext('2d').drawImage(sat,b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,80,80)})}
+function bindBlockRows(sel){$$(sel+' [data-b]').forEach(r=>{r.tabIndex=0;r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});$$(sel+' [data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]))}
+function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
+ b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1,(t.y-b.y)*ky-1,2,2)})}
 function renderBlocks(){$('#blkTbl').innerHTML=blockTable(false);bindBlockRows('#blkTbl')}
 
 /* ---------- block detail ---------- */
@@ -514,8 +533,8 @@ function renderBlock(n){curBlock=n;const b=BL[n-1],p=pct(b.per),TB=tonsOf(b);
    <div class="mut" style="font-size:13px;padding:0 20px 16px">${lowRows.length?`<span class="chip warn" style="margin-right:6px">${lowRows.length} low ${lowRows.length>1?'rows':'row'}</span> Rows ${lowRows.join(', ')} are more than 15% below the block average.`:'No rows far below the block average.'}</div></div>
   <div class="card" style="overflow:hidden"><div class="ch" style="padding-bottom:12px"><h3>Tree map</h3><span class="mut" style="font-size:13px">Click a tree</span></div><canvas id="bMap" style="height:330px"></canvas></div></div>
  <div class="card" style="margin-bottom:14px"><div class="ch" style="padding-bottom:12px"><h3 id="rowTitle"></h3><span class="mut" id="rowStat" style="font-size:13px"></span></div><div class="strip" id="strip"></div></div>
- <div class="card"><div class="ch" style="padding-bottom:6px"><h3>Missing or dead trees</h3><button class="link" id="replantDl">Download replant list</button></div>
-  <table class="tbl"><thead><tr><th>Tree</th><th>Row</th><th>Last seen</th><th class="r"></th></tr></thead><tbody>${b.trees.filter(t=>t.miss).slice(0,8).map(t=>`<tr class="click" data-tree="${t.id}"><td class="mono" style="font-weight:600">${t.id}</td><td>Row ${t.row}, tree ${t.k}</td><td class="mut">Not found in the last 2 scans</td><td class="r"><span class="link">Show on map</span></td></tr>`).join('')}</tbody></table></div>`;
+ <div class="card"><div class="ch" style="padding-bottom:6px"><h3>Missing or dead trees <span class="chip grey" style="margin-left:6px">${b.miss}</span></h3><button class="link" id="replantDl">Download replant list</button></div>
+  <table class="tbl"><thead><tr><th>Tree</th><th>Row</th><th>Last seen</th><th class="r"></th></tr></thead><tbody>${b.trees.filter(t=>t.miss).slice(0,8).map(t=>`<tr class="click" data-tree="${t.id}"><td class="mono" style="font-weight:600">${t.id}</td><td>Row ${t.row}, tree ${t.k}</td><td class="mut">Not found in the last 2 scans</td><td class="r"><span class="link">Show on map</span></td></tr>`).join('')}</tbody></table>${b.miss>8?`<div class="mut" style="font-size:13px;padding:12px 20px;border-top:1px solid var(--line)">Showing 8 of ${b.miss}. The replant list has all of them.</div>`:''}</div>`;
  $$('#bNav [data-bn]').forEach(x=>x.onclick=()=>go('block',+x.dataset.bn));
  $('#bMapBtn').onclick=()=>{go('map');focusBlock(b)};
  $('#bReport').onclick=()=>{rep.t='block';rep.blocks=[n];go('reports')};
@@ -733,7 +752,7 @@ $('#tNext').onclick=()=>{si++;si<steps.length?stepTour():(endTour(),go('overview
 new ResizeObserver(()=>{if(page==='map')sizeMap()}).observe(cv);
 addEventListener('resize',()=>{if(!$('#signin').classList.contains('off'))drawSignin();if(page==='overview')renderOverview()});
 setLayer('fruit');setLang(lang);drawSignin();
-{const c=$('#farmTh').getContext('2d');c.drawImage(sat,0,0,sat.width,sat.width,0,0,80,80)}
+{const c=$('#farmTh').getContext('2d');c.drawImage(sat,M*PX,(M+(H-W)/2)*PX,W*PX,W*PX,0,0,80,80)}
 }
 </script>
 </body>
