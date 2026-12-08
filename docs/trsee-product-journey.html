@@ -496,7 +496,9 @@
 
     <h2 id="how-to-open">How to open &amp; refresh screenshots</h2>
     <div class="card">
-      <p><strong>Web:</strong> from repo root, <code class="mono">cd prototypes/web-dashboard && python3 -m http.server 8081</code> → <code class="mono">http://localhost:8081</code></p>
+      <p><strong>This journey report (recommended):</strong> from repo root run <code class="mono">cd prototypes/web-dashboard && python3 -m http.server 8081</code>, then open <a href="http://localhost:8081/trsee-product-journey.html"><code class="mono">http://localhost:8081/trsee-product-journey.html</code></a> in your browser. Serving from <code class="mono">docs/</code> alone also works at <code class="mono">http://localhost:8083/trsee-product-journey.html</code> if you start the server inside <code class="mono">docs</code>.</p>
+      <p><strong>Do not</strong> use the GitHub file viewer for this page — it shows source code, not the rendered report. Double‑clicking the HTML file can work, but a local server is more reliable for images.</p>
+      <p><strong>Web dashboard prototype:</strong> same server → <code class="mono">http://localhost:8081/</code> (or <code class="mono">index.html</code>)</p>
       <p><strong>Phone:</strong> <code class="mono">cd prototypes/phone-app && python3 -m http.server 8082</code> → open on a narrow viewport or device.</p>
       <p><strong>Regenerate images:</strong> <code class="mono">npm install</code> in <code class="mono">scripts/product-journey</code>, start both servers, then <code class="mono">node scripts/product-journey/capture.mjs</code>.</p>
       <p style="margin-bottom:0"><strong>Related:</strong> <code class="mono">docs/product-vision-mvp-architecture.pdf</code> · Dashboard UX evals in <code class="mono">docs/trsee-dashboard-eval-*.html</code></p>
