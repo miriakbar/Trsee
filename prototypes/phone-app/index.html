@@ -20,7 +20,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .side{max-width:260px;color:#3c443e;font-size:14px}.side b{display:block;font:700 22px/1.2 'Inter Tight',Inter;color:var(--ink);margin-bottom:8px}
 .side button{margin-top:16px;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600}
 #dev{width:390px;height:844px;border-radius:44px;background:#0d120f;padding:10px;box-shadow:0 30px 80px rgba(20,32,26,.35);flex:none}
-#app{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg)}
+#app{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;overflow:clip;background:var(--bg)}
 @media(max-width:640px){body{display:block;background:var(--bg)}.side{display:none}#dev{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none}#app{border-radius:0}}
 .scr{position:absolute;inset:0;display:none;flex-direction:column}.scr.on{display:flex}
 .h1{font:700 28px/1.12 'Inter Tight',Inter;letter-spacing:-.02em;margin:0}
@@ -72,8 +72,8 @@ nav.tabs svg{width:24px;height:24px}
 /* sheets */
 .scrim{position:absolute;inset:0;background:rgba(10,16,12,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:88%;overflow-y:auto;padding:10px 20px 28px}
-.sheet.on{transform:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;visibility:hidden;z-index:21;max-height:88%;overflow-y:auto;padding:10px 20px 28px}
+.sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .grab{width:40px;height:5px;border-radius:3px;background:#D8D4C8;margin:0 auto 14px}
 .photo{position:relative;border-radius:16px;overflow:hidden;background:#3a4a34}
 .photo canvas{display:block;width:100%;height:auto}
@@ -91,8 +91,8 @@ nav.tabs svg{width:24px;height:24px}
 .sw{width:46px;height:28px;border-radius:14px;background:#555;position:relative;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .2s}
 .sw.on{background:var(--g2)}.sw.on::after{left:21px}
 /* block detail */
-#blk{background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex}
-#blk.on{transform:none}
+#blk{background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;visibility:hidden;display:flex}
+#blk.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .bars .r{display:flex;align-items:center;gap:10px;font-size:12px;height:18px;margin:3px 0;width:100%}
 .bars .r span:first-child{width:22px;color:var(--mut);text-align:right}
 .bars .r i{display:block;height:10px;border-radius:5px;background:#8FBF98}
@@ -151,6 +151,7 @@ nav.tabs svg{width:24px;height:24px}
    <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big" id="hTons">412</span><span style="font:600 18px 'Inter Tight'" data-t="tonnes">tonnes</span></div>
    <div class="mut" style="font-size:13px;margin-top:4px" id="hRange">378–446 t · 28.4 ha · 6 blocks</div>
    <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px" id="hBar"></div>
+   <div style="display:flex;gap:2px;margin-top:5px;font-size:11px;font-weight:600;color:var(--mut);text-align:center" id="hBarL" aria-hidden="true"></div>
   </div>
   <div class="card" style="padding:0;overflow:hidden"><button id="latest" style="display:block;width:100%;text-align:left"><img src="img/big.jpg" alt="Latest scan photo with detected apples" style="width:100%;aspect-ratio:16/8;object-fit:cover;display:block"><div class="row" style="padding:12px 16px;justify-content:space-between"><span><b style="font-weight:600" data-t="latest">Latest scan · Block 3</b><br><span class="mut" style="font-size:13px" id="latestSub"></span></span><span class="mut">›</span></div></button></div>
   <div class="sec" data-t="needs">Needs a look</div>
@@ -228,31 +229,45 @@ const BL=[
  {n:6,v:'Gala',x:140,y:262,rows:24,len:76,base:131,weak:[]}];
 const W=270,H=370; // farm extent in m
 const trees=[];
-BL.forEach(b=>{const r=rng(b.n*99);b.trees=[];b.miss=0;b.fruit=0;b.w=(b.rows-1)*RS+6;
+BL.forEach(b=>{const r=rng(b.n*99),rb=rng(b.n*31+5);b.trees=[];b.miss=0;b.fruit=0;b.w=(b.rows-1)*RS+6;
+ const bumps=[0,1,2,3,4].map(()=>({x:rb()*b.w,y:rb()*b.len,a:(rb()-.5)*.3,s:15+rb()*15})); // soft yield patches
+ const patch=(x,y)=>bumps.reduce((s,p)=>s+p.a*Math.exp(-((x-p.x)**2+(y-p.y)**2)/(2*p.s*p.s)),0);
  for(let i=0;i<b.rows;i++){const rowW=b.weak.includes(i+1)?0.64:1;
   for(let j=0;j*SP<b.len;j++){
    const t={b:b.n,row:i+1,k:j+1,x:b.x+3+i*RS,y:b.y+3+j*SP+(r()-.5)*.25};
    t.miss=r()<0.016;
-   const f=Math.max(18,Math.round(b.base*rowW*(1+0.09*Math.sin(i*.55+b.n)+0.08*Math.sin(j*.13+b.n*2)+(r()-.5)*0.16)));
+   const f=Math.max(18,Math.round(b.base*rowW*(1+patch(i*RS,j*SP)+(r()-.5)*0.16)));
    t.f=t.miss?0:f;t.w=Math.round(t.f*(.5+(r()-.5)*.12));t.e=t.f-t.w+Math.round(t.f*.06);
-   t.july=Math.round(t.f*(1.32+r()*.2));t.h=+(2.9+r()*.8).toFixed(1);t.cw=+(1.6+r()*.6).toFixed(1);
+   t.july=t.miss?0:Math.round(f*(1.32+r()*.2)*(rowW<1?1.32:1));t.h=+(2.9+r()*.8).toFixed(1);t.cw=+(1.6+r()*.6).toFixed(1);
    t.id=`B${String(b.n).padStart(2,'0')}-R${String(i+1).padStart(2,'0')}-T${String(j+1).padStart(3,'0')}`;
    b.trees.push(t);trees.push(t);if(t.miss)b.miss++;else b.fruit+=t.f}}
+ b.trees.forEach(t=>{const nb=b.trees.filter(x=>x.row===t.row&&!x.miss&&Math.abs(x.k-t.k)<=3);t.fs=nb.length?nb.reduce((s,x)=>s+x.f,0)/nb.length:0});
  b.count=b.trees.length;b.live=b.count-b.miss;b.per=Math.round(b.fruit/b.live);b.ha=+(b.w*b.len/10000*1.05).toFixed(1);
- b.tons=Math.round(b.fruit*1.22*0.2/1000)});
+ b.rowsAvg=[];for(let i=1;i<=b.rows;i++){const rt=b.trees.filter(t=>t.row===i&&!t.miss);b.rowsAvg.push(Math.round(rt.reduce((s,t)=>s+t.f,0)/rt.length))}});
+let fwg=200; // grams per fruit, set in profile
+const tonsOf=b=>Math.round(b.fruit*1.22*fwg/1e6);
+const totalTons=()=>BL.reduce((s,b)=>s+tonsOf(b),0);
+// how much less fruit the given rows carry than the rest of their block, in %
+const rowGap=(b,rows)=>{const tr=b.trees.filter(t=>!t.miss),inn=tr.filter(t=>rows.includes(t.row)),out=tr.filter(t=>!rows.includes(t.row)),av=a=>a.reduce((s,t)=>s+t.f,0)/a.length;return Math.round((1-av(inn)/av(out))*100)};
 const farmPer=Math.round(BL.reduce((s,b)=>s+b.fruit,0)/BL.reduce((s,b)=>s+b.live,0));
-const tons=BL.reduce((s,b)=>s+b.tons,0);
 const pct=v=>Math.round((v-farmPer)/farmPer*100);
-const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?'#F1EEE4':d<=.15?'#9FD3A8':'#3FA466';
+const NEUTRAL='#f1eee4'; // lower-case: canvas fillStyle reads back lower-case
+const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?NEUTRAL:d<=.15?'#9FD3A8':'#3FA466';
 
 /* ---------- satellite texture (drawn once) ---------- */
-const PX=4, sat=document.createElement('canvas');sat.width=W*PX;sat.height=H*PX;
-(()=>{const c=sat.getContext('2d'),r=rng(7);
- c.fillStyle='#8B8A64';c.fillRect(0,0,sat.width,sat.height);
- for(let i=0;i<2600;i++){const x=r()*sat.width,y=r()*sat.height,s=20+r()*140;c.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;c.beginPath();c.ellipse(x,y,s,s*(.5+r()),r()*3,0,7);c.fill()}
+// M: metres of farmland drawn around the farm so the map never shows an empty edge
+// field: seamless farmland tile, also used to fill the view beyond the drawn area
+const PX=4, M=120, TL=M*PX, sat=document.createElement('canvas'), field=document.createElement('canvas');
+sat.width=(W+2*M)*PX;sat.height=(H+2*M)*PX;field.width=field.height=TL;
+(()=>{const c=sat.getContext('2d'),f=field.getContext('2d'),r=rng(7);
+ f.fillStyle='#8B8A64';f.fillRect(0,0,TL,TL);
+ for(let i=0;i<400;i++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;f.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
+  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){f.beginPath();f.ellipse(x+ox,y+oy,s,q,a,0,7);f.fill()}}
+ c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
+ c.translate(M*PX,M*PX);
  // tracks
- c.fillStyle='#C9BB96';[[0,124,W,6],[0,240,W,7],[128,0,7,H]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
- c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<400;i++){c.fillRect(r()*sat.width,124*PX+r()*24,6,3)}
+ c.fillStyle='#C9BB96';[[-M,124,W+2*M,6],[-M,240,W+2*M,7],[128,-M,7,H+2*M]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
+ c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<700;i++){c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3)}
  BL.forEach(b=>{ // grass strips + soil between rows
   c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
   for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});
@@ -260,6 +275,7 @@ const PX=4, sat=document.createElement('canvas');sat.width=W*PX;sat.height=H*PX;
   c.fillStyle='rgba(20,28,14,.45)';c.beginPath();c.arc(x+2.5,y+2.5,rad,0,7);c.fill();
   const g=c.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);g.addColorStop(0,'#6E9645');g.addColorStop(.6,'#3F6A2B');g.addColorStop(1,'#2C4E21');
   c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,7);c.fill()});
+ c.setTransform(1,0,0,1,0,0);
  const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)})();
 
 /* ---------- real pilot photos (from the Trsee one-pager) ---------- */
@@ -275,22 +291,22 @@ const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nöm
  tab_home:'Əsas',tab_map:'Xəritə',tab_blocks:'Bloklar',tab_scan:'Skan',fruitL:'Meyvə',missL:'İtkin',photoL:'Peyk',tapTree:'İstənilən ağaca toxunun',
  replay:'Turu yenidən göstər',langL:'Dil',fwL:'Məhsul hesabı üçün meyvə çəkisi',out:'Çıxış',
  scan:'Skan',youAt:'Siz buradasınız',cam:'Kamera',ready:'Hazır',store:'Yaddaş',left:'31 saat qalıb',start:'Skanı başlat',drive:'3–5 km/saat sürün. Cərgələr avtomatik sayılır.',
- scanning:'Skan edilir',counted:'ağac sayıldı',rowOf:'Cərgə {r} / 24',kmh:'km/saat',block:'Blok',a1t:'Blok 3, cərgə 4 və 17',a1p:'Qalanlardan 35% az meyvə',a2t:'Blok 4, şərq tərəfi',a2p:'Təsərrüfat ortalamasından {p}%',a3t:'{n} itkin ağac',a3p:'Yenidən əkin siyahısı hazırdır',nbl:'6 blok',treesW:'ağac',camera:'kamera',end:'Skanı bitir',endQ:'Skan bitirilsin?',endP:'Skan edilənlər saxlanılır. Növbəti dəfə {r}-ci cərgədən davam edilir.',keep:'Skana davam et',
- nice:'Əla iş, Elvin',scannedIn:'Blok 3 skan edildi:',trees:'ağac',rows:'cərgə',sending:'Xəritəyə göndərilir',nosig:'Siqnal yoxdur? Əhatə zonasına qayıdanda göndəriləcək.',sentOk:'Göndərildi ✓',seeMap:'Xəritədə bax',onMap:'Nəticələr xəritədədir',
+ scanning:'Skan edilir',counted:'ağac sayıldı',rowOf:'Cərgə {r} / 24',kmh:'km/saat',block:'Blok',a1t:'Blok 3, cərgə 4 və 17',a1p:'Qalanlardan {p}% az meyvə',a2t:'Blok 4, şərq tərəfi',a2p:'Blokun qalan hissəsindən {p}% az meyvə',a3t:'{n} itkin ağac',a3p:'Yenidən əkin siyahısı hazırdır',nbl:'6 blok',treesW:'ağac',camera:'kamera',end:'Skanı bitir',endQ:'Skan bitirilsin?',endP:'Skan edilənlər saxlanılır. Növbəti dəfə {r}-ci cərgədən davam edilir.',keep:'Skana davam et',
+ nice:'Əla iş, Elvin',scannedIn:'Blok 3 skan edildi:',trees:'ağac',rows:'cərgə',sending:'Xəritəyə göndərilir',nosig:'Siqnal yoxdur? Əhatə zonasına qayıdanda göndəriləcək.',sentOk:'Göndərildi ✓',seeMap:'Xəritədə bax',
  next:'Növbəti',skip:'Keç',got:'Aydındır',of:'{i} / {n}',
  t1:'Məhsulunuz bir baxışda',p1:'Hər skan bütün təsərrüfat üçün gözlənilən tonu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Xəritədə görmək üçün birinə toxunun.',
- t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni göstərir. Yaxınlaşdırın və ağaca toxunaraq fotosunu görün.',t4:'Ağaca toxunun',p4:'Sınayın: fotosunu və saylarını açmaq üçün istənilən nöqtəyə toxunun.',
+ t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni göstərir. Yaxınlaşdırın və ağaca toxunaraq fotosunu görün.',t4:'Ağaca toxunun',p4:'Hər nöqtə bir ağacdır. Turdan sonra istənilən nöqtəyə toxunaraq fotosunu və saylarını açın.',
  t5:'Skan iki toxunuşdur',p5:'Sürücü bir dəfə Başlat, bir dəfə Bitir basır. Trsee bloku tapır və cərgələri özü sayır.'},
  en:{tag:'Know every tree. Count every fruit.',phone:'Phone number',cont:'Continue',code:'Enter the code',sent:'Sent by SMS to',otpFill:'Filling in the demo code…',otpCheck:'Checking the code…',
  morning:'Good morning, Leyla',expH:'Expected harvest',scanned3:'Scanned 3 Oct',tonnes:'tonnes',latest:'Latest scan · Block 3',needs:'Needs a look',blocks:'Blocks',
  tab_home:'Home',tab_map:'Map',tab_blocks:'Blocks',tab_scan:'Scan',fruitL:'Fruit',missL:'Missing',photoL:'Satellite',tapTree:'Tap any tree',
  replay:'Show the tour again',langL:'Language',fwL:'Fruit weight for harvest estimate',out:'Sign out',
  scan:'Scan',youAt:'You are at',cam:'Camera',ready:'Ready',store:'Storage',left:'31 h left',start:'Start scan',drive:'Drive at 3–5 km/h. Rows are counted on their own.',
- scanning:'Scanning',counted:'trees counted',rowOf:'Row {r} of 24',kmh:'km/h · good',block:'Block',a1t:'Block 3, rows 4 and 17',a1p:'35% less fruit than the rest',a2t:'Block 4, east side',a2p:'{p}% vs farm average',a3t:'{n} missing trees',a3p:'Replant list ready',nbl:'6 blocks',treesW:'trees',camera:'camera',end:'End scan',endQ:'End the scan?',endP:'Trsee saves what is scanned so far. Next time it picks up at row {r}.',keep:'Keep scanning',
- nice:'Nice work, Elvin',scannedIn:'Block 3 scanned in',trees:'trees',rows:'rows',sending:'Sending to the map',nosig:'No signal? It sends when you are back in range.',sentOk:'Sent ✓',seeMap:'See it on the map',onMap:'Results are on the map',
+ scanning:'Scanning',counted:'trees counted',rowOf:'Row {r} of 24',kmh:'km/h · good',block:'Block',a1t:'Block 3, rows 4 and 17',a1p:'{p}% less fruit than the rest',a2t:'Block 4, east side',a2p:'{p}% less fruit than the rest of the block',a3t:'{n} missing trees',a3p:'Replant list ready',nbl:'6 blocks',treesW:'trees',camera:'camera',end:'End scan',endQ:'End the scan?',endP:'Trsee saves what is scanned so far. Next time it picks up at row {r}.',keep:'Keep scanning',
+ nice:'Nice work, Elvin',scannedIn:'Block 3 scanned in',trees:'trees',rows:'rows',sending:'Sending to the map',nosig:'No signal? It sends when you are back in range.',sentOk:'Sent ✓',seeMap:'See it on the map',
  next:'Next',skip:'Skip',got:'Got it',of:'Step {i} of {n}',
  t1:'Your harvest, at a glance',p1:'Every scan updates the expected tonnes for the whole farm.',t2:'What needs a look',p2:'Weak rows and missing trees, found for you. Tap one to see it on the map.',
- t3:'Every tree on the map',p3:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',t4:'Tap a tree',p4:'Try it: tap any dot to open the tree’s photo and counts.',
+ t3:'Every tree on the map',p3:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',t4:'Tap a tree',p4:'Each dot is one tree. After the tour, tap any dot to open its photo and counts.',
  t5:'Scanning is two taps',p5:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.'}};
 let lang='en';try{lang=localStorage.getItem('trsee-lang')||'en'}catch(e){}
 const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
@@ -306,17 +322,20 @@ function go(t){tab=t;$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
 /* sign in */
-$('#toOtp').onclick=()=>{show('otp');$('#otpMsg').innerHTML=`<span>${T('otpFill')}</span>`;const sp=$$('.otp span');sp.forEach(s=>s.textContent='');[4,7,1,9].forEach((d,i)=>setTimeout(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));setTimeout(()=>{$('#otpMsg').innerHTML=`<span class="spin"></span>${T('otpCheck')}`},1500);setTimeout(()=>{$('#v-home').classList.add('skel');setTimeout(()=>$('#v-home').classList.remove('skel'),650);show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,400)},2300)};
-$('#otpBack').onclick=()=>show('signin');
+let otpT=[];
+$('#toOtp').onclick=()=>{show('otp');$('#otpMsg').innerHTML=`<span>${T('otpFill')}</span>`;const sp=$$('.otp span');sp.forEach(s=>{s.textContent='';s.style.borderColor=''});const later=(f,ms)=>otpT.push(setTimeout(f,ms));[4,7,1,9].forEach((d,i)=>later(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));later(()=>{$('#otpMsg').innerHTML=`<span class="spin"></span>${T('otpCheck')}`},1500);later(()=>{$('#v-home').classList.add('skel');setTimeout(()=>$('#v-home').classList.remove('skel'),650);show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,400)},2300)};
+$('#otpBack').onclick=()=>{otpT.forEach(clearTimeout);otpT=[];show('signin')};
 
 /* ---------- home ---------- */
 function renderHome(){
- $('#hTons').textContent=tons;$('#latestSub').textContent=`3 Oct · ${fmt(BL[2].count)} ${T('treesW')} · Rashad M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} t · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ha · ${T('nbl')}`;
- $('#hBar').innerHTML=BL.map(b=>`<i style="flex:${b.tons};background:${ramp(pct(b.per)/100)}" title="Block ${b.n}"></i>`).join('');
+ const tons=totalTons();
+ $('#hTons').textContent=tons;$('#latestSub').textContent=`3 Oct · ${fmt(BL[2].count)} ${T('treesW')} · Elvin M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} t · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ha · ${T('nbl')}`;
+ $('#hBar').innerHTML=BL.map(b=>`<i style="flex:${tonsOf(b)};background:${ramp(pct(b.per)/100)}" title="Block ${b.n}"></i>`).join('');
+ $('#hBarL').innerHTML=BL.map(b=>`<span style="flex:${tonsOf(b)}">${b.n}</span>`).join('');
  const b4=BL[3],b3=BL[2];
  $('#alerts').innerHTML=`
- <button data-go="rows3"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a1t')}</b><br><span class="mut" style="font-size:13px">${T('a1p')}</span></span><span class="mut">›</span></button>
- <button data-go="b4"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a2t')}</b><br><span class="mut" style="font-size:13px">${T('a2p',{p:pct(b4.per)})}</span></span><span class="mut">›</span></button>
+ <button data-go="rows3"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a1t')}</b><br><span class="mut" style="font-size:13px">${T('a1p',{p:rowGap(b3,b3.weak)})}</span></span><span class="mut">›</span></button>
+ <button data-go="b4"><span class="dot" style="background:#E36F1E"></span><span style="flex:1"><b style="font-weight:600">${T('a2t')}</b><br><span class="mut" style="font-size:13px">${T('a2p',{p:rowGap(b4,b4.weak)})}</span></span><span class="mut">›</span></button>
  <button data-go="miss"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1"><b style="font-weight:600">${T('a3t',{n:BL.reduce((s,b)=>s+b.miss,0)})}</b><br><span class="mut" style="font-size:13px">${T('a3p')}</span></span><span class="mut">›</span></button>`;
  $('#homeBlocks').innerHTML=BL.map(b=>blockRow(b)).join('');
  $$('#alerts button').forEach(e=>e.onclick=()=>{const g=e.dataset.go;if(g==='miss'){go('map');setLayer('missing');fit()}else if(g==='b4')openBlock(4);else{go('map');setLayer('fruit');focus(BL[2])}});
@@ -324,29 +343,29 @@ function renderHome(){
  BL.forEach(b=>$$(`canvas[data-th="${b.n}"]`).forEach(cv=>thumb(cv,b)));
 }
 const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">${T('block')} ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${b.ha} ha</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
-function thumb(cv,b){const c=cv.getContext('2d');c.drawImage(sat,b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height)}
+function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
+ b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1.5,(t.y-b.y)*ky-1.5,3,3)})}
 
 /* ---------- blocks tab ---------- */
 $('#blockList').innerHTML=`<div class="card list" style="padding:6px 18px">${BL.map(b=>blockRow(b)).join('')}</div><div class="mut" style="font-size:12px;margin:4px 20px">Fruit per tree, visible fruit. Farm average ${farmPer}.</div>`;
 
 function openBlock(n){const b=BL[n-1],p=pct(b.per);
- const rows=[];for(let i=1;i<=b.rows;i++){const tr=b.trees.filter(t=>t.row===i&&!t.miss);rows.push(Math.round(tr.reduce((s,t)=>s+t.f,0)/tr.length))}
- const mx=Math.max(...rows),avg=b.per;
+ const rows=b.rowsAvg,mx=Math.max(...rows),avg=b.per;
  $('#blk').innerHTML=`<div style="position:relative;height:210px;flex:none"><canvas id="bHead" width="780" height="420" style="width:100%;height:100%;display:block"></canvas>
  <button id="bBack" aria-label="Back" style="position:absolute;top:16px;left:14px;width:44px;height:44px;border-radius:22px;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)">←</button>
  <button id="bMap" style="position:absolute;top:16px;right:14px;height:40px;padding:0 14px;border-radius:20px;background:#fff;font-weight:600;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)">Open on map</button></div>
  <div style="overflow-y:auto;flex:1;padding-bottom:30px">
  <div style="padding:18px 20px 6px"><h1 class="h1">Block ${b.n}</h1><div class="mut">${b.v} · ${b.ha} ha · ${b.rows} rows</div></div>
- <div class="kv" style="margin:12px 16px"><div><b>${b.tons} t</b><span>expected</span></div><div><b>${b.per}</b><span>fruit / tree <span style="color:${p<0?'#B4520F':'#2E7D4F'};font-weight:600">${p>0?'+':''}${p}%</span></span></div><div><b>${fmt(b.live)}</b><span>trees</span></div></div>
+ <div class="kv" style="margin:12px 16px"><div><b>${tonsOf(b)} t</b><span>expected</span></div><div><b>${b.per}</b><span>fruit / tree <span style="color:${p<0?'#B4520F':'#2E7D4F'};font-weight:600">${p>0?'+':''}${p}%</span></span></div><div><b>${fmt(b.live)}</b><span>trees</span></div></div>
  <div class="card"><div class="row" style="justify-content:space-between"><b style="font-weight:600">Fruit per tree by row</b><span class="mut" style="font-size:12px">avg ${avg}</span></div>
- <div class="bars" style="margin-top:10px" role="list">${rows.map((v,i)=>`<div class="r ${v<avg*.8?'low':''}" role="listitem" aria-label="Row ${i+1}: ${v} fruit per tree${v<avg*.8?', low':''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}${v<avg*.8?' <small style="color:var(--warnTxt);font-weight:700">low</small>':''}</b></div>`).join('')}</div></div>
+ <div class="bars" style="margin-top:10px" role="list">${rows.map((v,i)=>`<div class="r ${v<avg*.85?'low':''}" role="listitem" aria-label="Row ${i+1}: ${v} fruit per tree${v<avg*.85?', low':''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}${v<avg*.85?' <small style="color:var(--warnTxt);font-weight:700">low</small>':''}</b></div>`).join('')}</div></div>
  <div class="sec" style="margin-top:8px">Row 9 photos</div>
  <div style="display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px">${TILES.map(([n,f])=>`<button data-tile="${n}" style="margin:0;flex:none;width:132px;scroll-snap-align:start;text-align:left" aria-label="Open photo of tree ${n}, ${f} fruit"><img src="img/t${n}.jpg" alt="" style="width:132px;height:99px;object-fit:cover;border-radius:12px;display:block"><span style="display:block;font-size:12px;margin-top:4px"><b style="font-weight:600">Tree ${n}</b> <span class="mut">${f} fruit</span></span></button>`).join('')}</div>
  <div class="card list" style="padding:6px 18px"><button id="bMiss"><span class="dot" style="background:#E36F1E"></span><span style="flex:1">${b.miss} missing trees</span><span class="mut">Show ›</span></button><button id="bPdf"><span class="dot" style="background:#B9B5A8"></span><span style="flex:1">Block report (PDF)</span><span class="mut">Share ›</span></button></div>
  <div class="sec">Scans</div>
  <div class="card" style="padding:6px 18px">${[['3 Oct · before harvest',b.per],['14 Jul · fruitlets',Math.round(b.per*1.4)],['22 Mar · trees only','—']].map(([l,v],i)=>`<div class="row" style="justify-content:space-between;padding:12px 0;${i?'border-top:1px solid var(--line)':''}"><span>${l}</span><b>${v}</b></div>`).join('')}<div class="mut" style="font-size:12px;padding:0 0 8px">Fruit per tree</div></div>
  </div>`;
- const cv=$('#bHead'),c=cv.getContext('2d'),sw=b.w+20,sh=sw*420/780;c.drawImage(sat,(b.x-9)*PX,(b.y+b.len/2-sh/2)*PX,sw*PX,sh*PX,0,0,780,420);
+ const cv=$('#bHead'),c=cv.getContext('2d'),sw=b.w+20,sh=sw*420/780;c.drawImage(sat,(b.x-9+M)*PX,(b.y+b.len/2-sh/2+M)*PX,sw*PX,sh*PX,0,0,780,420);
  $('#blk').classList.add('on');
  $('#bBack').onclick=()=>$('#blk').classList.remove('on');
  $('#bMap').onclick=()=>{$('#blk').classList.remove('on');go('map');setLayer('fruit');focus(b)};
@@ -359,11 +378,11 @@ const cv=$('#mapc'),cx=cv.getContext('2d');let vw=0,vh=0,dpr=1,S=2,TX=0,TY=0,lay
 function sizeMap(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=window.devicePixelRatio||1;vw=r.width;vh=r.height;cv.width=vw*dpr;cv.height=vh*dpr;draw()}
 function fit(){S=Math.min(vw/(W+10),(vh-160)/(H+10));TX=(vw-W*S)/2;TY=60+(vh-160-H*S)/2;fitted=true;draw()}
 function focus(b){S=Math.min(vw/(b.w+30),(vh-200)/(b.len+30));TX=vw/2-(b.x+b.w/2)*S;TY=(vh-60)/2-(b.y+b.len/2)*S;fitted=true;draw()}
-function draw(){if(!vw)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#6C6A4C';cx.fillRect(0,0,vw,vh);
- cx.imageSmoothingQuality='high';cx.drawImage(sat,TX,TY,W*S,H*S);
- const rad=Math.max(1.3,Math.min(SP*S*.3,7));
+function draw(){if(!vw)return;cx.setTransform(dpr,0,0,dpr,0,0);const pat=cx.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([S/PX,0,0,S/PX,TX-M*S,TY-M*S]));cx.fillStyle=pat;cx.fillRect(0,0,vw,vh);cx.fillStyle='#C9BB96';cx.fillRect(0,TY+124*S,vw,6*S);cx.fillRect(0,TY+240*S,vw,7*S);cx.fillRect(TX+128*S,0,7*S,vh);
+ cx.imageSmoothingQuality='high';cx.drawImage(sat,TX-M*S,TY-M*S,(W+2*M)*S,(H+2*M)*S);
+ const rad=Math.max(1.3,Math.min(SP*S*.3,7)),near=SP*S>=5;
  if(layer!=='none'){trees.forEach(t=>{const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)return;
-  if(layer==='fruit'){if(t.miss)return;cx.fillStyle=ramp((t.f-farmPer)/farmPer);cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill()}
+  if(layer==='fruit'){if(t.miss)return;cx.fillStyle=ramp(((near?t.f:t.fs)-farmPer)/farmPer);cx.globalAlpha=cx.fillStyle===NEUTRAL?.5:1;cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill();cx.globalAlpha=1}
   else if(t.miss){cx.fillStyle='#E36F1E';cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,Math.max(rad,4),0,7);cx.fill();cx.stroke()}})}
  cx.font="700 13px Inter";cx.textBaseline='bottom';BL.forEach(b=>{const x=TX+b.x*S,y=TY+b.y*S-4;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.45)';cx.strokeText('Block '+b.n,x,y);cx.fillStyle='#fff';cx.fillText('Block '+b.n,x,y)});
  if(sel){const x=TX+sel.x*S,y=TY+sel.y*S;cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,Math.max(rad+5,10),0,7);cx.stroke()}
@@ -392,7 +411,7 @@ function openTree(t){sel=t;draw();const b=BL[t.b-1],row=b.trees.filter(x=>x.row=
  if(t.miss){sh.innerHTML=`<div class="grab"></div><div class="mono" style="font-weight:600">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · Row ${t.row} · Tree ${t.k}</div><div class="card" style="margin:14px 0;background:#FBE7D7;color:#7A3A0B">No tree found at this spot in the last two scans. Added to the replant list.</div><button class="btn ghost" id="tClose">Close</button>`}
  else{const d=Math.round((t.f-ra)/ra*100),mx=Math.max(t.july,t.f);
  sh.innerHTML=`<div class="grab"></div>
- <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="mono" style="font-weight:600;font-size:15px">${t.id}</div><div class="mut" style="font-size:13px">Block ${t.b} · ${b.v} · Row ${t.row} · Tree ${t.k}</div></div><button id="tClose" aria-label="Close" style="width:44px;height:44px;border-radius:22px;background:var(--bg);flex:none">✕</button></div>
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="mono" style="font-weight:600;font-size:15px">${t.id}</div><div class="mut" style="font-size:13px">${b.v} · Row ${t.row} · Tree ${t.k}</div></div><button id="tClose" aria-label="Close" style="width:44px;height:44px;border-radius:22px;background:var(--bg);flex:none">✕</button></div>
  <button class="photo" id="tPhoto" style="display:block;width:100%;margin-top:14px;aspect-ratio:4/3" aria-label="Open photo"><img src="img/${photoOf(t)}.jpg" alt="Scan photo of the tree with detected fruit outlined" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600">Tap to open</span></button>
  <div style="display:flex;align-items:baseline;gap:8px;margin-top:16px"><span class="big" style="font-size:40px">${t.f}</span><span class="mut">visible fruit</span><span class="chip ${d<0?'warn':''}" style="margin-left:auto">${d>0?'+':''}${d}% vs row</span></div>
  <div class="kv"><div><b>${t.w}</b><span>west face</span></div><div><b>${t.e}</b><span>east face</span></div><div><b>${t.h} m</b><span>height</span></div></div>
@@ -409,7 +428,7 @@ $$('#vFace button').forEach(b=>b.onclick=()=>{vf=+b.dataset.f;renderV()});$('#vC
 /* ---------- profile ---------- */
 $('#openProfile').onclick=()=>{scrim.classList.add('on');$('#profile').classList.add('on')};
 $('#replayTour').onclick=()=>{closeSheets();startTour()};
-let fwg=200;$('#fwRow').onclick=()=>{fwg=fwg>=240?160:fwg+20;$('#fwV').textContent=fwg+' g ›';const nt=Math.round(BL.reduce((s,b)=>s+b.fruit,0)*1.22*fwg/1e6);$('#hTons').textContent=nt;toast(`Expected harvest: ${nt} t`)};
+$('#fwRow').onclick=()=>{fwg=fwg>=240?160:fwg+20;$('#fwV').textContent=fwg+' g ›';renderHome();toast(`Expected harvest: ${totalTons()} t`)};
 $('#langRow').onclick=()=>setLang(lang==='az'?'en':'az');
 $('#signOut').onclick=()=>{closeSheets();show('signin')};
 
@@ -435,11 +454,11 @@ function renderScan(){const v=$('#v-scan');clearInterval(timer);
  if(scanState==='run'){timer=setInterval(()=>{sec+=7;cnt+=Math.round(7+Math.random()*4);rowNow=Math.min(24,1+Math.floor(cnt/26));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=T('rowOf',{r:rowNow});drawMini()},400);
   $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">${T('endQ')}</h2><p class="mut" style="margin:8px 0 18px">${T('endP',{r:rowNow})}</p><button class="btn dark" id="eYes">${T('end')}</button><button class="btn ghost" id="eNo" style="margin-top:8px">${T('keep')}</button>`;s.classList.add('on');
    $('#eYes').onclick=()=>{closeSheets();scanState='done';renderScan()};$('#eNo').onclick=closeSheets}}
- if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML=`<b style="color:#2E7D4F">${T('sentOk')}</b>`;toast(T('onMap'))}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
+ if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML=`<b style="color:#2E7D4F">${T('sentOk')}</b>`}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
 }
 const ck='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/></svg>';
 const fmtT=s=>[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
-function drawMini(){const m=$('#sMap');if(!m)return;const c=m.getContext('2d'),b=BL[2],sw=b.w+16,sh=sw*300/700;c.drawImage(sat,(b.x-6)*PX,(b.y+b.len/2-sh/2)*PX,sw*PX,sh*PX,0,0,700,300);
+function drawMini(){const m=$('#sMap');if(!m)return;const c=m.getContext('2d'),b=BL[2],sw=b.w+16,sh=sw*300/700;c.drawImage(sat,(b.x-6+M)*PX,(b.y+b.len/2-sh/2+M)*PX,sw*PX,sh*PX,0,0,700,300);
  if(scanState!=='ready'){const k=700/sw;for(let i=0;i<b.rows;i++){const x=(3+i*RS+6)*k;if(i+1<rowNow||scanState==='done'&&i+1<rowNow){c.fillStyle='rgba(124,240,176,.55)';c.fillRect(x-5,0,10,300)}else if(i+1===rowNow&&scanState==='run'){c.fillStyle='rgba(227,111,30,.8)';c.fillRect(x-5,0,10,300)}}}
  else{c.fillStyle='#2F6FB0';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(40,40,12,0,7);c.fill();c.stroke()}}
 
@@ -448,17 +467,19 @@ const steps=[
  {el:'#harvestCard',t:'t1',p:'p1',pre:()=>go('home')},
  {el:'#alerts',t:'t2',p:'p2',pre:()=>go('home')},
  {el:'nav.tabs [data-tab=map]',t:'t3',p:'p3',pre:()=>go('home')},
- {el:'#mapc',t:'t4',p:'p4',pre:()=>{go('map');focus(BL[2])},pad:-60},
+ {el:'#mapc',t:'t4',p:'p4',pre:()=>{go('map');focus(BL[2])},rect:()=>{const m=cv.getBoundingClientRect(),b=BL[2];return new DOMRect(m.left+TX+b.x*S,m.top+TY+b.y*S,(b.w+2)*S,(b.len+6)*S)}},
  {el:'nav.tabs [data-tab=scan]',t:'t5',p:'p5',pre:()=>go('home')}];
 let si=0;
 function startTour(){si=0;$('#tour').classList.add('on');stepTour()}
-function stepTour(){const s=steps[si];s.pre&&s.pre();setTimeout(()=>{const a=app.getBoundingClientRect(),r=$(s.el).getBoundingClientRect(),p=s.pad??6;
+function stepTour(){const s=steps[si];s.pre&&s.pre();setTimeout(()=>{const a=app.getBoundingClientRect(),r=s.rect?s.rect():$(s.el).getBoundingClientRect(),p=6;
  const hole=$('#hole');hole.style.left=(r.left-a.left-p)+'px';hole.style.top=(r.top-a.top-p)+'px';hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
  $('#tT').innerHTML=`<div class="stepn">${T('of',{i:si+1,n:steps.length})}</div>${T(s.t)}`;$('#tP').textContent=T(s.p);$('#tSkip').textContent=T('skip');$('#tD').innerHTML=steps.map((_,i)=>`<i class="${i===si?'on':''}"></i>`).join('');$('#tNext').textContent=si===steps.length-1?T('got'):T('next');
  const tip=$('#tip'),below=r.top-a.top+r.height/2<a.height/2;tip.style.top=below?Math.min(r.bottom-a.top+p+14,a.height-190)+'px':Math.max(16,r.top-a.top-p-14-tip.offsetHeight)+'px'},60)}
 const endTour=()=>{$('#tour').classList.remove('on');try{localStorage.setItem('trsee-tour','1')}catch(e){}};
 $('#tNext').onclick=()=>{si++;si<steps.length?stepTour():endTour()};$('#tSkip').onclick=endTour;
-$('#restart').onclick=()=>{try{localStorage.removeItem('trsee-tour')}catch(e){}closeSheets();$('#blk').classList.remove('on');$('#viewer').classList.remove('on');$('#tour').classList.remove('on');scanState='ready';show('signin')};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+ if($('#tour').classList.contains('on'))endTour();else if($('#viewer').classList.contains('on'))$('#viewer').classList.remove('on');else if($('.sheet.on'))closeSheets();else if($('#blk').classList.contains('on'))$('#blk').classList.remove('on')});
+$('#restart').onclick=()=>{otpT.forEach(clearTimeout);otpT=[];try{localStorage.removeItem('trsee-tour')}catch(e){}closeSheets();$('#blk').classList.remove('on');$('#viewer').classList.remove('on');$('#tour').classList.remove('on');scanState='ready';show('signin')};
 
 new ResizeObserver(()=>{if(tab==='map')sizeMap()}).observe(cv);
 renderHome();setLayer('fruit');setLang(lang);
