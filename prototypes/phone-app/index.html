@@ -147,7 +147,7 @@ nav.tabs svg{width:24px;height:24px}
  <div class="view on" id="v-home">
   <div class="top"><div><div class="mut" style="font-size:13px">Quba Apple Farm</div><div class="h1" style="font-size:24px" data-t="morning">Good morning, Leyla</div></div><button class="av" id="openProfile" aria-label="Profile">LH</button></div>
   <div class="card" id="harvestCard" style="margin-top:6px">
-   <div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px" data-t="expH">Expected harvest</span><span class="chip" data-t="scanned3">Scanned 3 Oct</span></div>
+   <div class="row" style="justify-content:space-between"><span class="mut" style="font-size:13px" data-t="expH">Expected harvest</span><span class="chip" data-t="scanned3">Scanned 1–3 Oct</span></div>
    <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="big" id="hTons">412</span><span style="font:600 18px 'Inter Tight'" data-t="tonnes">tonnes</span></div>
    <div class="mut" style="font-size:13px;margin-top:4px" id="hRange">378–446 t · 28.4 ha · 6 blocks</div>
    <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:14px;gap:2px" id="hBar"></div>
@@ -246,7 +246,7 @@ BL.forEach(b=>{const r=rng(b.n*99),rb=rng(b.n*31+5);b.trees=[];b.miss=0;b.fruit=
  b.rowsAvg=[];for(let i=1;i<=b.rows;i++){const rt=b.trees.filter(t=>t.row===i&&!t.miss);b.rowsAvg.push(Math.round(rt.reduce((s,t)=>s+t.f,0)/rt.length))}});
 let fwg=200; // grams per fruit, set in profile
 const tonsOf=b=>Math.round(b.fruit*1.22*fwg/1e6);
-const totalTons=()=>BL.reduce((s,b)=>s+tonsOf(b),0);
+const totalTons=()=>Math.round(BL.reduce((s,b)=>s+b.fruit,0)*1.22*fwg/1e6);
 // how much less fruit the given rows carry than the rest of their block, in %
 const rowGap=(b,rows)=>{const tr=b.trees.filter(t=>!t.miss),inn=tr.filter(t=>rows.includes(t.row)),out=tr.filter(t=>!rows.includes(t.row)),av=a=>a.reduce((s,t)=>s+t.f,0)/a.length;return Math.round((1-av(inn)/av(out))*100)};
 const farmPer=Math.round(BL.reduce((s,b)=>s+b.fruit,0)/BL.reduce((s,b)=>s+b.live,0));
@@ -287,23 +287,23 @@ const TILES=[[19,5],[20,36],[21,284],[22,25],[23,14],[24,222],[25,94],[26,246],[
 
 /* ---------- language: Azerbaijani first (localization-design) ---------- */
 const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nömrəsi',cont:'Davam et',code:'Kodu daxil edin',sent:'SMS ilə göndərildi:',otpFill:'Demo kod daxil edilir…',otpCheck:'Kod yoxlanılır…',
- morning:'Sabahınız xeyir, Leyla',expH:'Gözlənilən məhsul',scanned3:'3 okt skan edildi',tonnes:'ton',latest:'Son skan · Blok 3',needs:'Diqqət tələb edir',blocks:'Bloklar',
+ morning:'Sabahınız xeyir, Leyla',expH:'Gözlənilən məhsul',scanned3:'1–3 okt skan edildi',tonnes:'ton',latest:'Son skan · Blok 3',needs:'Diqqət tələb edir',blocks:'Bloklar',
  tab_home:'Əsas',tab_map:'Xəritə',tab_blocks:'Bloklar',tab_scan:'Skan',fruitL:'Meyvə',missL:'İtkin',photoL:'Peyk',tapTree:'İstənilən ağaca toxunun',
  replay:'Turu yenidən göstər',langL:'Dil',fwL:'Məhsul hesabı üçün meyvə çəkisi',out:'Çıxış',
  scan:'Skan',youAt:'Siz buradasınız',cam:'Kamera',ready:'Hazır',store:'Yaddaş',left:'31 saat qalıb',start:'Skanı başlat',drive:'3–5 km/saat sürün. Cərgələr avtomatik sayılır.',
  scanning:'Skan edilir',counted:'ağac sayıldı',rowOf:'Cərgə {r} / 24',kmh:'km/saat',block:'Blok',a1t:'Blok 3, cərgə 4 və 17',a1p:'Qalanlardan {p}% az meyvə',a2t:'Blok 4, şərq tərəfi',a2p:'Blokun qalan hissəsindən {p}% az meyvə',a3t:'{n} itkin ağac',a3p:'Yenidən əkin siyahısı hazırdır',nbl:'6 blok',treesW:'ağac',camera:'kamera',end:'Skanı bitir',endQ:'Skan bitirilsin?',endP:'Skan edilənlər saxlanılır. Növbəti dəfə {r}-ci cərgədən davam edilir.',keep:'Skana davam et',
- nice:'Əla iş, Elvin',scannedIn:'Blok 3 skan edildi:',trees:'ağac',rows:'cərgə',sending:'Xəritəyə göndərilir',nosig:'Siqnal yoxdur? Əhatə zonasına qayıdanda göndəriləcək.',sentOk:'Göndərildi ✓',seeMap:'Xəritədə bax',
+ nice:'Skan bitdi',scannedIn:'Blok 3 skan edildi:',trees:'ağac',rows:'cərgə',sending:'Xəritəyə göndərilir',nosig:'Siqnal yoxdur? Əhatə zonasına qayıdanda göndəriləcək.',sentOk:'Göndərildi ✓',seeMap:'Xəritədə bax',
  next:'Növbəti',skip:'Keç',got:'Aydındır',of:'{i} / {n}',
  t1:'Məhsulunuz bir baxışda',p1:'Hər skan bütün təsərrüfat üçün gözlənilən tonu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Xəritədə görmək üçün birinə toxunun.',
  t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni göstərir. Yaxınlaşdırın və ağaca toxunaraq fotosunu görün.',t4:'Ağaca toxunun',p4:'Hər nöqtə bir ağacdır. Turdan sonra istənilən nöqtəyə toxunaraq fotosunu və saylarını açın.',
  t5:'Skan iki toxunuşdur',p5:'Sürücü bir dəfə Başlat, bir dəfə Bitir basır. Trsee bloku tapır və cərgələri özü sayır.'},
  en:{tag:'Know every tree. Count every fruit.',phone:'Phone number',cont:'Continue',code:'Enter the code',sent:'Sent by SMS to',otpFill:'Filling in the demo code…',otpCheck:'Checking the code…',
- morning:'Good morning, Leyla',expH:'Expected harvest',scanned3:'Scanned 3 Oct',tonnes:'tonnes',latest:'Latest scan · Block 3',needs:'Needs a look',blocks:'Blocks',
+ morning:'Good morning, Leyla',expH:'Expected harvest',scanned3:'Scanned 1–3 Oct',tonnes:'tonnes',latest:'Latest scan · Block 3',needs:'Needs a look',blocks:'Blocks',
  tab_home:'Home',tab_map:'Map',tab_blocks:'Blocks',tab_scan:'Scan',fruitL:'Fruit',missL:'Missing',photoL:'Satellite',tapTree:'Tap any tree',
  replay:'Show the tour again',langL:'Language',fwL:'Fruit weight for harvest estimate',out:'Sign out',
  scan:'Scan',youAt:'You are at',cam:'Camera',ready:'Ready',store:'Storage',left:'31 h left',start:'Start scan',drive:'Drive at 3–5 km/h. Rows are counted on their own.',
  scanning:'Scanning',counted:'trees counted',rowOf:'Row {r} of 24',kmh:'km/h · good',block:'Block',a1t:'Block 3, rows 4 and 17',a1p:'{p}% less fruit than the rest',a2t:'Block 4, east side',a2p:'{p}% less fruit than the rest of the block',a3t:'{n} missing trees',a3p:'Replant list ready',nbl:'6 blocks',treesW:'trees',camera:'camera',end:'End scan',endQ:'End the scan?',endP:'Trsee saves what is scanned so far. Next time it picks up at row {r}.',keep:'Keep scanning',
- nice:'Nice work, Elvin',scannedIn:'Block 3 scanned in',trees:'trees',rows:'rows',sending:'Sending to the map',nosig:'No signal? It sends when you are back in range.',sentOk:'Sent ✓',seeMap:'See it on the map',
+ nice:'Scan finished',scannedIn:'Block 3 scanned in',trees:'trees',rows:'rows',sending:'Sending to the map',nosig:'No signal? It sends when you are back in range.',sentOk:'Sent ✓',seeMap:'See it on the map',
  next:'Next',skip:'Skip',got:'Got it',of:'Step {i} of {n}',
  t1:'Your harvest, at a glance',p1:'Every scan updates the expected tonnes for the whole farm.',t2:'What needs a look',p2:'Weak rows and missing trees, found for you. Tap one to see it on the map.',
  t3:'Every tree on the map',p3:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',t4:'Tap a tree',p4:'Each dot is one tree. After the tour, tap any dot to open its photo and counts.',
@@ -417,7 +417,7 @@ function openTree(t){sel=t;draw();const b=BL[t.b-1],row=b.trees.filter(x=>x.row=
  <div class="kv"><div><b>${t.w}</b><span>west face</span></div><div><b>${t.e}</b><span>east face</span></div><div><b>${t.h} m</b><span>height</span></div></div>
  <div style="font-weight:600;margin:6px 0 10px">This season</div>
  <div class="spark"><div style="height:${t.july/mx*100}%"><small>14 Jul</small></div><div class="cur" style="height:${t.f/mx*100}%"><small>3 Oct</small></div><div style="height:${t.f*.97/mx*100}%;background:repeating-linear-gradient(45deg,#EEECE5 0 4px,#fff 4px 8px)"><small>Harvest est.</small></div></div>
- <div class="mut" style="font-size:12px;margin-top:28px">${t.july} fruitlets in July · ${Math.round(t.f*0.2*1.22)} kg expected · canopy ${t.cw} m wide</div>`;
+ <div class="mut" style="font-size:12px;margin-top:28px">${t.july} fruitlets in July · ${Math.round(t.f*fwg/1000*1.22)} kg expected · canopy ${t.cw} m wide</div>`;
  $('#tPhoto').onclick=()=>openViewer(t)}
  $('#tClose').onclick=closeSheets;scrim.classList.add('on');sh.classList.add('on')}
 let vt=null,vf=0;
@@ -446,12 +446,12 @@ function renderScan(){const v=$('#v-scan');clearInterval(timer);
   <div class="dock"><button class="btn line" id="sEnd"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#14201A"/></svg>${T('end')}</button></div>`;
  if(scanState==='done')v.innerHTML=`<div style="padding:40px 24px 0"><div class="ok pop glow" style="width:72px;height:72px;border-radius:36px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F5D3A" stroke-width="2.6" stroke-linecap="round"/></svg></div>
   <div class="rise"><h1 class="h1" style="margin-top:24px">${T('nice')}</h1><div class="mut">${T('scannedIn')} ${fmtT(sec).replace(/^00:/,'')}</div></div></div>
-  <div class="kv" style="margin:20px 16px"><div><b>${fmt(cnt)}</b><span>${T('trees')}</span></div><div><b>${Math.max(1,rowNow-1)}</b><span>${T('rows')}</span></div><div><b>${Math.max(0.1,cnt*SP*RS/10000).toFixed(1)}</b><span>ha</span></div></div>
+  <div class="kv" style="margin:20px 16px"><div><b>${fmt(cnt)}</b><span>${T('trees')}</span></div><div><b>${Math.max(1,Math.floor(cnt/(BL[2].count/BL[2].rows)))}</b><span>${T('rows')}</span></div><div><b>${Math.max(0.1,cnt*SP*RS/10000).toFixed(1)}</b><span>ha</span></div></div>
   <div class="card"><div class="row" style="justify-content:space-between;font-size:14px"><b style="font-weight:600">${T('sending')}</b><span class="mut" id="upP">0%</span></div><div class="prog" style="margin-top:10px"><i id="upB"></i></div><div class="mut" style="font-size:13px;margin-top:10px">${T('nosig')}</div></div>
   <div class="dock"><button class="btn" id="sDone">${T('seeMap')}</button></div>`;
  drawMini();
  if(scanState==='ready')$('#sStart').onclick=()=>{scanState='run';sec=0;cnt=0;rowNow=1;renderScan()};
- if(scanState==='run'){timer=setInterval(()=>{sec+=7;cnt+=Math.round(7+Math.random()*4);rowNow=Math.min(24,1+Math.floor(cnt/26));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=T('rowOf',{r:rowNow});drawMini()},400);
+ if(scanState==='run'){timer=setInterval(()=>{const b=BL[2];sec+=7;cnt=Math.min(b.count,cnt+Math.round(7+Math.random()*4));rowNow=Math.min(b.rows,1+Math.floor(cnt/(b.count/b.rows)));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=T('rowOf',{r:rowNow});drawMini()},400);
   $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">${T('endQ')}</h2><p class="mut" style="margin:8px 0 18px">${T('endP',{r:rowNow})}</p><button class="btn dark" id="eYes">${T('end')}</button><button class="btn ghost" id="eNo" style="margin-top:8px">${T('keep')}</button>`;s.classList.add('on');
    $('#eYes').onclick=()=>{closeSheets();scanState='done';renderScan()};$('#eNo').onclick=closeSheets}}
  if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML=`<b style="color:#2E7D4F">${T('sentOk')}</b>`}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
