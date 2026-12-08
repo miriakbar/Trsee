@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trsee — Product journey &amp; prototype walkthrough</title>
+  <style>
+    :root {
+      --g: #1F5D3A;
+      --g2: #2E7D4F;
+      --p: #E36F1E;
+      --ink: #14201A;
+      --mut: #5D6660;
+      --line: #E6E3DA;
+      --paper: #F6F4EE;
+      --card: #fff;
+      --leaf: #DDEBD9;
+      --good: #1F5D3A;
+      --gap: #9A4209;
+      --shadow: 0 8px 28px rgba(20, 32, 26, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 15px/1.55 Inter, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    a { color: var(--g2); }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+  nav.toc {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      max-height: 100vh;
+      overflow-y: auto;
+      padding: 24px 18px 40px;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      font-size: 13px;
+    }
+    nav.toc b {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin: 18px 0 8px;
+    }
+    nav.toc b:first-child { margin-top: 0; }
+    nav.toc a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    nav.toc a:hover { background: var(--leaf); }
+    main {
+      max-width: 920px;
+      padding: 36px 40px 80px;
+    }
+    h1 {
+      font: 800 34px/1.1 "Inter Tight", Inter, sans-serif;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+    .lede { color: var(--mut); font-size: 17px; max-width: 62ch; margin-bottom: 28px; }
+    h2 {
+      font: 700 24px/1.2 "Inter Tight", Inter, sans-serif;
+      margin: 48px 0 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    h2:first-of-type { border-top: 0; margin-top: 8px; }
+    h3 { font-size: 17px; margin: 24px 0 8px; }
+    .meta {
+      font-size: 13px;
+      color: var(--mut);
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 16px 0;
+      box-shadow: var(--shadow);
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+      main { padding: 24px 18px 60px; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+    figure {
+      margin: 20px 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figure.phone img { max-width: 390px; margin: 0 auto; background: #111; }
+    figcaption {
+      padding: 12px 16px 14px;
+      font-size: 13px;
+      color: var(--mut);
+      border-top: 1px solid var(--line);
+    }
+    figcaption strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 14px; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--g);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+    .journey-svg { width: 100%; height: auto; display: block; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { font-size: 12px; color: var(--mut); font-weight: 600; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag.ok { background: var(--leaf); color: var(--good); }
+    .tag.part { background: #FBE7D7; color: var(--gap); }
+    .tag.miss { background: #FDE9E7; color: #B3261E; }
+    ul { padding-left: 1.2em; }
+    li { margin: 6px 0; }
+    .lanes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .lane {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13px;
+    }
+    .lane h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--g);
+    }
+    .lane ol { margin: 0; padding-left: 1.2em; }
+    .lane li { margin: 5px 0; }
+    code.mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      background: #EFECE4;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div style="font:800 18px 'Inter Tight';color:var(--g);margin-bottom:12px">Trsee journey</div>
+    <div class="meta" style="margin:0 0 12px">Prototype walkthrough · Dec 2026</div>
+    <b>Overview</b>
+    <a href="#summary">Summary</a>
+    <a href="#personas">Personas</a>
+    <a href="#map">Journey map</a>
+    <a href="#gaps">Gaps &amp; next</a>
+    <b>Field (phone)</b>
+    <a href="#phone-sign-in">Sign-in</a>
+    <a href="#phone-home">Home</a>
+    <a href="#phone-map">Map</a>
+    <a href="#phone-scan">Tractor scan</a>
+    <b>Office (web)</b>
+    <a href="#web-sign-in">Sign-in</a>
+    <a href="#web-overview">Overview</a>
+    <a href="#web-ai">AI chatbot</a>
+    <a href="#web-map">Orchard map</a>
+    <a href="#web-tree">Tree detail</a>
+    <a href="#web-blocks">Blocks</a>
+    <a href="#web-scans">Scans</a>
+    <a href="#web-reports">Reports</a>
+    <a href="#web-settings">Settings</a>
+    <b>Appendix</b>
+    <a href="#how-to-open">Open prototypes</a>
+  </nav>
+
+  <main>
+    <p class="meta">Trsee · Quba pilot · Clickable prototypes</p>
+    <h1 id="summary">From tractor pass to harvest decision</h1>
+    <p class="lede">
+      This document maps the end-to-end product journey for Trsee — tractor-mounted scanning that counts every tree and visible fruit,
+      then surfaces the farm on a map for owners and agronomists. It combines a <strong>journey map</strong>, a <strong>gap review</strong> against MVP intent,
+      and a <strong>screenshot walkthrough</strong> of the current phone and web prototypes (sample data, real pilot photos).
+    </p>
+
+    <div class="card">
+      <h3 style="margin-top:0">What Trsee does (one sentence)</h3>
+      <p style="margin:0">
+        A driver scans the orchard at 3–5&nbsp;km/h; Trsee detects trees and fruit, georeferences results to satellite imagery;
+        the owner reviews yield, weak rows, and missing trees, then exports reports for storage or buyers.
+      </p>
+    </div>
+
+    <h2 id="personas">Who moves through the journey</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">Leyla · Owner / manager</h3>
+        <p><strong>Goal:</strong> Expected harvest, risk spots, shareable reports.<br>
+        <strong>Surface:</strong> Web dashboard (primary), phone app for quick checks.<br>
+        <strong>Prototype:</strong> <code class="mono">owner@qubaorchard.az</code> on web; Leyla on phone.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Elvin · Tractor driver</h3>
+        <p><strong>Goal:</strong> Start/end scan, see row progress, upload when online.<br>
+        <strong>Surface:</strong> Phone app Scan tab only.<br>
+        <strong>Prototype:</strong> OTP sign-in → Scan → Start / End.</p>
+      </div>
+    </div>
+
+    <h2 id="map">Journey map (swimlanes)</h2>
+    <p>Three lanes: <em>field capture</em>, <em>processing</em> (mostly implied today), and <em>farm office decisions</em>.</p>
+
+    <div class="lanes">
+      <div class="lane">
+        <h4>Field · Phone app</h4>
+        <ol>
+          <li>Sign in (SMS OTP demo)</li>
+          <li>Home: harvest + alerts</li>
+          <li>Optional: map → tap tree</li>
+          <li>Scan: ready → driving → end</li>
+          <li>Upload / sync to cloud</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <h4>Processing · Backend</h4>
+        <ol>
+          <li>Ingest scan + GPS track</li>
+          <li>Tree / fruit detection</li>
+          <li>Aggregate per row &amp; block</li>
+          <li>Update farm KPIs</li>
+          <li><em>UI today:</em> ribbon “uploading”, drawer status</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <h4>Office · Web dashboard</h4>
+        <ol>
+          <li>Sign in → guided tour</li>
+          <li>Overview KPIs + heatmap</li>
+          <li>Map → tree photos</li>
+          <li>Blocks &amp; row analytics</li>
+          <li>Scans history + reports</li>
+          <li>AI chatbot (demo Q&amp;A)</li>
+        </ol>
+      </div>
+    </div>
+
+    <figure>
+      <svg class="journey-svg" viewBox="0 0 880 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journey flow from scan to report">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1F5D3A"/></marker>
+        </defs>
+        <rect width="880" height="220" rx="12" fill="#fff" stroke="#E6E3DA"/>
+        <text x="24" y="32" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#5D6660">FIELD</text>
+        <text x="320" y="32" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#5D6660">PLATFORM</text>
+        <text x="600" y="32" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#5D6660">OFFICE</text>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#14201A">
+          <rect x="24" y="48" width="100" height="44" rx="8" fill="#DDEBD9"/><text x="44" y="75">Start scan</text>
+          <rect x="140" y="48" width="100" height="44" rx="8" fill="#DDEBD9"/><text x="158" y="75">Drive rows</text>
+          <rect x="256" y="48" width="100" height="44" rx="8" fill="#DDEBD9"/><text x="276" y="75">End scan</text>
+          <rect x="320" y="48" width="120" height="44" rx="8" fill="#F3F8F2" stroke="#1F5D3A"/><text x="332" y="68">Upload &amp;</text><text x="338" y="84">process</text>
+          <rect x="460" y="48" width="110" height="44" rx="8" fill="#F3F8F2" stroke="#1F5D3A"/><text x="472" y="75">Map update</text>
+          <rect x="600" y="48" width="110" height="44" rx="8" fill="#DDEBD9"/><text x="622" y="75">Overview</text>
+          <rect x="726" y="48" width="110" height="44" rx="8" fill="#DDEBD9"/><text x="748" y="75">Reports</text>
+        </g>
+        <line x1="124" y1="70" x2="140" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="240" y1="70" x2="256" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="356" y1="70" x2="320" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="440" y1="70" x2="460" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="570" y1="70" x2="600" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="710" y1="70" x2="726" y2="70" stroke="#1F5D3A" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="24" y="130" font-family="Inter,sans-serif" font-size="13" fill="#5D6660">Feedback loops (in prototype):</text>
+        <text x="24" y="152" font-family="Inter,sans-serif" font-size="12" fill="#14201A">• “Needs a look” on Home/Overview → map layer or block detail</text>
+        <text x="24" y="172" font-family="Inter,sans-serif" font-size="12" fill="#14201A">• Scan drawer → “See results on map”</text>
+        <text x="24" y="192" font-family="Inter,sans-serif" font-size="12" fill="#14201A">• Replant list report → missing-tree layer on map</text>
+      </svg>
+      <figcaption><strong>End-to-end flow</strong>Solid boxes are clickable in the prototypes; platform steps are simulated with copy and status chips.</figcaption>
+    </figure>
+
+    <h2 id="gaps">Gap review — what the journey is missing</h2>
+    <p>Compared to a production MVP (Feb–Mar 2027 target in product vision), the prototypes cover the <em>happy path</em> well. Gaps below are intentional or not built yet.</p>
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>In prototype</th><th>Gap / risk</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Onboarding</td>
+          <td><span class="tag ok">Demo sign-in</span></td>
+          <td>Real auth, invites, multi-farm switch, tractor unit pairing.</td>
+        </tr>
+        <tr>
+          <td>Scan capture</td>
+          <td><span class="tag ok">Phone scan UI</span></td>
+          <td>No web “start scan”; no live camera preview or calibration checklist.</td>
+        </tr>
+        <tr>
+          <td>Upload &amp; processing</td>
+          <td><span class="tag part">Ribbon + drawer</span></td>
+          <td>No processing queue, failure/retry, or operator QA screen.</td>
+        </tr>
+        <tr>
+          <td>Map &amp; georef</td>
+          <td><span class="tag ok">Pilot fields + Esri</span></td>
+          <td>Offline tile cache management; owner-drawn field edits.</td>
+        </tr>
+        <tr>
+          <td>Decisions</td>
+          <td><span class="tag ok">KPIs, alerts, rows</span></td>
+          <td>Task assignment (replant crew), season-over-season compare.</td>
+        </tr>
+        <tr>
+          <td>AI chatbot</td>
+          <td><span class="tag part">Rule-based chat</span></td>
+          <td>Full AI with scan grounding, citations to tree IDs, AZ/RU parity.</td>
+        </tr>
+        <tr>
+          <td>Sharing</td>
+          <td><span class="tag part">PDF/CSV demo</span></td>
+          <td>Buyer links, email delivery, access-controlled shares.</td>
+        </tr>
+        <tr>
+          <td>Team</td>
+          <td><span class="tag part">Settings table</span></td>
+          <td>RBAC, audit log, driver-only app lockdown.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Field journey — phone app</h2>
+    <p>Path: <code class="mono">prototypes/phone-app/index.html</code> · Driver-first · Tab bar: Home, Map, Blocks, Scan.</p>
+
+    <h3 id="phone-sign-in"><span class="step-num">1</span>Sign-in</h3>
+    <p>Phone number + SMS OTP (auto-filled in the demo). Language toggle AZ/EN on the first screen.</p>
+    <figure class="phone">
+      <img src="product-journey/images/phone-01-sign-in.png" alt="Phone sign-in screen with Trsee branding" width="390" height="844" loading="lazy">
+      <figcaption><strong>Phone · Sign-in</strong>Continue sends a demo OTP and lands on Home after a short animation.</figcaption>
+    </figure>
+
+    <h3 id="phone-home"><span class="step-num">2</span>Home — harvest at a glance</h3>
+    <p>Expected tonnes, block mix bar, latest scan photo, “Needs a look” alerts, and block list. This mirrors what the owner sees on web Overview, tuned for one thumb.</p>
+    <figure class="phone">
+      <img src="product-journey/images/phone-02-home.png" alt="Phone home with harvest card and alerts" width="390" height="844" loading="lazy">
+      <figcaption><strong>Phone · Home</strong>Every new scan is meant to refresh the harvest band and alert list.</figcaption>
+    </figure>
+
+    <h3 id="phone-map"><span class="step-num">3</span>Map — tap any tree</h3>
+    <p>Satellite base with fruit / missing / photo layers. Tap a dot to open the tree sheet (counts, missing state, link to photo).</p>
+    <figure class="phone">
+      <img src="product-journey/images/phone-03-map.png" alt="Phone satellite map with tree dots" width="390" height="844" loading="lazy">
+      <figcaption><strong>Phone · Map</strong>Same georeferenced pilot site as the web dashboard.</figcaption>
+    </figure>
+    <figure class="phone">
+      <img src="product-journey/images/phone-04-tree-sheet.png" alt="Phone tree detail bottom sheet" width="390" height="844" loading="lazy">
+      <figcaption><strong>Phone · Tree sheet</strong>Per-tree fruit count and row context; missing trees show replant messaging.</figcaption>
+    </figure>
+
+    <h3 id="phone-scan"><span class="step-num">4</span>Scan — tractor pass</h3>
+    <p><strong>Ready:</strong> block context mini-map, storage, Start scan.<br>
+    <strong>Running:</strong> timer, trees counted, row indicator, speed hint (3–5&nbsp;km/h).<br>
+    <strong>Complete:</strong> summary, upload/sync copy, link to map.</p>
+    <figure class="phone">
+      <img src="product-journey/images/phone-05-scan-ready.png" alt="Phone scan ready state" width="390" height="844" loading="lazy">
+      <figcaption><strong>Scan · Ready</strong>One tap to start; unit ID chip (TR-A01) identifies the rig.</figcaption>
+    </figure>
+    <figure class="phone">
+      <img src="product-journey/images/phone-06-scan-running.png" alt="Phone scan in progress" width="390" height="844" loading="lazy">
+      <figcaption><strong>Scan · In progress</strong>Live counters are simulated; real product would stream from edge device.</figcaption>
+    </figure>
+    <figure class="phone">
+      <img src="product-journey/images/phone-07-scan-complete.png" alt="Phone scan complete upload" width="390" height="844" loading="lazy">
+      <figcaption><strong>Scan · Complete</strong>Upload state matches the web status ribbon (“Block 1 scan uploading”).</figcaption>
+    </figure>
+
+    <h2>Office journey — web dashboard</h2>
+    <p>Path: <code class="mono">prototypes/web-dashboard/index.html</code> · Owner / agronomist · Icon nav + sidebar blocks on map.</p>
+
+    <h3 id="web-sign-in"><span class="step-num">1</span>Sign-in &amp; tour</h3>
+    <p>Email demo account. First visit runs a six-step tour (KPIs → alerts → map → tree photo → blocks → reports). Tour stored in <code class="mono">localStorage</code>.</p>
+    <figure>
+      <img src="product-journey/images/web-01-sign-in.png" alt="Web dashboard sign-in with orchard hero" loading="lazy">
+      <figcaption><strong>Web · Sign-in</strong>Split layout: orchard map hero and simple credentials.</figcaption>
+    </figure>
+
+    <h3 id="web-overview"><span class="step-num">2</span>Overview</h3>
+    <p>Harvest hero, three KPIs, orchard heatmap card, “Needs a look”, and blocks table. Default landing after sign-in (map-first was moved to reduce KPI skip).</p>
+    <figure>
+      <img src="product-journey/images/web-02-overview.png" alt="Web overview with harvest and KPIs" loading="lazy">
+      <figcaption><strong>Web · Overview</strong>Status ribbon can show live scan upload; quick actions in the hero band.</figcaption>
+    </figure>
+
+    <h3 id="web-ai"><span class="step-num">3</span>AI chatbot</h3>
+    <p>Ask questions about yield, weak blocks, and missing trees from your latest scans. The prototype uses rule-based answers from farm aggregates, not a live model. You can open the thread for history, hints, and a new conversation.</p>
+    <figure>
+      <img src="product-journey/images/web-03-orchard-ai-open.png" alt="AI chatbot with conversation open" loading="lazy">
+      <figcaption><strong>AI chatbot</strong>Field insights without leaving the screen you are on.</figcaption>
+    </figure>
+
+    <h3 id="web-map"><span class="step-num">4</span>Orchard map</h3>
+    <p>Full-screen map with pilot field strips, layer FABs (fruit / change / missing / satellite), block picker in sidebar, tree search by ID.</p>
+    <figure>
+      <img src="product-journey/images/web-04-map.png" alt="Full screen orchard map" loading="lazy">
+      <figcaption><strong>Web · Map</strong>Cyan field outlines match selected pilot strips; coach card guides first block open.</figcaption>
+    </figure>
+
+    <h3 id="web-tree"><span class="step-num">5</span>Tree panel &amp; photo</h3>
+    <p>Click a tree (or search <code class="mono">B03-R04-T012</code>) for row strip, fruit vs row average, season sparkline, and pilot detection photo with close-up / full frame.</p>
+    <figure>
+      <img src="product-journey/images/web-05-map-tree-panel.png" alt="Tree detail side panel on map" loading="lazy">
+      <figcaption><strong>Tree panel</strong>Row navigator and block actions without leaving the map.</figcaption>
+    </figure>
+    <figure>
+      <img src="product-journey/images/web-06-tree-photo-viewer.png" alt="Full screen tree photo viewer" loading="lazy">
+      <figcaption><strong>Photo viewer</strong>Real pilot frames; boxes illustrate model detections.</figcaption>
+    </figure>
+
+    <h3 id="web-blocks"><span class="step-num">6</span>Blocks</h3>
+    <p>Grid compare, then block detail: row chart, weak rows, replant download, per-row photos.</p>
+    <figure>
+      <img src="product-journey/images/web-07-blocks.png" alt="Blocks comparison grid" loading="lazy">
+      <figcaption><strong>Blocks list</strong>Badge on nav shows blocks needing attention (demo: 2).</figcaption>
+    </figure>
+    <figure>
+      <img src="product-journey/images/web-08-block-detail.png" alt="Single block analytics" loading="lazy">
+      <figcaption><strong>Block detail</strong>Bridge between farm-level KPIs and tree-level map.</figcaption>
+    </figure>
+
+    <h3 id="web-scans"><span class="step-num">7</span>Scans</h3>
+    <p>Chronological tractor runs; filter by month. Drawer shows coverage mini-map, driver, duration, GPS accuracy, link to map results.</p>
+    <figure>
+      <img src="product-journey/images/web-09-scans.png" alt="Scan history table" loading="lazy">
+      <figcaption><strong>Scan history</strong>Connects field work to accountability (who drove, which blocks).</figcaption>
+    </figure>
+    <figure>
+      <img src="product-journey/images/web-10-scan-drawer.png" alt="Scan detail drawer" loading="lazy">
+      <figcaption><strong>Scan detail</strong>Green shading = blocks covered in that pass.</figcaption>
+    </figure>
+
+    <h3 id="web-reports"><span class="step-num">8</span>Reports</h3>
+    <p>Templates: harvest estimate, single-block report, replant list, tree CSV. Live preview “paper” and download (print-to-PDF or CSV in browser).</p>
+    <figure>
+      <img src="product-journey/images/web-11-reports.png" alt="Report builder with preview" loading="lazy">
+      <figcaption><strong>Reports</strong>Tonne math uses adjustable fruit weight from Settings.</figcaption>
+    </figure>
+
+    <h3 id="web-settings"><span class="step-num">9</span>Settings</h3>
+    <p>Team roster (owner, agronomist, drivers), fruit weight slider, language, replay tour, sign out.</p>
+    <figure>
+      <img src="product-journey/images/web-12-settings.png" alt="Settings team and preferences" loading="lazy">
+      <figcaption><strong>Settings</strong>Clarifies who uses web vs phone app.</figcaption>
+    </figure>
+
+    <h2 id="how-to-open">How to open &amp; refresh screenshots</h2>
+    <div class="card">
+      <p><strong>Web:</strong> from repo root, <code class="mono">cd prototypes/web-dashboard && python3 -m http.server 8081</code> → <code class="mono">http://localhost:8081</code></p>
+      <p><strong>Phone:</strong> <code class="mono">cd prototypes/phone-app && python3 -m http.server 8082</code> → open on a narrow viewport or device.</p>
+      <p><strong>Regenerate images:</strong> <code class="mono">npm install</code> in <code class="mono">scripts/product-journey</code>, start both servers, then <code class="mono">node scripts/product-journey/capture.mjs</code>.</p>
+      <p style="margin-bottom:0"><strong>Related:</strong> <code class="mono">docs/product-vision-mvp-architecture.pdf</code> · Dashboard UX evals in <code class="mono">docs/trsee-dashboard-eval-*.html</code></p>
+    </div>
+  </main>
+</div>
+</body>
+</html>
