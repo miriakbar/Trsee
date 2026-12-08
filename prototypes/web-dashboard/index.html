@@ -474,12 +474,14 @@ async function stitchEsriSatCanvas(){const z=17,tw=256,world=tw*2**z;
  const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,sx,sy,swPx,shPx,0,0,sat.width,sat.height);
  drawSatTracks(c,satRng);drawSatFieldOutlines(c)}
 function updateMapAttrib(){const el=$('#mapAttrib');if(!el)return;
- const fld=fieldSource==='osm'?' · Field parcels © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>':fieldSource==='bundled'?' · Pilot field outlines (48.51°E, 41.36°N)':'';
- el.innerHTML=satImagery==='esri'?`Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>${fld}`:satImagery==='bundled'?`Local satellite photo${fld}`:'Procedural backdrop (offline)'}
+ const fld=fieldSource==='pilot'?' · Six fields selected on reference satellite':fieldSource==='osm'?' · Field parcels © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>':fieldSource==='bundled'?' · Pilot field outlines (48.51°E, 41.36°N)':'';
+ el.innerHTML=satImagery==='pilot'?'Reference satellite · crop analytics on selected strips'+fld:satImagery==='esri'?`Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>${fld}`:satImagery==='bundled'?`Local satellite photo${fld}`:'Procedural backdrop (offline)'}
 function refreshSatelliteSurfaces(){drawSignin();refreshFarmThumb();if(page==='map')draw();if(page==='overview')renderOverview();$$('[data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]));updateMapAttrib()}
 function refreshFarmThumb(){const c=$('#farmTh').getContext('2d');c.drawImage(sat,M*PX,(M+(H-W)/2)*PX,W*PX,W*PX,0,0,80,80)}
 async function initSatelliteImagery(){buildProceduralSatCanvas();refreshSatelliteSurfaces();
- try{const r=await TrseeFields.loadFieldPolygons(BL,trees);fieldSource=r.source}catch(e){console.warn('Field polygons unavailable',e)}
+ let pilot=null;
+ try{pilot=await TrseeFields.loadFieldPolygons(BL,trees,W,H);fieldSource=pilot.source}catch(e){console.warn('Field polygons unavailable',e)}
+ if(pilot&&pilot.pilotSatellite){try{const im=await loadSatImage(pilot.pilotSatellite);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatFieldOutlines(c);satImagery='pilot';refreshSatelliteSurfaces();return}catch(e){console.warn('Pilot satellite image failed',e)}}
  try{const im=await loadSatImage('img/satellite-quba.jpg');const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatTracks(c,satRng);drawSatFieldOutlines(c);satImagery='bundled'}
  catch(_){try{await stitchEsriSatCanvas();satImagery='esri'}catch(e){console.warn('Satellite imagery unavailable, using procedural backdrop.',e)}}
  refreshSatelliteSurfaces()}
@@ -493,16 +495,20 @@ const TILES=[[19,5],[20,36],[21,284],[22,25],[23,14],[24,222],[25,94],[26,246],[
 
 /* ---------- generic map renderer ---------- */
 function paint(c,vw,vh,S,TX,TY,layer,opt={}){
- const pat=c.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([S/PX,0,0,S/PX,TX-M*S,TY-M*S]));c.fillStyle=pat;c.fillRect(0,0,vw,vh);c.fillStyle='#C9BB96';c.fillRect(0,TY+124*S,vw,6*S);c.fillRect(0,TY+240*S,vw,7*S);c.fillRect(TX+128*S,0,7*S,vh);c.imageSmoothingQuality='high';c.drawImage(sat,TX-M*S,TY-M*S,(W+2*M)*S,(H+2*M)*S);
+ const pat=c.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([S/PX,0,0,S/PX,TX-M*S,TY-M*S]));c.fillStyle=pat;c.fillRect(0,0,vw,vh);
+ if(satImagery!=='pilot'){c.fillStyle='#C9BB96';c.fillRect(0,TY+124*S,vw,6*S);c.fillRect(0,TY+240*S,vw,7*S);c.fillRect(TX+128*S,0,7*S,vh)}
+ c.imageSmoothingQuality='high';c.drawImage(sat,TX-M*S,TY-M*S,(W+2*M)*S,(H+2*M)*S);
  const rad=Math.max(opt.minR||1.2,Math.min(SP*S*.3,7)),near=SP*S>=5;
- if(layer!=='none')for(const t of trees){const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)continue;
+ const onPilot=fieldSource==='pilot';
+ if(layer!=='none')for(const t of trees){const b=BL[t.b-1];if(onPilot&&b&&b.poly&&!TrseeFields.pointInPoly(t.x,t.y,b.poly))continue;const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)continue;
   if(opt.only&&t.b!==opt.only)continue;
   if(layer==='fruit'){if(t.miss)continue;c.fillStyle=ramp(((near?t.f:t.fs)-farmPer)/farmPer)}
   else if(layer==='change'){if(t.miss)continue;const d=(near?t.f/t.july:t.fs/t.js)-(farmPer/farmJul);c.fillStyle=ramp(d*1.6)}
   else if(layer==='missing'){if(!t.miss)continue;c.fillStyle='#E36F1E';c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.arc(x,y,Math.max(rad,4),0,7);c.fill();c.stroke();continue}
   c.globalAlpha=c.fillStyle===NEUTRAL?.5:1;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
  c.globalAlpha=1;
- TrseeFields.drawFieldPolygons(c,BL,TX,TY,S,{fill:layer==='none'?'rgba(255,255,255,.07)':null,stroke:'rgba(255,255,255,.78)',lineWidth:Math.max(1.5,2*S/PX)});
+ const fldStyle=onPilot?{fill:layer==='none'?'rgba(255,255,255,.06)':'rgba(31,93,58,.14)',stroke:'rgba(227,111,30,.92)',lineWidth:Math.max(2,3*S/PX)}:{fill:layer==='none'?'rgba(255,255,255,.07)':null,stroke:'rgba(255,255,255,.78)',lineWidth:Math.max(1.5,2*S/PX)};
+ TrseeFields.drawFieldPolygons(c,BL,TX,TY,S,fldStyle);
  if(opt.labels!==false){c.font="700 13px Inter";c.textBaseline='bottom';BL.forEach(b=>{if(opt.only&&b.n!==opt.only)return;const lx=b.poly?Math.min(...b.poly.map(p=>p.x)):b.x;const ly=b.poly?Math.min(...b.poly.map(p=>p.y)):b.y;const x=TX+lx*S,y=TY+ly*S-4;c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.5)';c.strokeText('Block '+b.n,x,y);c.fillStyle='#fff';c.fillText('Block '+b.n,x,y)})}
 }
 function sizeC(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,r.width,r.height]}
