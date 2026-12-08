@@ -2,7 +2,8 @@
 (function (global) {
   const MLAT = 111320;
   const OVERPASS = 'https://overpass-api.de/api/interpreter';
-  const FIELD_URL = '../shared/quba-orchard-fields.geojson';
+  const FIELD_URL = 'shared/quba-orchard-fields.geojson';
+  const PILOT_FIELD_URL = 'shared/pilot-selected-fields.geojson';
   const OSM_BBOX = { south: 41.358, west: 48.506, north: 41.364, east: 48.517 };
 
   let FARM_ORIGIN = { lat: 41.35954, lon: 48.51049 };
@@ -132,13 +133,34 @@
     return { minX, minY, maxX, maxY };
   }
 
-  function applyFieldsToFarm(BL, trees, parcels) {
+  function ringToFarmMeters(ring, coordSys, farmW, farmH) {
+    if (coordSys === 'uv') {
+      return ring.map(([u, v]) => ({ x: u * farmW, y: v * farmH }));
+    }
+    return ring.map(([lon, lat]) => lonLatToMeters(lat, lon));
+  }
+
+  function pointInPoly(x, y, poly) {
+    if (!poly || poly.length < 3) return true;
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x,
+        yi = poly[i].y,
+        xj = poly[j].x,
+        yj = poly[j].y;
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  function applyFieldsToFarm(BL, trees, parcels, coordSys, farmW, farmH) {
     parcels.sort((a, b) => a.block - b.block);
     const olds = BL.map((b) => ({ x: b.x, y: b.y, w: b.w, len: b.len }));
     parcels.forEach((p, i) => {
       const b = BL[i];
       if (!b) return;
-      const poly = p.ring.map(([lon, lat]) => lonLatToMeters(lat, lon));
+      const cs = p.coord_sys || coordSys || 'lonlat';
+      const poly = ringToFarmMeters(p.ring, cs, farmW, farmH);
       b.poly = poly;
       b.osmId = p.osm_id;
       let minX = Infinity,
@@ -165,22 +187,47 @@
       t.x = b.x + nx * (b.w + 2);
       t.y = b.y + ny * (b.len + 6);
     });
-    const bb = bboxOfRings(parcels.map((p) => p.ring));
-    return bb;
+    return parcels;
   }
 
-  async function loadFieldPolygons(BL, trees) {
+  async function loadPilotFields(farmW, farmH) {
+    const res = await fetch(PILOT_FIELD_URL);
+    if (!res.ok) throw new Error('Pilot field GeoJSON missing');
+    const gj = await res.json();
+    const parcels = (gj.features || []).map((f) => ({
+      block: (f.properties && f.properties.block) || 0,
+      osm_id: 0,
+      landuse: 'orchard',
+      coord_sys: (gj.properties && gj.properties.coord_sys) || 'uv',
+      ring: f.geometry.coordinates[0],
+    }));
+    if (parcels.length < 4) throw new Error('Pilot field set incomplete');
+    return {
+      source: 'pilot',
+      pilotSatellite: (gj.properties && gj.properties.satellite_asset) || 'img/pilot-site.jpg',
+      parcels,
+    };
+  }
+
+  async function loadFieldPolygons(BL, trees, farmW, farmH) {
+    try {
+      const pilot = await loadPilotFields(farmW, farmH);
+      applyFieldsToFarm(BL, trees, pilot.parcels, 'uv', farmW, farmH);
+      return pilot;
+    } catch (e) {
+      console.warn('Pilot selected fields not used:', e);
+    }
     let parcels = null;
     let source = 'bundled';
     try {
       parcels = await fetchOsmParcels();
       source = 'osm';
-    } catch (e) {
-      console.warn('OSM field fetch failed, using bundled polygons.', e);
+    } catch (err) {
+      console.warn('OSM field fetch failed, using bundled polygons.', err);
       parcels = await loadBundledFields();
     }
-    const bb = applyFieldsToFarm(BL, trees, parcels);
-    return { source, parcels, bounds: bb };
+    applyFieldsToFarm(BL, trees, parcels, 'lonlat', farmW, farmH);
+    return { source, parcels, bounds: bboxOfRings(parcels.map((p) => p.ring)) };
   }
 
   function drawFieldPolygons(ctx, BL, TX, TY, S, style) {
@@ -211,6 +258,7 @@
     metersToLonLat,
     loadFieldPolygons,
     drawFieldPolygons,
+    pointInPoly,
     OSM_BBOX,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

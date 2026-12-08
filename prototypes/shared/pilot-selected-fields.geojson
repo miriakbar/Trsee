@@ -1,0 +1,73 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "name": "User-selected pilot site fields",
+    "coord_sys": "uv",
+    "satellite_asset": "img/pilot-site.jpg",
+    "image_size": [2004, 1058],
+    "description": "Six vertical cultivable strips in the center cluster (above the curved track), traced from the reference satellite capture.",
+    "prefer_over_osm": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "block": 1, "label": "North-west strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.295, 0.055], [0.415, 0.055], [0.415, 0.248], [0.295, 0.248], [0.295, 0.055]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "block": 2, "label": "North-east strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.418, 0.055], [0.548, 0.055], [0.548, 0.248], [0.418, 0.248], [0.418, 0.055]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "block": 3, "label": "Mid-west strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.295, 0.252], [0.415, 0.252], [0.415, 0.438], [0.295, 0.438], [0.295, 0.252]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "block": 4, "label": "Mid-east strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.418, 0.252], [0.548, 0.252], [0.548, 0.438], [0.418, 0.438], [0.418, 0.252]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "block": 5, "label": "South-west strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.295, 0.442], [0.415, 0.442], [0.415, 0.695], [0.305, 0.718], [0.295, 0.695], [0.295, 0.442]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "block": 6, "label": "South-east strip" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [0.418, 0.442], [0.548, 0.442], [0.558, 0.698], [0.418, 0.712], [0.418, 0.442]
+        ]]
+      }
+    }
+  ]
+}
