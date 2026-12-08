@@ -568,7 +568,7 @@ const MON={en:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',az:'yan fev mar 
 const dt=s=>s==='Today'?T('today'):s.replace(/\b[A-Z][a-z]{2}\b/,m=>MON[lang].split(' ')[MON.en.split(' ').indexOf(m)]||m);
 function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e){}document.documentElement.lang=l;
  $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('[data-d]').forEach(e=>e.textContent=dt(e.dataset.d));$('#q').placeholder=T('qPh');$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
- if(typeof page!=='undefined'&&$('#signin').classList.contains('off'))go(page===null?'overview':page,page==='block'?curBlock:undefined);setLayer(layer)}
+ if(typeof page!=='undefined'&&$('#signin').classList.contains('off'))go(page===null?'overview':page,page==='block'?curBlock:undefined);setLayer(layer);if(sel)openTree(sel)}
 
 /* ---------- navigation ---------- */
 let page='overview',curBlock=3;
