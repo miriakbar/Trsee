@@ -277,7 +277,7 @@ function drawSatBlockGuides(c){c.save();c.translate(M*PX,M*PX);c.lineWidth=2*PX;
  BL.forEach(b=>{c.strokeStyle='rgba(255,255,255,.42)';c.strokeRect(b.x*PX+.5,b.y*PX+.5,(b.w+2)*PX-1,(b.len+6)*PX-1)});c.restore()}
 function buildProceduralSatCanvas(){const c=sat.getContext('2d');c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
  drawSatTracks(c,satRng);drawSatBlocksProcedural(c);
- const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(satRng()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]=d[i+2]+n}c.putImageData(id,0,0)}
+ const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(satRng()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
 async function stitchEsriSatCanvas(){const z=16,tw=256,cols=Math.ceil(sat.width/tw),rows=Math.ceil(sat.height/tw);
  const cx=lon2tile(SAT_CENTER.lon,z),cy=lat2tile(SAT_CENTER.lat,z),x0=cx-Math.floor(cols/2),y0=cy-Math.floor(rows/2);
  const tmp=document.createElement('canvas');tmp.width=cols*tw;tmp.height=rows*tw;const tc=tmp.getContext('2d');
