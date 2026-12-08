@@ -1,0 +1,6 @@
+---
+description: Always use installed ~/.cursor/skills when relevant; read SKILL.md before acting
+alwaysApply: true
+---
+
+Before implementing, check `/home/ubuntu/.cursor/skills/` for a matching skill. If one applies, read its `SKILL.md` completely and follow it. See repository root `AGENTS.md` for the routing table and Trsee-specific defaults (`dashboard-design`, `dashboard-design-evaluator`, `html-security`, `archive-before-editing`, `aze-writing`).
