@@ -241,7 +241,7 @@ main{overflow-y:auto;position:relative}
    <button data-p="scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
    <button data-p="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="t" data-t="nReports">Reports</span></button>
   </nav>
-  <button class="me" data-p="settings" id="meBtn"><span class="av">MA</span><div><b style="font-size:13px;display:block" data-t="nSettings">Settings</b><span style="font-size:12px;color:var(--mut)" data-t="setSub">Farm, team, units</span></div></button>
+  <button class="me" data-p="settings" id="meBtn"><span class="av">LH</span><div><b style="font-size:13px;display:block" data-t="nSettings">Settings</b><span style="font-size:12px;color:var(--mut)" data-t="setSub">Farm, team, units</span></div></button>
  </aside>
 
  <main id="main">
@@ -646,8 +646,8 @@ const SCANS=[
  {id:'S-1043',date:'Today',time:'08:02',drv:'Elvin Məmmədov',bl:[1],dur:'0 h 52 m',st:'up'},
  {id:'S-1042',date:'3 Oct 2026',time:'07:12',drv:'Elvin Məmmədov',bl:[3,4],dur:'2 h 38 m',st:'done'},
  {id:'S-1041',date:'2 Oct 2026',time:'07:40',drv:'Elvin Məmmədov',bl:[1,2],dur:'2 h 51 m',st:'done'},
- {id:'S-1040',date:'1 Oct 2026',time:'08:05',drv:'Rauf Həsənov',bl:[5,6],dur:'2 h 44 m',st:'done'},
- {id:'S-1031',date:'15 Jul 2026',time:'06:50',drv:'Rauf Həsənov',bl:[4,5,6],dur:'3 h 55 m',st:'done'},
+ {id:'S-1040',date:'1 Oct 2026',time:'08:05',drv:'Rauf Hüseynov',bl:[5,6],dur:'2 h 44 m',st:'done'},
+ {id:'S-1031',date:'15 Jul 2026',time:'06:50',drv:'Rauf Hüseynov',bl:[4,5,6],dur:'3 h 55 m',st:'done'},
  {id:'S-1030',date:'14 Jul 2026',time:'06:45',drv:'Elvin Məmmədov',bl:[1,2,3],dur:'4 h 02 m',st:'done'}];
 SCANS.forEach(s=>{s.trees=s.bl.reduce((a,n)=>a+BL[n-1].count,0);s.ha=s.bl.reduce((a,n)=>a+BL[n-1].ha,0);if(s.st==='up')s.trees=Math.round(s.trees*.64)});
 const stChip=s=>s.st==='up'?'<span class="chip blue">Uploading 64%</span>':'<span class="chip">Processed</span>';
@@ -718,7 +718,7 @@ $('#rGo').onclick=()=>{const tpl=TPL.find(x=>x.k===rep.t),name=`${tpl.t}${rep.bl
  renderReports()};
 
 /* ---------- settings ---------- */
-const TEAM=[['MA','Miri A.','Owner','Web'],['NQ','Nigar Quliyeva','Agronomist','Web'],['EM','Elvin Məmmədov','Driver','Phone app'],['RH','Rauf Həsənov','Driver','Phone app']];
+const TEAM=[['LH','Leyla Həsənova','Owner','Web, phone app'],['NQ','Nigar Quliyeva','Agronomist','Web'],['EM','Elvin Məmmədov','Driver','Phone app'],['RH','Rauf Hüseynov','Driver','Phone app']];
 function renderSettings(){$('#team').innerHTML=`<thead><tr><th>Name</th><th>Role</th><th class="r">Uses</th></tr></thead><tbody>${TEAM.map(([i,n,r,u])=>`<tr><td><div class="row" style="gap:10px"><span class="av">${i}</span><b style="font-weight:600">${n}</b></div></td><td><span class="chip ${r==='Owner'?'':'grey'}">${r}</span></td><td class="r mut">${u}</td></tr>`).join('')}</tbody>`}
 $('#fw').oninput=e=>{fw=+e.target.value;$('#fwV').textContent=fw+' g'};
 $('#fw').onchange=()=>toast(`Expected harvest is now ${Math.round(BL.reduce((s,b)=>s+tonsOf(b),0))} t`);
