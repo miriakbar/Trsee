@@ -350,17 +350,47 @@
     }
     .callout strong { color: #7A3A0B; }
 
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border-radius: var(--radius); }
+
     @media (max-width: 960px) {
       .shell { grid-template-columns: 1fr; }
       .toc {
-        position: static;
+        position: sticky;
+        top: 0;
+        z-index: 10;
         max-height: none;
-        padding: 20px 18px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        -webkit-overflow-scrolling: touch;
+      }
+      .toc .brand, .toc .doc-meta, .toc .grp { display: none; }
+      .toc a {
+        flex: none;
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 12px;
+        background: rgba(255,255,255,.06);
       }
       .grid2, .grid3, .lanes { grid-template-columns: 1fr; }
-      main { padding: 0 18px 64px; }
-      .hero { margin: 0 -18px 32px; padding: 36px 18px; }
+      main { padding: 0 16px 56px; }
+      .hero { margin: 0 -16px 28px; padding: 28px 16px 32px; }
+      .hero h1 { max-width: none; }
+      .hero-pills span { font-size: 11px; }
       .backlog-item { grid-template-columns: 1fr; }
+      .step-title h3 { font-size: 17px; }
+      figure.shot-phone img { width: min(280px, 88vw); border-width: 5px; }
+    }
+    @media (max-width: 480px) {
+      .hero .lede { font-size: 15px; }
+      .section { margin-top: 36px; }
+      table { font-size: 13px; }
+      th, td { padding: 10px 12px; }
+      .flow-diagram { padding: 12px; }
     }
     @media print {
       .toc { display: none; }
@@ -531,6 +561,7 @@
           <p class="eyebrow">Honest scope</p>
           <h2>Gap review vs MVP (Feb–Mar 2027)</h2>
         </div>
+        <div class="table-wrap">
         <table>
           <thead>
             <tr><th>Stage</th><th>Prototype</th><th>Still missing</th></tr>
@@ -549,6 +580,7 @@
             <tr><td>i18n</td><td><span class="tag part">EN + partial AZ/RU</span></td><td>Full AZ copy (aze-writing), RU parity on web, consistent fruit/ag terms.</td></tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       <section class="section" id="roadmap">
