@@ -27,7 +27,8 @@ Both prototypes are single HTML files with no build step. They load fonts from G
 
 - Farm, blocks, numbers and people are sample data.
 - Tree photos are real detection frames from the Trsee pilot (partnership one-pager).
-- The satellite map is drawn in code, not a real image. Swap in a real orchard image when one is available.
+- The web dashboard loads **real satellite imagery** (Esri World Imagery near Quba, AZ) when you are online, with a procedural backdrop if tiles are blocked. Run `prototypes/web-dashboard/scripts/fetch-satellite-quba.sh` once to save `img/satellite-quba.jpg` for offline demos.
+- The phone app map is still drawn in code.
 
 ## Brand at a glance (v0.1, draft)
 

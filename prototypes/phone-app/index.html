@@ -121,7 +121,7 @@ nav.tabs svg{width:24px;height:24px}
 </style>
 </head>
 <body>
-<div class="side"><b>Trsee</b>A working prototype of the farmer app. Sign in, follow the tour, tap any tree on the map.<br><br><span class="mut">Sample farm and numbers. Tree photos are real frames from your pilot scans. The satellite map is drawn.</span><br><button id="restart">Restart demo</button></div>
+<div class="side"><b>Trsee</b>A working prototype of the farmer app. Sign in, follow the tour, tap any tree on the map.<br><br><span class="mut">Sample farm and numbers. Tree photos are real pilot frames. The map uses real satellite imagery when online (near Quba, AZ).</span><br><button id="restart">Restart demo</button></div>
 <div id="dev"><div id="app">
 
 <section class="scr on" id="signin">
@@ -254,29 +254,44 @@ const pct=v=>Math.round((v-farmPer)/farmPer*100);
 const NEUTRAL='#f1eee4'; // lower-case: canvas fillStyle reads back lower-case
 const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?NEUTRAL:d<=.15?'#9FD3A8':'#3FA466';
 
-/* ---------- satellite texture (drawn once) ---------- */
-// M: metres of farmland drawn around the farm so the map never shows an empty edge
-// field: seamless farmland tile, also used to fill the view beyond the drawn area
-const PX=4, M=120, TL=M*PX, sat=document.createElement('canvas'), field=document.createElement('canvas');
+/* ---------- satellite imagery (Esri / bundled / procedural) ---------- */
+const PX=4,M=120,TL=M*PX,sat=document.createElement('canvas'),field=document.createElement('canvas');
 sat.width=(W+2*M)*PX;sat.height=(H+2*M)*PX;field.width=field.height=TL;
-(()=>{const c=sat.getContext('2d'),f=field.getContext('2d'),r=rng(7);
- f.fillStyle='#8B8A64';f.fillRect(0,0,TL,TL);
- for(let i=0;i<400;i++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;f.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
-  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){f.beginPath();f.ellipse(x+ox,y+oy,s,q,a,0,7);f.fill()}}
- c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
- c.translate(M*PX,M*PX);
- // tracks
+const SAT_CENTER={lat:41.362,lon:48.514},ESRI_TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SAT_BUNDLED=['img/satellite-quba.jpg','../web-dashboard/img/satellite-quba.jpg'];
+let satImagery='procedural';const satRng=rng(7);
+function lon2tile(lon,z){return Math.floor((lon+180)/360*2**z)}
+function lat2tile(lat,z){const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)}
+function loadSatImage(url){return new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=url})}
+function paintFieldPattern(fctx,r=()=>0){fctx.fillStyle='#8B8A64';fctx.fillRect(0,0,TL,TL);
+ for(let n=0;n<400;n++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;fctx.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
+  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){fctx.beginPath();fctx.ellipse(x+ox,y+oy,s,q,a,0,7);fctx.fill()}}}
+(function initFieldPattern(){paintFieldPattern(field.getContext('2d'),satRng)})();
+function drawSatTracks(c,r=()=>0){c.save();c.translate(M*PX,M*PX);
  c.fillStyle='#C9BB96';[[-M,124,W+2*M,6],[-M,240,W+2*M,7],[128,-M,7,H+2*M]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
- c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<700;i++){c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3)}
- BL.forEach(b=>{ // grass strips + soil between rows
-  c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
-  for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});
- trees.forEach(t=>{if(t.miss)return;const x=t.x*PX,y=t.y*PX,rad=(t.cw/2)*PX*(t.f/170*.25+.85);
-  c.fillStyle='rgba(20,28,14,.45)';c.beginPath();c.arc(x+2.5,y+2.5,rad,0,7);c.fill();
-  const g=c.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);g.addColorStop(0,'#6E9645');g.addColorStop(.6,'#3F6A2B');g.addColorStop(1,'#2C4E21');
-  c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,7);c.fill()});
- c.setTransform(1,0,0,1,0,0);
- const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)})();
+ c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<700;i++)c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3);c.restore()}
+function drawSatBlocksProcedural(c){c.save();c.translate(M*PX,M*PX);
+ BL.forEach(b=>{c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
+  for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});c.restore()}
+function drawSatBlockGuides(c){c.save();c.translate(M*PX,M*PX);c.lineWidth=2*PX;
+ BL.forEach(b=>{c.strokeStyle='rgba(255,255,255,.42)';c.strokeRect(b.x*PX+.5,b.y*PX+.5,(b.w+2)*PX-1,(b.len+6)*PX-1)});c.restore()}
+function buildProceduralSatCanvas(){const c=sat.getContext('2d');c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
+ drawSatTracks(c,satRng);drawSatBlocksProcedural(c);
+ const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(satRng()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]=d[i+2]+n}c.putImageData(id,0,0)}
+async function stitchEsriSatCanvas(){const z=16,tw=256,cols=Math.ceil(sat.width/tw),rows=Math.ceil(sat.height/tw);
+ const cx=lon2tile(SAT_CENTER.lon,z),cy=lat2tile(SAT_CENTER.lat,z),x0=cx-Math.floor(cols/2),y0=cy-Math.floor(rows/2);
+ const tmp=document.createElement('canvas');tmp.width=cols*tw;tmp.height=rows*tw;const tc=tmp.getContext('2d');
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+  const im=await loadSatImage(ESRI_TILE.replace('{z}',z).replace('{y}',y0+row).replace('{x}',x0+col));
+  tc.drawImage(im,col*tw,row*tw)}
+ const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,0,0,tmp.width,tmp.height,0,0,sat.width,sat.height);
+ drawSatTracks(c,satRng);drawSatBlockGuides(c)}
+function refreshSatelliteSurfaces(){if(tab==='map')draw();if(tab==='home')renderHome()}
+async function initSatelliteImagery(){buildProceduralSatCanvas();refreshSatelliteSurfaces();
+ for(const p of SAT_BUNDLED){try{const im=await loadSatImage(p);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatTracks(c,satRng);drawSatBlockGuides(c);satImagery='bundled';refreshSatelliteSurfaces();return}catch(_){}}
+ try{await stitchEsriSatCanvas();satImagery='esri'}catch(e){console.warn('Satellite imagery unavailable',e)}
+ refreshSatelliteSurfaces()}
+buildProceduralSatCanvas();
 
 /* ---------- real pilot photos (from the Trsee one-pager) ---------- */
 const GREEN=['c0','c1','c2'],RED=['c3','c4'];
@@ -482,7 +497,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
 $('#restart').onclick=()=>{otpT.forEach(clearTimeout);otpT=[];try{localStorage.removeItem('trsee-tour')}catch(e){}closeSheets();$('#blk').classList.remove('on');$('#viewer').classList.remove('on');$('#tour').classList.remove('on');scanState='ready';show('signin')};
 
 new ResizeObserver(()=>{if(tab==='map')sizeMap()}).observe(cv);
-renderHome();setLayer('fruit');setLang(lang);
+renderHome();setLayer('fruit');setLang(lang);initSatelliteImagery();
 }
 </script>
 </body>
