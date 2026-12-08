@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trsee camera bar</title>
+<meta name="claude:search" content="Concept 3D renders of a single clamp-on bar holding two side-facing stereo cameras, a computer and a GPS antenna on a compact orchard tractor roll bar. Includes a close-up, a coverage view on both tree rows and short fitting steps. A hardware placement sheet for a tractor-mounted fruit counting system.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm product sheet, numbers first
+   IDEA: a fitting card that ships in the box
+   PICTURE: the rendered tractor itself, full width
+   COLOUR and TYPE: Trsee chalk + orchard green, persimmon accent; Inter Tight / Inter
+   LAYOUT: hero render, spec numbers, two detail renders, notes */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EE,#0f1712);--ink:light-dark(#14201A,#e8ede6);--mut:light-dark(#4b5a50,#a7b5aa);--card:light-dark(#fff,#16221b);--line:light-dark(#e2e0d8,#26352c);--g:light-dark(#1F5D3A,#7fc79b);--acc:#E36F1E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.lede{color:var(--mut);max-width:68ch;margin:0 0 22px;font-size:17px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;background:#cfd8d0}
+figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 34px}
+.n{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.n b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Inter Tight",Inter,sans-serif;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:38px}
+.notes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+tr:last-child td{border-bottom:0}
+ul{padding-left:20px;margin:0}li{margin:0 0 10px}
+.flag{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin-top:22px;color:var(--mut);font-size:14px}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><main class="wrap">
+<h1>Trsee bar: one unit, clamps on in two minutes</h1>
+<p class="lede">Both ZED X cameras, the ZED Box and the GPS antenna sit in one housing. It clips onto the tractor's roll bar with two lever clamps and needs one power cable. No mast, no hitch, no drilling.</p>
+
+<figure><img src="hero.jpg" alt="Rear three-quarter render of a compact red orchard tractor in an apple alley, with a single dark bar clamped across the roll bar at 1.75 m, camera windows at both ends and a GPS dome on top"><figcaption>Concept render, not a photo. The tractor is a generic model; the bar is drawn to real size.</figcaption></figure>
+
+<div class="nums">
+<div class="n"><b>2</b><span>lever clamps, no tools</span></div>
+<div class="n"><b>1</b><span>cable, to the 12 V socket</span></div>
+<div class="n"><b>1.75 m</b><span>camera height on the roll bar</span></div>
+<div class="n"><b>1.2 m</b><span>bar width, inside the rear wheels</span></div>
+</div>
+
+<div class="two">
+<figure><img src="close.jpg" alt="Close-up of the bar: dark housing with a trsee logo, finned centre section with a white GPS dome, camera windows with visors at both ends, orange clamp levers on the roll-bar posts"><figcaption>Close-up: GPS in the lid, a camera at each end, orange levers on the clamps.</figcaption></figure>
+<figure><img src="coverage.jpg" alt="Elevated rear view with blue field-of-view panels from each end of the bar onto both tree rows, labelled 1.75 m, 1.6 m to trunks, 0.4 to 3.1 m of tree, 4.7 m of row per frame"><figcaption>What each camera sees on the trunk line, with rows 4.5 m apart.</figcaption></figure>
+</div>
+
+<div class="notes">
+<section>
+<h2>Fitting it</h2>
+<table class="stack"><thead><tr><th>Step</th><th>Time</th><th>What the farmer does</th></tr></thead><tbody>
+<tr><td>1. Clip on</td><td>~1 min</td><td>Hold the bar behind the seat against the two roll-bar posts and flip both orange levers. The clamps have a fixed height stop, so the cameras always end up at 1.75 m.</td></tr>
+<tr><td>2. Plug in</td><td>~10 s</td><td>Plug the single cable into the tractor's 12 V socket. The bar starts up on its own.</td></tr>
+<tr><td>3. Tablet</td><td>~30 s</td><td>The tablet connects over the bar's own Wi-Fi. Press Start.</td></tr>
+<tr><td>Remove</td><td>~1 min</td><td>Unplug, flip the levers and lift it off. Store it indoors.</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2>What changed from the mast version</h2>
+<ul>
+<li><b>Dropped:</b> the hitch mast, the separate ZED Box, the antenna on the roll bar, the 5 m camera cables and the wheel-speed sensor. The u-blox F9R's built-in IMU covers short GPS drop-outs instead.</li>
+<li><b>Coverage trade-off:</b> the cameras sit 0.35 m further out, so they are about 1.6 m from the trunks. That gives 0.4–3.1 m of tree, which still covers every trunk for counting. If you need the trunk base or very low fruit, tilting both cameras 6° down inside the housing gives about 0.05–2.9 m.</li>
+<li><b>Fits most compact tractors</b> with a two-post roll bar. Clamps adjust for posts 60–100 mm wide and 0.8–1.0 m apart. Tractors with a cab would need a version that clips onto the rear of the roof.</li>
+<li><b>Heat:</b> the fins on top cool the Orin. Under 40 °C summer sun it still needs a test run; a light-coloured lid may be needed.</li>
+</ul>
+<p class="flag">Assumes 4.5 m rows and the ZED X wide lens (110° × 80°). At 4.0 m rows a level bar sees 0.6–2.9 m. Tell me your real spacing and roll-bar size and I will redo it.</p>
+</section>
+</div>
+</main></body></html>
