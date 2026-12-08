@@ -342,6 +342,8 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .blkTableToggle{margin-bottom:12px}
 @media(max-width:1180px){#shell{grid-template-columns:72px 1fr}:root{--sidebar-w:72px}.navStrip{grid-template-columns:1fr;gap:var(--s1)}.navStrip button span.t,.me div,.sbFold>summary span.t,.blockDataHead,.blockFilters,.orchardAiBrand span,.orchardAiNew,.sbPrimary span:last-child{display:none}.navStrip button{min-height:40px}.me{justify-content:center;padding:8px}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}.mapTopBar{width:calc(100% - 96px)}.mapCoach{left:var(--s4);width:min(280px,calc(100% - 32px))}.orchardAi{left:72px}.orchardAiSheet{margin:0 var(--s2)}.orchardAiBar{padding:var(--s2)}}
+@media(max-width:720px){:root{--orchard-ai-sheet:min(48vh,360px)}.orchardAi{left:0;right:0}.orchardAiSheet{margin:0;border-left:0;border-right:0;border-radius:var(--radius-md) var(--radius-md) 0 0;max-height:min(52vh,420px)}.orchardAiBar{flex-wrap:wrap;align-items:stretch;gap:var(--s2);padding:var(--s2) var(--s3) max(var(--s2),env(safe-area-inset-bottom))}.orchardAiBar .chatForm{flex:1 1 100%;min-width:0;order:2}.orchardAiToggle{order:1;flex:1;min-width:0}.orchardAiToggle .t{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orchardAiHead{flex-wrap:wrap;padding:var(--s2) var(--s3)}.orchardAiNew{display:inline-flex!important;font-size:11px;padding:0 10px}.chatHints{padding:0 var(--s3) var(--s2)}.chatLog{padding:var(--s2) var(--s3)}#p-map.tp #tp{left:8px;right:8px;width:auto;top:auto;bottom:calc(var(--orchard-ai-bar) + 12px);max-height:min(40vh,320px);transform:none}.mapTopBar{width:calc(100% - 24px);left:12px;transform:none}.mapFabBar{right:10px}.mapLayerPanel{right:58px;left:10px;min-width:0;width:auto}}
+@media(max-width:480px){.orchardAiToggle .t,.orchardAiBrand span{display:none}.orchardAiGlyph{width:28px;height:28px}.orchardAiToggle{padding:4px 8px 4px 4px}.chatForm input{font-size:16px;height:var(--touch)}.chatForm button{height:var(--touch);width:var(--touch)}#shell:has(.orchardAi.open) main .page.on:not(#p-map){padding-bottom:calc(var(--orchard-ai-bar) + min(52vh,420px) + 20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:fixed;left:0;top:0;box-shadow:none}}
 </style>
@@ -486,14 +488,14 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   </section>
  </main>
  <div class="orchardAi" id="orchardAi">
-  <div class="orchardAiSheet" id="orchardAiSheet" role="region" aria-label="Orchard AI conversation">
+  <div class="orchardAiSheet" id="orchardAiSheet" role="region" aria-label="Field chat conversation">
    <div class="orchardAiHead">
     <div class="orchardAiBrand">
      <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-     <div><b data-t="aiBrand">Orchard AI</b><span data-t="aiSub">Insights from your latest scans</span></div>
+     <div><b data-t="aiBrand">Field chat</b><span data-t="aiSub">Insights from your latest scans</span></div>
     </div>
     <button type="button" class="orchardAiNew" id="newChatBtn" data-t="sbChat">New chat</button>
-    <button type="button" class="orchardAiIconBtn" id="orchardAiMin" aria-label="Minimize Orchard AI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="orchardAiIconBtn" id="orchardAiMin" aria-label="Minimize field chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
    </div>
    <div class="chatLog" id="chatLog"></div>
    <div class="chatHints" id="chatHints"></div>
@@ -501,9 +503,9 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   <div class="orchardAiBar">
    <button type="button" class="orchardAiToggle" id="orchardAiToggle" aria-expanded="false" aria-controls="orchardAiSheet">
     <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-    <span class="t" data-t="aiBrand">Orchard AI</span>
+    <span class="t" data-t="aiBrand">Field chat</span>
    </button>
-   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh" aria-label="Message Orchard AI"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh" aria-label="Message field chat"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
   </div>
  </div>
 </div>
@@ -662,7 +664,7 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.',
  qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca toxunun',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
  pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
- sbChat:'Yeni söhbət',aiBrand:'Bağ AI',aiSub:'Son skanlarınızdan məsləhətlər',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaçlar',chatHintHarv:'Gözlənilən məhsul'},
+ sbChat:'Yeni söhbət',aiBrand:'Sahə söhbəti',aiSub:'Son skanlarınızdan məsləhətlər',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaçlar',chatHintHarv:'Gözlənilən məhsul'},
  ru:{nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
@@ -674,7 +676,7 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  t5:'Блоки и ряды',p5:'Сравните блоки, затем откройте один, чтобы увидеть плоды по рядам и фото.',t6:'Поделитесь отчётом',p6:'Скачайте прогноз урожая или список для подсадки в PDF или Excel.',
  qaMapB:'Открыть карту',qaMapS:'Нажмите на дерево — фото и счёт',qaAlertB:'3 замечания',qaAlertS:'Слабые ряды и список подсадки',qaRepB:'Поделиться отчётом',qaRepS:'PDF или Excel для покупателей',
  pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки',
- sbChat:'Новый чат',aiBrand:'Orchard AI',aiSub:'Выводы из последних сканов',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай'},
+ sbChat:'Новый чат',aiBrand:'Чат по полю',aiSub:'Выводы из последних сканов',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай'},
  en:{nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
@@ -687,7 +689,7 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  qaMapB:'Inspect the map',qaMapS:'Tap any tree for photos and counts',qaAlertB:'3 alerts',qaAlertS:'Weak rows and replant list',qaRepB:'Share a report',qaRepS:'PDF or Excel for buyers',
  pBlocks:'Compare blocks at a glance, then open one for row photos and weak-spot detail.',pScans:'Each row is one tractor pass — open it to see coverage on the farm map.',pReports:'Choose a template, tune blocks and format, then download or print to PDF.',blkTable:'Full comparison',repPick:'Report type',repRecent:'Recent downloads',
  sbNew:'New report',sbChat:'New chat',sbBlocks:'Block data',mapInfra:'Map layers',mapHint:'Select a block from the sidebar, or tap a green strip on the map.',coachT:'Open a block',coachP:'Pick a block in the sidebar, or tap a strip on the map for counts, photos, and rows.',coachSkip:'Skip tutorial',coachCta:'Open block',
- aiBrand:'Orchard AI',aiSub:'Insights from your latest scans',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I can answer from your latest scans — try asking which block is weakest, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest'}};
+ aiBrand:'Field chat',aiSub:'Insights from your latest scans',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I can answer from your latest scans — try asking which block is weakest, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest'}};
 let lang='en';try{lang=localStorage.getItem('trsee-web-lang')||'en'}catch(e){}
 const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e){}document.documentElement.lang=l;
