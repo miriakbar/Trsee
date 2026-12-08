@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Evaluation — Score 73/100</title>
+  <style>
+    :root {
+      /* Neutrals */
+      --ink: #1a1f2c;
+      --ink-muted: #3e495b;     /* QBDS gray_700 / neutral */
+      --ink-soft: #6b7280;
+      --paper: #fafafa;
+      --card: #ffffff;
+      --line: #e5e7eb;
+      --line-soft: #f3f4f6;
+      --track: #e5e7eb;
+
+      /* Semantic — QBDS */
+      --positive: #00b5a9;
+      --negative: #ea5748;
+      --neutral: #3e495b;
+      --info: #097dfe;
+      --warning: #ffc107;
+      --error: #ea5748;
+      --success: #00b5a9;
+      --accent: #097dfe;
+
+      /* Score band gradient (4-tier) */
+      --score-strong: #00b5a9;
+      --score-good: #097dfe;
+      --score-ok: #ffc107;
+      --score-weak: #ea5748;
+      --score-fail: #ea5748;
+
+      /* Severity — full color (badges, borders) and light tint (backgrounds) */
+      --sev-high-fg: #b91c1c;        /* darker red for AA on light bg */
+      --sev-high-bg: #fde9e7;
+      --sev-high-border: #ea5748;
+
+      --sev-medium-fg: #92590a;       /* darker amber for AA on light bg */
+      --sev-medium-bg: #fff5d1;
+      --sev-medium-border: #ffc107;
+
+      --sev-low-fg: #097dfe;
+      --sev-low-bg: #e1ecfe;
+      --sev-low-border: #097dfe;
+
+      --sev-good-fg: #00766f;         /* darker teal for AA on light bg */
+      --sev-good-bg: #d4f2ee;
+      --sev-good-border: #00b5a9;
+
+      /* Signals */
+      --sig-pos: #00766f;
+      --sig-neg: #b91c1c;
+      --sig-nob: #6b7280;
+
+      --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 8px 24px -12px rgba(20, 20, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 28px 80px;
+    }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 19px; margin-bottom: 16px; }
+    h3 { font-size: 15px; }
+
+    p { margin: 0 0 12px; }
+    .subtle { color: var(--ink-muted); font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 30px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-text { flex: 1; min-width: 0; }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .hero-meta strong { color: var(--ink); font-weight: 500; }
+
+    .overall {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .overall-meta { line-height: 1.3; }
+    .overall-band {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .overall-sub { font-size: 12px; color: var(--ink-muted); }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .count-pill {
+      display: inline-block;
+      background: var(--track);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      vertical-align: 3px;
+      margin-left: 6px;
+    }
+
+    /* Severity strip */
+    .severity-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .sev-stat {
+      padding: 12px 14px;
+      border: 1px solid;
+      border-left-width: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sev-stat-num {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .sev-stat-label {
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .sev-stat.sev-high   { background: var(--sev-high-bg);   color: var(--sev-high-fg);   border-color: var(--sev-high-border); }
+    .sev-stat.sev-medium { background: var(--sev-medium-bg); color: var(--sev-medium-fg); border-color: var(--sev-medium-border); }
+    .sev-stat.sev-low    { background: var(--sev-low-bg);    color: var(--sev-low-fg);    border-color: var(--sev-low-border); }
+    .sev-stat.sev-good   { background: var(--sev-good-bg);   color: var(--sev-good-fg);   border-color: var(--sev-good-border); }
+
+    .summary-card .severity-strip {
+      margin-top: 18px;
+      margin-bottom: 0;
+    }
+    .overview-summary {
+      margin: 10px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Categories */
+    .cat-list { display: flex; flex-direction: column; gap: 16px; }
+    .cat-row {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .cat-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .cat-name { font-weight: 600; }
+    .cat-weight {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-left: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .cat-score {
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--track);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+    .cat-rationale {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .cat-band {
+      display: inline-block;
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 8px;
+    }
+
+    /* Issues */
+    .issues, .strengths { display: flex; flex-direction: column; gap: 14px; }
+    .issue, .strength {
+      border: 1px solid var(--line);
+      border-left-width: 4px;
+      padding: 16px 18px;
+      background: var(--card);
+    }
+    .issue.sev-high   { border-left-color: var(--sev-high-border); }
+    .issue.sev-medium { border-left-color: var(--sev-medium-border); }
+    .issue.sev-low    { border-left-color: var(--sev-low-border); }
+    .strength { border-left-color: var(--sev-good-border); }
+
+    .issue-head, .strength-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .sev-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+    .sev-badge.sev-high   { background: var(--sev-high-bg);   color: var(--sev-high-fg); }
+    .sev-badge.sev-medium { background: var(--sev-medium-bg); color: var(--sev-medium-fg); }
+    .sev-badge.sev-low    { background: var(--sev-low-bg);    color: var(--sev-low-fg); }
+    .issue-cat, .strength-cat {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .issue-title, .strength-title {
+      flex: 1 0 100%;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .issue-body, .strength-body { display: flex; flex-direction: column; gap: 6px; }
+    .issue-row { font-size: 14px; line-height: 1.55; }
+    .issue-row-label {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+    .issue-rec {
+      margin-top: 4px;
+      padding: 10px 12px;
+      background: var(--line-soft);
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Signals */
+    .signals { display: flex; flex-direction: column; gap: 6px; }
+    details.sig-cat {
+      border: 1px solid var(--line);
+      padding: 0;
+      background: var(--card);
+    }
+    details.sig-cat[open] { padding-bottom: 8px; }
+    details.sig-cat > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    details.sig-cat > summary::-webkit-details-marker { display: none; }
+    details.sig-cat > summary::before {
+      content: "▸";
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--ink-soft);
+      transition: transform 0.15s ease;
+    }
+    details.sig-cat[open] > summary::before { transform: rotate(90deg); }
+    .sig-body { padding: 4px 16px 4px 32px; }
+    .sig-block { margin: 6px 0 12px; }
+    .sig-block-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .sig-body ul { margin: 0; padding-left: 18px; }
+    .sig-body li { margin: 4px 0; font-size: 13.5px; line-height: 1.5; }
+    li.sig-pos::marker { color: var(--sig-pos); }
+    li.sig-neg::marker { color: var(--sig-neg); }
+    li.sig-nob { color: var(--sig-nob); }
+    li.sig-nob::marker { color: var(--sig-nob); }
+
+    .notes-card ul { margin: 0; padding-left: 20px; }
+    .notes-card li { font-size: 14px; color: var(--ink-muted); margin: 4px 0; }
+
+    footer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 28px;
+      padding: 0 8px;
+    }
+    footer .feedback-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 12px;
+      max-width: 540px;
+      margin: 14px 0 0;
+      text-align: left;
+    }
+    footer .feedback-dviz-icon {
+      flex-shrink: 0;
+      color: var(--accent);
+      display: flex;
+      margin-top: 2px;
+    }
+    footer .feedback-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    footer .feedback-text a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer .feedback-text a:hover {
+      text-decoration: underline;
+    }
+    footer .footer-attrib {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+      .issue, .strength { break-inside: avoid; }
+      details.sig-cat { break-inside: avoid; }
+      details.sig-cat[open] > summary::before { content: "▸"; transform: none; }
+      details.sig-cat > .sig-body { display: block !important; }
+    }
+
+    @media (max-width: 720px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+      .severity-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <header class="hero">
+      <div class="hero-text">
+        <div class="kicker">Dashboard UX Evaluation</div>
+        <h1>Evaluation Report</h1>
+        <div class="hero-meta">
+          <span><strong>Date:</strong> 2026-12-08</span>
+          <span><strong>Screenshots:</strong> 5</span>
+          <span><strong>Type:</strong> operational</span>
+          <span><strong>Domain:</strong> ops</span>
+        </div>
+      </div>
+    <div class="overall">
+      <svg width="180" height="180" viewBox="0 0 180 180" aria-label="Overall score 73">
+        <circle cx="90" cy="90" r="72" stroke="var(--track)" stroke-width="14" fill="none"/>
+        <circle cx="90" cy="90" r="72" stroke="var(--score-good)" stroke-width="14" fill="none"
+                stroke-dasharray="452.39"
+                stroke-dashoffset="122.15"
+                stroke-linecap="butt"
+                transform="rotate(-90 90 90)"/>
+        <text x="90" y="92" text-anchor="middle" font-size="40" font-weight="600" fill="var(--ink)">73</text>
+        <text x="90" y="118" text-anchor="middle" font-size="13" fill="var(--ink-muted)">/ 100</text>
+      </svg>
+      <div class="overall-meta">
+        <div class="overall-band">Adequate</div>
+        <div class="overall-sub">Equal weight across 8 categories</div>
+      </div>
+    </div>
+
+    </header>
+
+    <section class="card summary-card">
+      <h2>Dashboard summary</h2>
+      <p class="overview-summary">The dashboard orients the farm owner around expected harvest and weak rows, with strong brand colour and a useful orchard heatmap. Visual hierarchy is weakened by duplicate headers, competing hero and quick-action cards, and a first-visit tour that obscures the primary metric. Information density is moderate but tables and side navigation could better separate scan status from analytical content. With a clearer single header, dark wayfinding rail, and action toolbar, the same data model can read as a decisive command surface rather than a collection of cards.</p>
+      <div class="severity-strip">
+        <div class="sev-stat sev-high"><span class="sev-stat-num">2</span><span class="sev-stat-label">High-severity</span></div>
+        <div class="sev-stat sev-medium"><span class="sev-stat-num">3</span><span class="sev-stat-label">Medium-severity</span></div>
+        <div class="sev-stat sev-low"><span class="sev-stat-num">1</span><span class="sev-stat-label">Low-severity</span></div>
+        <div class="sev-stat sev-good"><span class="sev-stat-num">2</span><span class="sev-stat-label">Strengths</span></div>
+      </div>
+    </section>
+
+
+    <section class="card">
+      <h2>Category scores</h2>
+      <div class="cat-list">
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Purpose &amp; Orientation</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">78</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:78%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">75-89 (Strong)</span>
+        Farm name, scan window, and harvest headline answer what/when; tour overlay hides the hero on first open.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Visual Hierarchy &amp; Layout</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-ok)">68</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:68%;background:var(--score-ok)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">50-74 (Adequate)</span>
+        Harvest card leads but three adjacent action cards split attention; top bar and page title repeat context.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Information Density &amp; Cognitive Load</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">72</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:72%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">50-74 (Adequate)</span>
+        Overview stays within 7±2 KPIs but Blocks stacks KPIs, six cards, and a full table in one scroll.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Chart &amp; Visualization Appropriateness</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">76</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:76%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">75-89 (Strong)</span>
+        Yield heatmap and row charts match orchard decisions; map layer toggles are appropriate for the domain.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Clarity &amp; Labeling</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">74</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:74%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">50-74 (Adequate)</span>
+        Alerts cite block/row context; some toolbar labels (Open map vs Inspect the map) overlap intent.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Consistency</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">70</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:70%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">50-74 (Adequate)</span>
+        Card chrome is mostly shared but sidebar is visually lighter than the harvest hero and alert treatments differ in weight.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Color &amp; Accessibility</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-ok)">69</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:69%;background:var(--score-ok)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">50-74 (Adequate)</span>
+        Persimmon reserved for warnings; muted grey body text on chalk may fall below ideal contrast for small captions.
+      </div>
+    </div>
+
+    <div class="cat-row">
+      <div class="cat-head">
+        <div class="cat-label">
+          <span class="cat-name">Comparisons &amp; Context</span>
+          <span class="cat-weight">weight 12.5</span>
+        </div>
+        <div class="cat-score" style="color:var(--score-good)">75</div>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <div class="bar-fill" style="width:75%;background:var(--score-good)"></div>
+      </div>
+      <div class="cat-rationale">
+        <span class="cat-band">75-89 (Strong)</span>
+        vs farm %, scan dates, and block averages appear in alerts, tables, and map legend.
+      </div>
+    </div>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Issues <span class="count-pill">6</span></h2>
+      <div class="issues">
+    <article class="issue sev-high">
+      <header class="issue-head">
+        <span class="sev-badge sev-high">HIGH</span>
+        <span class="issue-cat">Visual Hierarchy &amp; Layout</span>
+        <h3 class="issue-title">Duplicate context in sticky top bar and page heading</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> The sticky strip shows &#x27;Quba Orchard · Overview&#x27; while the page also displays a large &#x27;Overview&#x27; title and the same scan subtitle directly below.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> Users spend vertical space parsing the same orientation twice before reaching metrics.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Collapse into one page header row: eyebrow (farm + section), single H1, subtitle, and right-aligned actions (season toggle, export).</div>
+      </div>
+    </article>
+
+    <article class="issue sev-high">
+      <header class="issue-head">
+        <span class="sev-badge sev-high">HIGH</span>
+        <span class="issue-cat">Visual Hierarchy &amp; Layout</span>
+        <h3 class="issue-title">Quick-action cards compete with the harvest hero</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> Three white action cards sit at equal height beside the green expected-harvest card in the top grid.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> The eye splits between four peer tiles instead of finishing on tonnes then scanning exceptions.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Keep one hero band for harvest; move map, alerts, and export into a slim toolbar under the hero or into the priority panel.</div>
+      </div>
+    </article>
+
+    <article class="issue sev-medium">
+      <header class="issue-head">
+        <span class="sev-badge sev-medium">MEDIUM</span>
+        <span class="issue-cat">Purpose &amp; Orientation</span>
+        <h3 class="issue-title">Onboarding tour covers the primary KPI on first sign-in</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> Step 1 of 6 modal sits over the expected harvest card immediately after login.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> First impression hides the number owners came to see.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Anchor the tour to the sidebar or use a non-blocking coach mark that does not cover the hero metric.</div>
+      </div>
+    </article>
+
+    <article class="issue sev-medium">
+      <header class="issue-head">
+        <span class="sev-badge sev-medium">MEDIUM</span>
+        <span class="issue-cat">Information Density &amp; Cognitive Load</span>
+        <h3 class="issue-title">Blocks view stacks three summary layers</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> Blocks shows KPI strip, six large cards, then a full comparison table in one scroll.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> Operators repeat the same block metrics in three formats before reaching row detail.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Default to card grid with toggle to table, or table with compact spark thumbs only.</div>
+      </div>
+    </article>
+
+    <article class="issue sev-medium">
+      <header class="issue-head">
+        <span class="sev-badge sev-medium">MEDIUM</span>
+        <span class="issue-cat">Consistency</span>
+        <h3 class="issue-title">Navigation rail does not match content emphasis</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> The sidebar uses the same chalk tones as the page while the harvest card uses a strong green gradient.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> Wayfinding feels lighter than the decision surface, reducing perceived product polish.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Use a dark orchard rail for navigation and a bright content canvas so hierarchy matches importance.</div>
+      </div>
+    </article>
+
+    <article class="issue sev-low">
+      <header class="issue-head">
+        <span class="sev-badge sev-low">LOW</span>
+        <span class="issue-cat">Clarity &amp; Labeling</span>
+        <h3 class="issue-title">Multiple map entry labels</h3>
+      </header>
+      <div class="issue-body">
+        <div class="issue-row"><span class="issue-row-label">What:</span> Top bar offers &#x27;Open map&#x27; while quick actions say &#x27;Inspect the map&#x27; and the heatmap card links &#x27;Open map&#x27;.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it matters:</span> Synonyms add minor friction for a primary workflow.</div>
+        <div class="issue-row issue-rec"><span class="issue-row-label">Recommendation:</span> Standardize on one verb phrase, e.g. &#x27;Open orchard map&#x27;.</div>
+      </div>
+    </article>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strengths <span class="count-pill">2</span></h2>
+      <div class="strengths">
+    <article class="strength">
+      <header class="strength-head">
+        <span class="strength-cat">Comparisons &amp; Context</span>
+        <h3 class="strength-title">Alerts express relative yield, not raw counts alone</h3>
+      </header>
+      <div class="strength-body">
+        <div class="issue-row"><span class="issue-row-label">What works:</span> Needs a look items cite &#x27;% less fruit than the rest of the block&#x27; for specific rows.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it works:</span> Supports replant and thinning decisions without opening each block first.</div>
+      </div>
+    </article>
+
+    <article class="strength">
+      <header class="strength-head">
+        <span class="strength-cat">Chart &amp; Visualization Appropriateness</span>
+        <h3 class="strength-title">Farm-level heatmap matches the overview question</h3>
+      </header>
+      <div class="strength-body">
+        <div class="issue-row"><span class="issue-row-label">What works:</span> Overview canvas colours rows by yield patches with a clear legend tied to farm average.</div>
+        <div class="issue-row"><span class="issue-row-label">Why it works:</span> Owners compare blocks before drilling into row photos.</div>
+      </div>
+    </article>
+
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Signals (per category)</h2>
+      <p class="subtle">Click to expand. These are the observed positive and negative signals that drove the category scores.</p>
+      <div class="signals">
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Purpose &amp; Orientation</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (3)</div><ul><li class="sig-pos">Quba Orchard named in sidebar and header</li><li class="sig-pos">Pre-harvest scan dates on Overview</li><li class="sig-pos">Expected harvest with tonne range</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (2)</div><ul><li class="sig-neg">Generic page title Overview</li><li class="sig-neg">Tour modal covers hero on first visit</li></ul></div><div class="sig-block"><div class="sig-block-label">Not observable (1)</div><ul><li class="sig-nob">Data freshness beyond sample copy</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Visual Hierarchy &amp; Layout</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (2)</div><ul><li class="sig-pos">Green hero metric largest type on page</li><li class="sig-pos">Alerts card visually separated with warm border</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (2)</div><ul><li class="sig-neg">Top bar + H1 duplicate breadcrumb</li><li class="sig-neg">Three quick-action cards rival hero width</li></ul></div><div class="sig-block"><div class="sig-block-label">Not observable (1)</div><ul><li class="sig-nob">Responsive breakpoints beyond 1440px</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Information Density &amp; Cognitive Load</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (1)</div><ul><li class="sig-pos">Three KPIs not four on Overview</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (1)</div><ul><li class="sig-neg">Blocks page triple stack of summaries</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Chart &amp; Visualization Appropriateness</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (2)</div><ul><li class="sig-pos">Heatmap for block comparison</li><li class="sig-pos">Row bar chart on block detail</li></ul></div><div class="sig-block"><div class="sig-block-label">Not observable (1)</div><ul><li class="sig-nob">Interaction on chart hover states</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Clarity &amp; Labeling</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (1)</div><ul><li class="sig-pos">Alert rows name block and row ranges</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (1)</div><ul><li class="sig-neg">Duplicate map entry points</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Consistency</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (2)</div><ul><li class="sig-pos">Inter / Inter Tight typography</li><li class="sig-pos">Chip pattern for status</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (1)</div><ul><li class="sig-neg">Sidebar vs content elevation mismatch</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Color &amp; Accessibility</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (1)</div><ul><li class="sig-pos">Orange for alerts only</li></ul></div><div class="sig-block"><div class="sig-block-label">Negative (1)</div><ul><li class="sig-neg">Small mut captions on heatmap note</li></ul></div><div class="sig-block"><div class="sig-block-label">Not observable (1)</div><ul><li class="sig-nob">WCAG measured contrast</li></ul></div></div>
+        </details>
+        <details class="sig-cat">
+          <summary><span class="sig-cat-label">Comparisons &amp; Context</span></summary>
+          <div class="sig-body"><div class="sig-block"><div class="sig-block-label">Positive (2)</div><ul><li class="sig-pos">% less than rest of block in alerts</li><li class="sig-pos">Jul vs Oct season toggle</li></ul></div></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card notes-card">
+      <h2>Notes &amp; limits of this evaluation</h2>
+<ul><li>Evaluated from static 1440×900 screenshots of the HTML prototype; interactions and keyboard flows not scored.</li><li>Colour contrast not measured programmatically.</li></ul>
+    </section>
+
+    <footer>
+      <p class="footer-attrib">Generated by the dashboard-design-evaluator skill. Rubric synthesized from UXPin (2025), Pencil &amp; Paper (2025), Cole Nussbaumer Knaflic's <em>Storytelling with Data</em>, Stephen Few's <em>Information Dashboard Design</em>, and Tufte's data-ink principles.</p>
+      <div class="feedback-row">
+        <span class="feedback-dviz-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16v-9"/><path d="M17 16v-3"/></svg></span>
+        <p class="feedback-text">Want to provide feedback to this skill? Reach out to <a href="mailto:huong_li_nguyen@mckinsey.com">huong_li_nguyen@mckinsey.com</a>.</p>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>
