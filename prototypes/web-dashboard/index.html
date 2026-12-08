@@ -812,7 +812,7 @@ $('#siForm').onsubmit=e=>{e.preventDefault();const b=$('#siGo');b.innerHTML=`<sp
 
 /* ---------- tour ---------- */
 const steps=[
- {el:'#heroBand',t:'t1',p:'p1',pre:()=>go('overview')},
+ {el:'#nav [data-p=overview]',t:'t1',p:'p1',pre:()=>go('overview')},
  {el:'#attCard',t:'t2',p:'p2',pre:()=>go('overview')},
  {el:'#mapc',t:'t3',p:'p3',pre:()=>{go('map');closeTree();setLayer('fruit');fit()},inset:true},
  {el:'#tp',t:'t4',p:'p4',pre:()=>{go('map');setLayer('fruit');const t=BL[2].trees.find(x=>x.row===4&&x.k===12);openTree(t);focusTree(t)},wait:420},
