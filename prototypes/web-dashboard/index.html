@@ -155,6 +155,8 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
 .zm button:hover{background:var(--hov)}
 #p-map.tp .zm{right:412px}
 .legend{position:absolute;left:16px;bottom:24px;background:rgba(255,255,255,.96);border-radius:12px;padding:10px 14px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:3;min-width:220px}
+.mapAttrib{position:absolute;right:16px;bottom:24px;max-width:min(360px,42vw);background:rgba(20,32,26,.78);color:#e8ebe9;border-radius:10px;padding:8px 12px;font-size:11px;line-height:1.35;z-index:3;pointer-events:none}
+.mapAttrib a{color:#f4c9a3;text-decoration:none}
 .ramp{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:7px 0 4px}.ramp i{flex:1}
 .blkpick{display:flex;gap:6px;background:rgba(255,255,255,.96);border-radius:10px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:right .25s}
 .blkpick button{height:30px;min-width:30px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mut)}
@@ -312,6 +314,7 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
     <div class="blkpick" id="blkpick"></div>
    </div>
       <div class="legend" id="legend"></div>
+   <div class="mapAttrib" id="mapAttrib"></div>
    <div class="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole farm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
    <div id="hov"></div>
    <aside id="tp" aria-label="Tree details"></aside>
@@ -431,27 +434,50 @@ const NEUTRAL='#f1eee4'; // lower-case: canvas fillStyle reads back lower-case
 const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?NEUTRAL:d<=.15?'#9FD3A8':'#3FA466';
 const SCAN_OF={1:'2 Oct',2:'2 Oct',3:'3 Oct',4:'3 Oct',5:'1 Oct',6:'1 Oct'};
 
-/* ---------- satellite texture ---------- */
-// M: metres of farmland drawn around the farm so the map never shows an empty edge
-// field: seamless farmland tile, also used to fill the view beyond the drawn area
-const PX=4, M=160, TL=M*PX, sat=document.createElement('canvas'), field=document.createElement('canvas');
+/* ---------- satellite imagery (Esri World Imagery + procedural fallback) ---------- */
+// M: metres of farmland padding so the map never shows an empty edge when panned
+// field: seamless filler beyond the farm when zoomed out
+const PX=4,M=160,TL=M*PX,sat=document.createElement('canvas'),field=document.createElement('canvas');
 sat.width=(W+2*M)*PX;sat.height=(H+2*M)*PX;field.width=field.height=TL;
-(()=>{const c=sat.getContext('2d'),f=field.getContext('2d'),r=rng(7);
- f.fillStyle='#8B8A64';f.fillRect(0,0,TL,TL);
- for(let i=0;i<700;i++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;f.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
-  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){f.beginPath();f.ellipse(x+ox,y+oy,s,q,a,0,7);f.fill()}}
- c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
- c.translate(M*PX,M*PX);
+const SAT_CENTER={lat:41.362,lon:48.514}; // Quba, Azerbaijan — sample imagery for Quba Orchard
+const ESRI_TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+let satImagery='procedural'; // 'procedural' | 'bundled' | 'esri'
+const satRng=rng(7);
+function lon2tile(lon,z){return Math.floor((lon+180)/360*2**z)}
+function lat2tile(lat,z){const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)}
+function loadSatImage(url){return new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=url})}
+function paintFieldPattern(fctx,r=()=>0){fctx.fillStyle='#8B8A64';fctx.fillRect(0,0,TL,TL);
+ for(let n=0;n<700;n++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;fctx.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
+  for(const ox of[-TL,0,TL])for(const oy of[-TL,0,TL]){fctx.beginPath();fctx.ellipse(x+ox,y+oy,s,q,a,0,7);fctx.fill()}}}
+(function initFieldPattern(){const f=field.getContext('2d');paintFieldPattern(f,satRng)})();
+function drawSatTracks(c,r=()=>0){c.save();c.translate(M*PX,M*PX);
  c.fillStyle='#C9BB96';[[-M,124,W+2*M,6],[-M,240,W+2*M,7],[128,-M,7,H+2*M]].forEach(([x,y,w,h])=>c.fillRect(x*PX,y*PX,w*PX,h*PX));
- c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<800;i++){c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3)}
+ c.fillStyle='rgba(120,100,70,.25)';for(let i=0;i<800;i++)c.fillRect((r()*(W+2*M)-M)*PX,124*PX+r()*24,6,3);c.restore()}
+function drawSatBlocksProcedural(c){c.save();c.translate(M*PX,M*PX);
  BL.forEach(b=>{c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
-  for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});
- trees.forEach(t=>{if(t.miss)return;const x=t.x*PX,y=t.y*PX,rad=(t.cw/2)*PX*(t.f/170*.25+.85);
-  c.fillStyle='rgba(20,28,14,.45)';c.beginPath();c.arc(x+2.5,y+2.5,rad,0,7);c.fill();
-  const g=c.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);g.addColorStop(0,'#6E9645');g.addColorStop(.6,'#3F6A2B');g.addColorStop(1,'#2C4E21');
-  c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,7);c.fill()});
- c.setTransform(1,0,0,1,0,0);
- const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(r()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)})();
+  for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});c.restore()}
+function drawSatBlockGuides(c){c.save();c.translate(M*PX,M*PX);c.lineWidth=2*PX;
+ BL.forEach(b=>{c.strokeStyle='rgba(255,255,255,.42)';c.strokeRect(b.x*PX+.5,b.y*PX+.5,(b.w+2)*PX-1,(b.len+6)*PX-1)});c.restore()}
+function buildProceduralSatCanvas(){const c=sat.getContext('2d');c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
+ drawSatTracks(c,satRng);drawSatBlocksProcedural(c);
+ const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(satRng()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
+async function stitchEsriSatCanvas(){const z=16,tw=256,cols=Math.ceil(sat.width/tw),rows=Math.ceil(sat.height/tw);
+ const cx=lon2tile(SAT_CENTER.lon,z),cy=lat2tile(SAT_CENTER.lat,z),x0=cx-Math.floor(cols/2),y0=cy-Math.floor(rows/2);
+ const tmp=document.createElement('canvas');tmp.width=cols*tw;tmp.height=rows*tw;const tc=tmp.getContext('2d');
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+  const im=await loadSatImage(ESRI_TILE.replace('{z}',z).replace('{y}',y0+row).replace('{x}',x0+col));
+  tc.drawImage(im,col*tw,row*tw)}
+ const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,0,0,tmp.width,tmp.height,0,0,sat.width,sat.height);
+ drawSatTracks(c,satRng);drawSatBlockGuides(c)}
+function updateMapAttrib(){const el=$('#mapAttrib');if(!el)return;
+ el.innerHTML=satImagery==='esri'?`Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> & partners · near Quba, AZ`:satImagery==='bundled'?'Local satellite photo (bundled)':'Procedural backdrop (offline)'}
+function refreshSatelliteSurfaces(){drawSignin();refreshFarmThumb();if(page==='map')draw();if(page==='overview')renderOverview();$$('[data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]));updateMapAttrib()}
+function refreshFarmThumb(){const c=$('#farmTh').getContext('2d');c.drawImage(sat,M*PX,(M+(H-W)/2)*PX,W*PX,W*PX,0,0,80,80)}
+async function initSatelliteImagery(){buildProceduralSatCanvas();refreshSatelliteSurfaces();
+ try{const im=await loadSatImage('img/satellite-quba.jpg');const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatTracks(c,satRng);drawSatBlockGuides(c);satImagery='bundled'}
+ catch(_){try{await stitchEsriSatCanvas();satImagery='esri'}catch(e){console.warn('Satellite imagery unavailable, using procedural backdrop.',e)}}
+ refreshSatelliteSurfaces()}
+buildProceduralSatCanvas();
 
 /* ---------- real pilot photos ---------- */
 const GREEN=['c0','c1','c2'],RED=['c3','c4'];
@@ -834,8 +860,7 @@ $('#tNext').onclick=()=>{si++;si<steps.length?stepTour():(endTour(),go('overview
 
 new ResizeObserver(()=>{if(page==='map')sizeMap()}).observe(cv);
 addEventListener('resize',()=>{if(!$('#signin').classList.contains('off'))drawSignin();if(page==='overview')renderOverview()});
-setLayer('fruit');setLang(lang);drawSignin();
-{const c=$('#farmTh').getContext('2d');c.drawImage(sat,M*PX,(M+(H-W)/2)*PX,W*PX,W*PX,0,0,80,80)}
+setLayer('fruit');setLang(lang);refreshSatelliteSurfaces();initSatelliteImagery();
 }
 </script>
 </body>
