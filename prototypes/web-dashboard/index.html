@@ -11,7 +11,7 @@
 /* VOICE: calm, confident farm office tool. IDEA: the orchard from above; every tree opens.
    COLOUR: Orchard green, Persimmon accent for problems only, Chalk ground, Soil ink.
    TYPE: Inter Tight numbers and titles, Inter UI, Plex Mono tree IDs. LAYOUT: sidebar app, map-first. */
-:root{--g:#1F5D3A;--g2:#2E7D4F;--g3:#184C2F;--fs:#12D98A;--fsFill:rgba(18,217,138,.16);--cta:#E54848;--sb:#0F1814;--sb2:#152820;--sbText:#E4EBE6;--sbMut:#93A39A;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--line2:#D8D4C8;--bg:#F3F1EA;--bg2:#FBFAF6;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3;--shadow-sm:0 1px 2px rgba(31,93,58,.06);--shadow-md:0 8px 28px rgba(20,32,26,.08);--shadow-lg:0 16px 48px rgba(20,32,26,.12);--radius-lg:18px;--radius-md:12px;--radius-sm:8px;--sidebar-w:292px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--touch:44px}
+:root{--g:#1F5D3A;--g2:#2E7D4F;--g3:#184C2F;--fs:#12D98A;--fsFill:rgba(18,217,138,.16);--cta:#E54848;--sb:#0F1814;--sb2:#152820;--sbText:#E4EBE6;--sbMut:#93A39A;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--line2:#D8D4C8;--bg:#F3F1EA;--bg2:#FBFAF6;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3;--shadow-sm:0 1px 2px rgba(31,93,58,.06);--shadow-md:0 8px 28px rgba(20,32,26,.08);--shadow-lg:0 16px 48px rgba(20,32,26,.12);--radius-lg:18px;--radius-md:12px;--radius-sm:8px;--sidebar-w:292px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--touch:44px;--orchard-ai-bar:58px;--orchard-ai-sheet:min(320px,38vh)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
@@ -87,18 +87,40 @@ aside.sb .logo span.t{color:var(--ink)}
 .blockFilters select{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:12px;font-weight:600;background:#fff;color:var(--ink)}
 .blockList{display:flex;flex-direction:column;gap:4px;max-height:min(200px,26vh);overflow-y:auto}
 .sbNav{display:none}
-.fieldChat{display:flex;flex-direction:column}
-.chatLog{min-height:96px;max-height:min(200px,24vh);overflow-y:auto;display:flex;flex-direction:column;gap:var(--s2);padding:2px 0;margin-bottom:var(--s2)}
-.chatMsg{max-width:96%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+.chatLog{flex:1;min-height:88px;max-height:var(--orchard-ai-sheet);overflow-y:auto;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) var(--s4)}
+.chatMsg{max-width:min(520px,92%);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
 .chatMsg.bot{background:var(--leaf2);border:1px solid var(--leaf);align-self:flex-start}
-.chatMsg.user{background:#fff;border:1px solid var(--line);align-self:flex-end}
-.chatForm{display:flex;gap:6px}
-.chatForm input{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13px}
-.chatForm button{height:38px;width:38px;border-radius:10px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.chatMsg.user{background:#fff;border:1px solid var(--line);align-self:flex-end;margin-left:auto}
+.chatForm{display:flex;gap:6px;flex:1;min-width:0}
+.chatForm input{flex:1;height:40px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font-size:13px;background:#fff}
+.chatForm input:focus{border-color:var(--g2);outline:none;box-shadow:0 0 0 3px rgba(31,93,58,.12)}
+.chatForm button{height:40px;width:40px;border-radius:999px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.chatForm button:hover{background:var(--g3)}
 .chatForm button svg{width:16px;height:16px}
-.chatHints{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chatHints button{height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--mut);background:#fff}
+.chatHints{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--s4) var(--s3)}
+.chatHints button{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--mut);background:#fff}
 .chatHints button:hover{background:var(--hov);color:var(--ink)}
+body:has(#signin:not(.off)) #orchardAi{display:none}
+.orchardAi{position:fixed;left:var(--sidebar-w);right:0;bottom:0;z-index:26;display:flex;flex-direction:column;align-items:stretch;pointer-events:none}
+.orchardAi>*{pointer-events:auto}
+.orchardAiSheet{display:none;flex-direction:column;margin:0 var(--s4);max-height:var(--orchard-ai-sheet);background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:var(--shadow-lg);overflow:hidden}
+.orchardAi.open .orchardAiSheet{display:flex}
+.orchardAiHead{display:flex;align-items:center;gap:var(--s2);padding:10px var(--s4);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--leaf2),#fff)}
+.orchardAiBrand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.orchardAiBrand b{font:700 15px 'Inter Tight';letter-spacing:-.02em;color:var(--g)}
+.orchardAiBrand span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orchardAiGlyph{width:32px;height:32px;border-radius:10px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(31,93,58,.22)}
+.orchardAiGlyph svg{width:18px;height:18px}
+.orchardAiNew{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;background:#fff;color:var(--ink)}
+.orchardAiNew:hover{background:var(--hov)}
+.orchardAiIconBtn{width:36px;height:36px;border-radius:10px;color:var(--mut);display:flex;align-items:center;justify-content:center;flex:none}
+.orchardAiIconBtn:hover{background:var(--hov);color:var(--ink)}
+.orchardAiBar{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);min-height:var(--orchard-ai-bar);background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -4px 24px rgba(20,32,26,.06)}
+.orchardAiToggle{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:999px;font-weight:700;font-size:13px;color:var(--g);flex-shrink:0}
+.orchardAiToggle:hover{background:var(--leaf2)}
+.orchardAiToggle .t{font:700 14px 'Inter Tight';letter-spacing:-.02em}
+#shell:has(.orchardAi.open) main .page.on:not(#p-map){padding-bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + 24px)}
+#shell:has(.orchardAi:not(.open)) main .page.on:not(#p-map){padding-bottom:calc(var(--orchard-ai-bar) + 28px)}
 .blockItem{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid transparent;background:transparent;transition:.15s}
 .blockItem:hover{background:var(--hov)}
 .blockItem.on{background:#F0FBF5;border-color:#B8EBD0}
@@ -200,19 +222,22 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .mapInfraBtn{position:absolute;top:16px;right:18px;z-index:4;height:38px;padding:0 14px;border-radius:999px;background:var(--g);color:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 18px rgba(31,93,58,.28)}
 .mapInfraBtn svg{width:16px;height:16px}
 .mapFarmChip{display:none}
-.mapFabBar{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:4;transition:right .25s}
+.mapFabBar{position:absolute;right:18px;bottom:calc(var(--orchard-ai-bar) + 14px);display:flex;flex-direction:column;gap:8px;z-index:4;transition:bottom .2s,right .25s}
+#shell:has(.orchardAi.open) .mapFabBar{bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + 14px)}
 .mapFabBar>button,.mapFabBar .fabStack{width:44px;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:var(--ink);height:44px}
 .mapFabBar .fabStack{flex-direction:column;height:auto;overflow:hidden}
 .mapFabBar .fabStack button{width:44px;height:40px;border-radius:0;font-size:18px;font-weight:500}
 .mapFabBar .fabStack button+button{border-top:1px solid var(--line)}
 .mapFabBar button:hover{background:var(--hov)}
 .mapFabBar button.on{background:var(--g);color:#fff}
-.mapLayerPanel{position:absolute;right:72px;bottom:18px;background:rgba(255,255,255,.98);border-radius:14px;padding:12px 14px;box-shadow:0 10px 32px rgba(0,0,0,.16);z-index:4;min-width:252px;display:none;transition:right .25s}
+.mapLayerPanel{position:absolute;right:72px;bottom:calc(var(--orchard-ai-bar) + 14px);background:rgba(255,255,255,.98);border-radius:14px;padding:12px 14px;box-shadow:0 10px 32px rgba(0,0,0,.16);z-index:4;min-width:252px;display:none;transition:bottom .2s,right .25s}
+#shell:has(.orchardAi.open) .mapLayerPanel{bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + 14px)}
 .mapLayerPanel.on{display:block}
 .mapLayerPanel .seg{width:100%;margin-bottom:10px}
 .mapLayerPanel .seg button{flex:1;font-size:12px;padding:0 6px}
 .legend{font-size:12px;margin:0}
-.mapAttrib{position:absolute;left:var(--s4);bottom:var(--s4);max-width:min(340px,38vw);background:rgba(20,32,26,.78);color:#e8ebe9;border-radius:var(--radius-sm);padding:6px 10px;font-size:10px;line-height:1.35;z-index:3;pointer-events:none}
+.mapAttrib{position:absolute;left:var(--s4);bottom:calc(var(--orchard-ai-bar) + var(--s4));max-width:min(340px,38vw);background:rgba(20,32,26,.78);color:#e8ebe9;border-radius:var(--radius-sm);padding:6px 10px;font-size:10px;line-height:1.35;z-index:3;pointer-events:none}
+#shell:has(.orchardAi.open) .mapAttrib{bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + var(--s3))}
 .mapAttrib a{color:#f4c9a3;text-decoration:none}
 .mapBlockHud{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center;display:none}
 .mapBlockHud.on{display:block}
@@ -312,10 +337,11 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .skel .kpi>*,.skel .card>*{visibility:hidden}.skel .kpi,.skel #p-overview .card{background:linear-gradient(90deg,#ECE9E1 0,#F6F4EE 50%,#ECE9E1 100%);background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
 .sugg{position:absolute;top:112px;left:14px;width:calc(var(--sidebar-w) - 28px);max-height:220px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;display:none;z-index:30}.sugg.on{display:block}.sugg .h{font-size:12px;color:var(--mut);font-weight:600;padding:8px 10px 4px}.sugg button{display:flex;width:100%;justify-content:space-between;padding:9px 10px;border-radius:8px;font-size:13px;text-align:left}.sugg button:hover,.sugg button:focus-visible{background:var(--hov)}.sugg .err{padding:10px;font-size:13px;color:var(--warnTxt)}
 .stepn{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--orchard-ai-bar) + 20px);transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
+#shell:has(.orchardAi.open) .toast{bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + 16px)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .blkTableToggle{margin-bottom:12px}
-@media(max-width:1180px){#shell{grid-template-columns:72px 1fr}:root{--sidebar-w:72px}.navStrip{grid-template-columns:1fr;gap:var(--s1)}.navStrip button span.t,.me div,.sbFold>summary span.t,.blockDataHead,.blockFilters,.chatHints,.sbPrimary span:last-child{display:none}.navStrip button{min-height:40px}.me{justify-content:center;padding:8px}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}.mapTopBar{width:calc(100% - 96px)}.mapCoach{left:var(--s4);width:min(280px,calc(100% - 32px))}}
+@media(max-width:1180px){#shell{grid-template-columns:72px 1fr}:root{--sidebar-w:72px}.navStrip{grid-template-columns:1fr;gap:var(--s1)}.navStrip button span.t,.me div,.sbFold>summary span.t,.blockDataHead,.blockFilters,.orchardAiBrand span,.orchardAiNew,.sbPrimary span:last-child{display:none}.navStrip button{min-height:40px}.me{justify-content:center;padding:8px}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}.mapTopBar{width:calc(100% - 96px)}.mapCoach{left:var(--s4);width:min(280px,calc(100% - 32px))}.orchardAi{left:72px}.orchardAiSheet{margin:0 var(--s2)}.orchardAiBar{padding:var(--s2)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:fixed;left:0;top:0;box-shadow:none}}
 </style>
@@ -357,15 +383,6 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
     <div class="sbFoldBody blockData">
      <div class="blockFilters" id="sbSeasonFilter"><select id="sbYear" aria-label="Season year"><option>2026</option></select><select id="sbScan" aria-label="Scan date"><option value="oct">3 Oct scan</option><option value="jul">14 Jul scan</option></select></div>
      <div class="blockList" id="sbBlockList"></div>
-    </div>
-   </details>
-   <details class="sbFold" id="chatFold">
-    <summary><span data-t="chatTitle">Field chat</span></summary>
-    <div class="sbFoldBody fieldChat" id="fieldChat" aria-label="Field insights chat">
-     <button type="button" class="sbPrimary" id="newChatBtn" style="margin:0 0 8px;width:100%"><span>+</span><span class="t" data-t="sbChat">New chat</span></button>
-     <div class="chatLog" id="chatLog"></div>
-     <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
-     <div class="chatHints" id="chatHints"></div>
     </div>
    </details>
   </div>
@@ -468,6 +485,27 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
    </div>
   </section>
  </main>
+ <div class="orchardAi" id="orchardAi">
+  <div class="orchardAiSheet" id="orchardAiSheet" role="region" aria-label="Orchard AI conversation">
+   <div class="orchardAiHead">
+    <div class="orchardAiBrand">
+     <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+     <div><b data-t="aiBrand">Orchard AI</b><span data-t="aiSub">Insights from your latest scans</span></div>
+    </div>
+    <button type="button" class="orchardAiNew" id="newChatBtn" data-t="sbChat">New chat</button>
+    <button type="button" class="orchardAiIconBtn" id="orchardAiMin" aria-label="Minimize Orchard AI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+   </div>
+   <div class="chatLog" id="chatLog"></div>
+   <div class="chatHints" id="chatHints"></div>
+  </div>
+  <div class="orchardAiBar">
+   <button type="button" class="orchardAiToggle" id="orchardAiToggle" aria-expanded="false" aria-controls="orchardAiSheet">
+    <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <span class="t" data-t="aiBrand">Orchard AI</span>
+   </button>
+   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh" aria-label="Message Orchard AI"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+  </div>
+ </div>
 </div>
 
 <div id="scrim"></div>
@@ -623,7 +661,8 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni təsərrüfat ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca klikləyin.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
  t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.',
  qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca toxunun',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
- pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr'},
+ pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
+ sbChat:'Yeni söhbət',aiBrand:'Bağ AI',aiSub:'Son skanlarınızdan məsləhətlər',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaçlar',chatHintHarv:'Gözlənilən məhsul'},
  ru:{nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
@@ -634,7 +673,8 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  t3:'Каждое дерево на карте',p3:'Цвет показывает число плодов на дереве относительно среднего по хозяйству. Прокрутите для масштаба и нажмите на любое дерево.',t4:'У каждого дерева есть фото',p4:'Фото скана с отмеченными плодами, обе стороны дерева и изменения с июля.',
  t5:'Блоки и ряды',p5:'Сравните блоки, затем откройте один, чтобы увидеть плоды по рядам и фото.',t6:'Поделитесь отчётом',p6:'Скачайте прогноз урожая или список для подсадки в PDF или Excel.',
  qaMapB:'Открыть карту',qaMapS:'Нажмите на дерево — фото и счёт',qaAlertB:'3 замечания',qaAlertS:'Слабые ряды и список подсадки',qaRepB:'Поделиться отчётом',qaRepS:'PDF или Excel для покупателей',
- pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки'},
+ pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки',
+ sbChat:'Новый чат',aiBrand:'Orchard AI',aiSub:'Выводы из последних сканов',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай'},
  en:{nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
@@ -647,7 +687,7 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  qaMapB:'Inspect the map',qaMapS:'Tap any tree for photos and counts',qaAlertB:'3 alerts',qaAlertS:'Weak rows and replant list',qaRepB:'Share a report',qaRepS:'PDF or Excel for buyers',
  pBlocks:'Compare blocks at a glance, then open one for row photos and weak-spot detail.',pScans:'Each row is one tractor pass — open it to see coverage on the farm map.',pReports:'Choose a template, tune blocks and format, then download or print to PDF.',blkTable:'Full comparison',repPick:'Report type',repRecent:'Recent downloads',
  sbNew:'New report',sbChat:'New chat',sbBlocks:'Block data',mapInfra:'Map layers',mapHint:'Select a block from the sidebar, or tap a green strip on the map.',coachT:'Open a block',coachP:'Pick a block in the sidebar, or tap a strip on the map for counts, photos, and rows.',coachSkip:'Skip tutorial',coachCta:'Open block',
- chatTitle:'Ask about your field',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I can answer from your latest scans — try asking which block is weakest, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest'}};
+ aiBrand:'Orchard AI',aiSub:'Insights from your latest scans',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I can answer from your latest scans — try asking which block is weakest, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest'}};
 let lang='en';try{lang=localStorage.getItem('trsee-web-lang')||'en'}catch(e){}
 const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e){}document.documentElement.lang=l;
@@ -707,12 +747,17 @@ function fieldChatAnswer(q){const s=q.toLowerCase();const TT=BL.reduce((a,b)=>a+
  if(/map|strip|field|satellite/.test(s))return `The map shows six pilot strips on your reference satellite. Block ${mapSelectedBlock} is selected — ${BL[mapSelectedBlock-1].per} fruit/tree on average.`;
  if(/scan|upload/.test(s))return `Latest scans: Block 1 upload in progress; Blocks 2–6 processed 1–3 Oct 2026. Open Scans for row coverage and drivers.`;
  return `Across Quba Orchard (${totalHa.toFixed(1)} ha): ${farmPer} fruit/tree on average, ~${Math.round(TT)} t expected, ${totalMiss} trees to replant. Ask about a block number, weak rows, missing trees, or harvest.`}
+function setOrchardAiOpen(on){const el=$('#orchardAi');if(!el)return;el.classList.toggle('open',!!on);const tg=$('#orchardAiToggle');if(tg)tg.setAttribute('aria-expanded',on?'true':'false')}
 function initFieldChat(){appendChat('bot',T('chatWelcome'));
  $('#chatHints').innerHTML=CHAT_HINTS.map(k=>`<button type="button" data-hint="${k}">${T(k)}</button>`).join('');
  $$('#chatHints [data-hint]').forEach(b=>b.onclick=()=>{const t=T(b.dataset.hint);$('#chatIn').value=t;submitFieldChat(t)});
  $('#chatForm').onsubmit=e=>{e.preventDefault();submitFieldChat($('#chatIn').value);$('#chatIn').value=''};
- $('#newChatBtn').onclick=()=>{const cf=$('#chatFold');if(cf)cf.open=true;$('#chatLog').innerHTML='';appendChat('bot',T('chatWelcome'));$('#chatIn').focus()}}
-function submitFieldChat(raw){const q=(raw||'').trim();if(!q)return;appendChat('user',q);setTimeout(()=>appendChat('bot',fieldChatAnswer(q)),320)}
+ $('#newChatBtn').onclick=()=>{setOrchardAiOpen(true);$('#chatLog').innerHTML='';appendChat('bot',T('chatWelcome'));$('#chatIn').focus()};
+ const tg=$('#orchardAiToggle'),mn=$('#orchardAiMin');
+ if(tg)tg.onclick=()=>setOrchardAiOpen(!$('#orchardAi').classList.contains('open'));
+ if(mn)mn.onclick=()=>setOrchardAiOpen(false);
+ $('#chatIn').onfocus=()=>setOrchardAiOpen(true)}
+function submitFieldChat(raw){const q=(raw||'').trim();if(!q)return;setOrchardAiOpen(true);appendChat('user',q);setTimeout(()=>appendChat('bot',fieldChatAnswer(q)),320)}
 initFieldChat();
 
 /* ---------- overview ---------- */
