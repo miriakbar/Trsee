@@ -11,7 +11,7 @@
 /* VOICE: calm, confident farm office tool. IDEA: the orchard from above; every tree opens.
    COLOUR: Orchard green, Persimmon accent for problems only, Chalk ground, Soil ink.
    TYPE: Inter Tight numbers and titles, Inter UI, Plex Mono tree IDs. LAYOUT: sidebar app, map-first. */
-:root{--g:#1F5D3A;--g2:#2E7D4F;--g3:#184C2F;--fs:#12D98A;--fsFill:rgba(18,217,138,.16);--cta:#E54848;--sb:#0F1814;--sb2:#152820;--sbText:#E4EBE6;--sbMut:#93A39A;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--line2:#D8D4C8;--bg:#F3F1EA;--bg2:#FBFAF6;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3;--shadow-sm:0 1px 2px rgba(31,93,58,.06);--shadow-md:0 8px 28px rgba(20,32,26,.08);--shadow-lg:0 16px 48px rgba(20,32,26,.12);--radius-lg:18px;--radius-md:12px;--sidebar-w:300px}
+:root{--g:#1F5D3A;--g2:#2E7D4F;--g3:#184C2F;--fs:#12D98A;--fsFill:rgba(18,217,138,.16);--cta:#E54848;--sb:#0F1814;--sb2:#152820;--sbText:#E4EBE6;--sbMut:#93A39A;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--line2:#D8D4C8;--bg:#F3F1EA;--bg2:#FBFAF6;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3;--shadow-sm:0 1px 2px rgba(31,93,58,.06);--shadow-md:0 8px 28px rgba(20,32,26,.08);--shadow-lg:0 16px 48px rgba(20,32,26,.12);--radius-lg:18px;--radius-md:12px;--radius-sm:8px;--sidebar-w:292px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--touch:44px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
@@ -62,16 +62,33 @@ aside.sb .logo span.t{color:var(--ink)}
 .sbSearch{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;margin-bottom:16px}
 .sbSearch input{border:0;outline:0;flex:1;font-size:13px;background:transparent}
 .sbSearch svg{width:16px;height:16px;color:var(--mut);flex:none}
-.blockData{flex:1;min-height:0;display:flex;flex-direction:column}
+.sbScroll{flex:1;min-height:0;overflow-y:auto;padding-right:2px;margin:var(--s2) 0;display:flex;flex-direction:column;gap:var(--s2)}
+.sbFold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg2);overflow:hidden}
+.sbFold>summary{list-style:none;cursor:pointer;padding:10px var(--s3);font:600 13px Inter;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.sbFold>summary::-webkit-details-marker{display:none}
+.sbFold>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s;flex:none}
+.sbFold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.sbFoldBody{padding:0 var(--s3) var(--s3)}
+.navStrip{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s1);margin:var(--s3) 0 var(--s2)}
+.navStrip button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--touch);padding:6px 4px;border-radius:var(--radius-sm);color:var(--mut);font-size:10px;font-weight:600;line-height:1.15;position:relative}
+.navStrip button .badge{position:absolute;top:2px;right:4px;margin:0;padding:0 5px;font-size:9px;line-height:14px}
+.navStrip button svg{width:20px;height:20px}
+.navStrip button.on{background:var(--leaf);color:var(--g)}
+.navStrip button:hover{background:var(--hov);color:var(--ink)}
+.navStrip .badge{position:absolute;margin:0;top:2px;right:6px;font-size:9px;padding:0 5px}
+.navStrip .wrap{position:relative}
+.sbSearchWrap.hidden{display:none}
+.skipLink{position:absolute;left:-9999px;top:var(--s2);z-index:100;padding:var(--s2) var(--s3);background:var(--ink);color:#fff;border-radius:var(--radius-sm);font-weight:600}
+.skipLink:focus{left:var(--s3)}
+.blockData{display:flex;flex-direction:column}
 .blockDataHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .blockDataHead h4{margin:0;font:700 17px 'Inter Tight';letter-spacing:-.02em}
 .blockFilters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .blockFilters select{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:12px;font-weight:600;background:#fff;color:var(--ink)}
-.blockList{display:flex;flex-direction:column;gap:4px;overflow-y:auto;padding-right:2px;margin:0 -2px;max-height:min(220px,28vh)}
-.sbNav{margin:8px 0 10px;padding:0;border-top:0;flex-shrink:0}
-.fieldChat{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;min-height:0;flex:1}
-.fieldChat h4{margin:0 0 8px;font:700 15px 'Inter Tight'}
-.chatLog{flex:1;min-height:120px;max-height:min(240px,30vh);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px 0;margin-bottom:8px}
+.blockList{display:flex;flex-direction:column;gap:4px;max-height:min(200px,26vh);overflow-y:auto}
+.sbNav{display:none}
+.fieldChat{display:flex;flex-direction:column}
+.chatLog{min-height:96px;max-height:min(200px,24vh);overflow-y:auto;display:flex;flex-direction:column;gap:var(--s2);padding:2px 0;margin-bottom:var(--s2)}
 .chatMsg{max-width:96%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
 .chatMsg.bot{background:var(--leaf2);border:1px solid var(--leaf);align-self:flex-start}
 .chatMsg.user{background:#fff;border:1px solid var(--line);align-self:flex-end}
@@ -171,11 +188,10 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 /* map page */
 #mapc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;background:#3a4538}
 #mapc.pt{cursor:pointer}
-.mapTopBar{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 48px));background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-radius:14px;padding:12px 20px 14px;box-shadow:0 6px 28px rgba(20,32,26,.12);z-index:4;text-align:center;pointer-events:none}
-.mapTopBar h2{margin:0 0 4px;font:700 19px 'Inter Tight';letter-spacing:-.02em}
-.mapTopBar .meta{font-size:13px;color:var(--ink)}
-.mapTopBar .hint{font-size:13px;color:var(--mut);margin:8px 0 0;line-height:1.4}
-.mapCoach{position:absolute;left:20px;top:96px;width:min(288px,calc(100% - 40px));background:#fff;border-radius:14px;padding:14px 16px 12px;box-shadow:0 10px 36px rgba(20,32,26,.14);z-index:4}
+.mapTopBar{position:absolute;top:var(--s3);left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 320px));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-radius:var(--radius-md);padding:10px var(--s4);box-shadow:var(--shadow-md);z-index:4;text-align:center;pointer-events:none;border:1px solid var(--line)}
+.mapTopBar .meta{font-size:13px;font-weight:600;color:var(--ink)}
+.mapTopBar .hint{font-size:12px;color:var(--mut);margin:6px 0 0;line-height:1.4}
+.mapCoach{position:absolute;left:calc(var(--sidebar-w) + var(--s4));top:72px;width:min(280px,calc(100% - var(--sidebar-w) - 48px));background:#fff;border-radius:var(--radius-md);padding:var(--s3) var(--s4);box-shadow:var(--shadow-lg);z-index:4;border:1px solid var(--line)}
 .mapCoach.off{display:none}
 .mapCoach h3{margin:0 0 6px;font:700 16px 'Inter Tight'}
 .mapCoach p{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.45}
@@ -183,7 +199,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .mapCoach .dots{display:flex;gap:5px}.mapCoach .dots i{width:7px;height:7px;border-radius:4px;background:#D8D4C8}.mapCoach .dots i.on{background:var(--g)}
 .mapInfraBtn{position:absolute;top:16px;right:18px;z-index:4;height:38px;padding:0 14px;border-radius:999px;background:var(--g);color:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 18px rgba(31,93,58,.28)}
 .mapInfraBtn svg{width:16px;height:16px}
-.mapFarmChip{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 2px 14px rgba(0,0,0,.12);z-index:3;max-width:min(320px,42vw);line-height:1.35}
+.mapFarmChip{display:none}
 .mapFabBar{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:4;transition:right .25s}
 .mapFabBar>button,.mapFabBar .fabStack{width:44px;border-radius:12px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:var(--ink);height:44px}
 .mapFabBar .fabStack{flex-direction:column;height:auto;overflow:hidden}
@@ -196,12 +212,12 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .mapLayerPanel .seg{width:100%;margin-bottom:10px}
 .mapLayerPanel .seg button{flex:1;font-size:12px;padding:0 6px}
 .legend{font-size:12px;margin:0}
-.mapAttrib{position:absolute;left:18px;bottom:58px;max-width:min(360px,42vw);background:rgba(20,32,26,.72);color:#e8ebe9;border-radius:10px;padding:6px 10px;font-size:10px;line-height:1.35;z-index:3;pointer-events:none}
+.mapAttrib{position:absolute;left:var(--s4);bottom:var(--s4);max-width:min(340px,38vw);background:rgba(20,32,26,.78);color:#e8ebe9;border-radius:var(--radius-sm);padding:6px 10px;font-size:10px;line-height:1.35;z-index:3;pointer-events:none}
 .mapAttrib a{color:#f4c9a3;text-decoration:none}
 .mapBlockHud{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center;display:none}
 .mapBlockHud.on{display:block}
 .mapBlockHud .lbl{display:inline-block;background:rgba(255,255,255,.96);padding:7px 14px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 2px 12px rgba(0,0,0,.18);pointer-events:none}
-.mapBlockHud .cta{margin-top:12px;height:42px;padding:0 22px;border-radius:999px;background:var(--cta);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(229,72,72,.38)}
+.mapBlockHud .cta{margin-top:var(--s3);min-height:var(--touch);padding:0 var(--s5);border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:14px;box-shadow:var(--shadow-md)}
 .mapBlockHud .cta:hover{filter:brightness(1.05)}
 #p-map.tp .mapFabBar,#p-map.tp .mapLayerPanel,#p-map.tp .mapInfraBtn{right:400px}
 .ramp{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:7px 0 4px}.ramp i{flex:1}
@@ -299,7 +315,8 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .blkTableToggle{margin-bottom:12px}
-@media(max-width:1180px){#shell{grid-template-columns:68px 1fr}:root{--sidebar-w:68px}aside.sb .t,.farm div,.me div,.nav .badge,.navLabel{display:none}.farm,.me{justify-content:center;padding:8px}.nav button{justify-content:center}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}}
+@media(max-width:1180px){#shell{grid-template-columns:72px 1fr}:root{--sidebar-w:72px}.navStrip{grid-template-columns:1fr;gap:var(--s1)}.navStrip button span.t,.me div,.sbFold>summary span.t,.blockDataHead,.blockFilters,.chatHints,.sbPrimary span:last-child{display:none}.navStrip button{min-height:40px}.me{justify-content:center;padding:8px}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}.mapTopBar{width:calc(100% - 96px)}.mapCoach{left:var(--s4);width:min(280px,calc(100% - 32px))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:fixed;left:0;top:0;box-shadow:none}}
 </style>
 </head>
@@ -319,32 +336,40 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
  </form>
 </section>
 
+<a class="skipLink" href="#main">Skip to main content</a>
 <div id="shell">
- <aside class="sb">
+ <aside class="sb" aria-label="Farm navigation">
   <div class="logo" style="padding:0 4px"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg><span class="t" style="font-size:20px">trsee</span></div>
-  <nav class="nav sbNav" id="nav">
-   <button data-p="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t" data-t="nOverview">Overview</span></button>
-   <button data-p="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span class="t" data-t="nMap">Map</span></button>
-   <button data-p="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="t" data-t="nBlocks">Blocks</span><span class="badge" aria-label="2 blocks need a look" title="2 blocks need a look">2</span></button>
-   <button data-p="scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
-   <div class="navLabel t">Share</div>
-   <button data-p="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="t" data-t="nReports">Reports</span></button>
+  <nav class="navStrip" id="nav" aria-label="Primary">
+   <button data-p="overview" title="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t" data-t="nOverview">Home</span></button>
+   <button data-p="map" title="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg><span class="t" data-t="nMap">Map</span></button>
+   <button data-p="blocks" title="Blocks"><span class="badge" aria-label="2 blocks need attention">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="t" data-t="nBlocks">Blocks</span></button>
+   <button data-p="scans" title="Scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
+   <button data-p="reports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/></svg><span class="t" data-t="nReports">Reports</span></button>
   </nav>
-  <button type="button" class="sbPrimary" id="newChatBtn"><span>+</span><span data-t="sbChat">New chat</span></button>
-  <label class="sbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search trees, blocks…" aria-label="Find a tree by ID" autocomplete="off" aria-controls="sugg"></label>
-  <div class="sugg" id="sugg" role="listbox"></div>
-  <div class="blockData">
-   <div class="blockDataHead"><h4 data-t="sbBlocks">Block data</h4><span class="mut" id="sbBlockCount">6 blocks</span></div>
-   <div class="blockFilters" id="sbSeasonFilter"><select id="sbYear" aria-label="Season year"><option>2026</option></select><select id="sbScan" aria-label="Scan date"><option value="oct">3 Oct scan</option><option value="jul">14 Jul scan</option></select></div>
-   <div class="blockList" id="sbBlockList"></div>
+  <div class="sbScroll">
+   <div class="sbSearchWrap hidden" id="sbSearchWrap">
+    <label class="sbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Tree ID, e.g. B03-R04-T012" aria-label="Find a tree by ID" autocomplete="off" aria-controls="sugg"></label>
+    <div class="sugg" id="sugg" role="listbox"></div>
+   </div>
+   <details class="sbFold" id="blocksFold" open>
+    <summary><span data-t="sbBlocks">Blocks</span><span class="mut t" id="sbBlockCount">6</span></summary>
+    <div class="sbFoldBody blockData">
+     <div class="blockFilters" id="sbSeasonFilter"><select id="sbYear" aria-label="Season year"><option>2026</option></select><select id="sbScan" aria-label="Scan date"><option value="oct">3 Oct scan</option><option value="jul">14 Jul scan</option></select></div>
+     <div class="blockList" id="sbBlockList"></div>
+    </div>
+   </details>
+   <details class="sbFold" id="chatFold">
+    <summary><span data-t="chatTitle">Field chat</span></summary>
+    <div class="sbFoldBody fieldChat" id="fieldChat" aria-label="Field insights chat">
+     <button type="button" class="sbPrimary" id="newChatBtn" style="margin:0 0 8px;width:100%"><span>+</span><span class="t" data-t="sbChat">New chat</span></button>
+     <div class="chatLog" id="chatLog"></div>
+     <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+     <div class="chatHints" id="chatHints"></div>
+    </div>
+   </details>
   </div>
-  <section class="fieldChat" id="fieldChat" aria-label="Field insights chat">
-   <h4 data-t="chatTitle">Ask about your field</h4>
-   <div class="chatLog" id="chatLog"></div>
-   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="e.g. Which block is weakest?" autocomplete="off" data-t-ph="chatPh"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
-   <div class="chatHints" id="chatHints"></div>
-  </section>
-  <button class="me" data-p="settings" id="meBtn"><span class="av">MA</span><div><b style="font-size:13px;display:block">Məmməd Aliyev</b><span style="font-size:12px;color:var(--mut)">Quba Orchard</span></div></button>
+  <button class="me" data-p="settings" id="meBtn" aria-label="Settings"><span class="av" aria-hidden="true">MA</span><div><b style="font-size:13px;display:block">Məmməd Aliyev</b><span style="font-size:12px;color:var(--mut)">Quba Orchard</span></div></button>
  </aside>
 
  <main id="main">
@@ -355,7 +380,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
    <div class="heroBand" id="heroBand"></div>
    <div class="kpis" id="kpis"></div>
    <div class="grid2">
-    <div class="card" style="overflow:hidden;box-shadow:var(--shadow-md)"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="mapOpen">Open orchard map</button></div><div class="panelNote">Yield heatmap at farm zoom — compare blocks before you drill into rows.</div><canvas id="ovMap" style="width:100%;height:380px;display:block;cursor:pointer;background:var(--bg)"></canvas></div>
+    <div class="card" style="overflow:hidden;box-shadow:var(--shadow-md)"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="mapOpen">Open orchard map</button></div><div class="panelNote">Farm-wide fruit layer — click to open the full map and explore trees.</div><canvas id="ovMap" style="width:100%;height:380px;display:block;cursor:pointer;background:var(--bg)"></canvas></div>
     <div class="card" id="attCard"><div class="ch" style="padding-bottom:12px"><h3 data-t="needs">Needs a look</h3><span class="chip warn">3</span></div><div class="att" id="att"></div></div>
    </div>
    <div class="card"><div class="ch" style="padding-bottom:6px"><h3>Blocks</h3><button class="link" data-go="blocks">All blocks</button></div><table class="tbl" id="ovBlocks"></table></div>
@@ -631,14 +656,12 @@ function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e)
  if(typeof page!=='undefined'&&$('#signin').classList.contains('off'))go(page===null?'overview':page,page==='block'?curBlock:undefined);setLayer(layer)}
 
 /* ---------- navigation ---------- */
-let page='map',curBlock=3,mapSelectedBlock=3;
+let page='overview',curBlock=3,mapSelectedBlock=3;
 function renderSidebarBlocks(){const el=$('#sbBlockList');if(!el)return;const yr=season==='oct'?'3 Oct':'14 Jul';el.innerHTML=BL.map(b=>`<button type="button" class="blockItem${mapSelectedBlock===b.n?' on':''}" data-sb-b="${b.n}"><b>Block ${b.n} · ${b.v}</b><span class="mut">${b.per} fruit/tree · 1 scan · ${b.ha} ha · ${yr} 2026</span></button>`).join('');
  $$('#sbBlockList [data-sb-b]').forEach(btn=>btn.onclick=()=>{go('map');selectMapBlock(+btn.dataset.sbB)});
- const sc=$('#sbBlockCount');if(sc)sc.textContent=`${BL.length} blocks`}
-function updateMapChrome(){const bar=$('#mapTopBar'),chip=$('#mapFarmChip');if(!bar)return;
- const meta=`<span class="meta"><b>Quba Orchard</b> · <b>${BL.length} blocks</b> · <b>${SCANS.length} scans</b> · <b>${totalHa.toFixed(1)} ha</b></span>`;
- bar.innerHTML=`<h2>Quba Orchard</h2>${meta}<p class="hint" data-t="mapHint">${T('mapHint')}</p>`;
- if(chip)chip.textContent=`Quba Orchard · ${BL.length} blocks · ${fmt(totalTrees)} trees counted`;
+ const sc=$('#sbBlockCount');if(sc)sc.textContent=String(BL.length)}
+function updateMapChrome(){const bar=$('#mapTopBar');if(!bar)return;
+ bar.innerHTML=`<p class="meta"><b>Quba Orchard</b> · ${BL.length} blocks · ${fmt(totalTrees)} trees · ${totalHa.toFixed(1)} ha</p><p class="hint">${T('mapHint')}</p>`;
  const coach=$('#mapCoach');if(coach){let hide=0;try{hide=localStorage.getItem('trsee-map-coach')}catch(e){}coach.classList.toggle('off',!!hide||page!=='map')}}
 function positionMapBlockHud(){const hud=$('#mapBlockHud');if(!hud||page!=='map'||!mapSelectedBlock){hud?.classList.remove('on');return}
  const b=BL[mapSelectedBlock-1];let cx,cy;if(b.poly&&b.poly.length){cx=b.poly.reduce((s,p)=>s+p.x,0)/b.poly.length;cy=b.poly.reduce((s,p)=>s+p.y,0)/b.poly.length}else{cx=b.x+b.w/2;cy=b.y+b.len/2}
@@ -653,6 +676,8 @@ function setPageHeader(titleKey,sub,actions=''){
 function go(p,arg){page=p;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
  $$('#nav [data-p]').forEach(b=>{const on=b.dataset.p===(p==='block'?'blocks':p);b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#meBtn').classList.toggle('on',p==='settings');
  $('#statusRibbon').classList.toggle('hidden',p==='map');
+ $('#sbSearchWrap')?.classList.toggle('hidden',p!=='map');
+ if(p==='map'){const bf=$('#blocksFold');if(bf)bf.open=true}
  $('#main').scrollTop=0;
  if(p==='overview'){const jul=season==='jul';setPageHeader('hOverview',jul?'Fruitlet count, 14–15 July':'Pre-harvest count, scanned 1–3 October',`<div class="seg" id="seasonSeg"><button data-s="jul"${season==='jul'?' class="on"':''}>14 Jul</button><button data-s="oct"${season==='oct'?' class="on"':''}>3 Oct</button></div>${exportBtnHtml()}`);bindSeasonSeg();renderOverview()}
  else if(p==='map'){setPageHeader('','','');sizeMap();updateMapChrome();if(!fitted)fit();else{draw();positionMapBlockHud()};$('#sugg').classList.remove('on')}
@@ -686,7 +711,7 @@ function initFieldChat(){appendChat('bot',T('chatWelcome'));
  $('#chatHints').innerHTML=CHAT_HINTS.map(k=>`<button type="button" data-hint="${k}">${T(k)}</button>`).join('');
  $$('#chatHints [data-hint]').forEach(b=>b.onclick=()=>{const t=T(b.dataset.hint);$('#chatIn').value=t;submitFieldChat(t)});
  $('#chatForm').onsubmit=e=>{e.preventDefault();submitFieldChat($('#chatIn').value);$('#chatIn').value=''};
- $('#newChatBtn').onclick=()=>{$('#chatLog').innerHTML='';appendChat('bot',T('chatWelcome'));$('#chatIn').focus()}}
+ $('#newChatBtn').onclick=()=>{const cf=$('#chatFold');if(cf)cf.open=true;$('#chatLog').innerHTML='';appendChat('bot',T('chatWelcome'));$('#chatIn').focus()}}
 function submitFieldChat(raw){const q=(raw||'').trim();if(!q)return;appendChat('user',q);setTimeout(()=>appendChat('bot',fieldChatAnswer(q)),320)}
 initFieldChat();
 
@@ -963,7 +988,7 @@ $('#replay').onclick=()=>{go('overview');startTour()};
 
 /* ---------- sign in ---------- */
 function drawSignin(){const cv=$('#siC'),[c,w,h]=sizeC(cv);if(!w)return;const S=Math.max(w/(W*.62),h/(H*.62)),b=BL[2];paint(c,w,h,S,w*.55-(b.x+b.w*.6)*S,h*.42-(b.y+b.len/2)*S,'fruit',{labels:false});const g=c.createLinearGradient(0,h*.45,0,h);g.addColorStop(0,'rgba(10,20,14,0)');g.addColorStop(1,'rgba(10,20,14,.75)');c.fillStyle=g;c.fillRect(0,0,w,h)}
-$('#siForm').onsubmit=e=>{e.preventDefault();const b=$('#siGo');b.innerHTML=`<span class="spin"></span>${T('signing')}`;b.disabled=true;setTimeout(()=>{b.textContent=T('signIn');b.disabled=false;$('#signin').classList.add('off');$('#main').classList.add('skel');setTimeout(()=>$('#main').classList.remove('skel'),600);go('map');selectMapBlock(3);let seen=null;try{seen=localStorage.getItem('trsee-web-tour')}catch(x){}if(!seen)setTimeout(startTour,900)},700)};
+$('#siForm').onsubmit=e=>{e.preventDefault();const b=$('#siGo');b.innerHTML=`<span class="spin"></span>${T('signing')}`;b.disabled=true;setTimeout(()=>{b.textContent=T('signIn');b.disabled=false;$('#signin').classList.add('off');$('#main').classList.add('skel');setTimeout(()=>$('#main').classList.remove('skel'),600);go('overview');let seen=null;try{seen=localStorage.getItem('trsee-web-tour')}catch(x){}if(!seen)setTimeout(startTour,900)},700)};
 
 /* ---------- tour ---------- */
 const steps=[
