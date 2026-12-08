@@ -415,6 +415,7 @@
     <a href="#gaps">Gap table</a>
     <a href="#roadmap">MVP backlog</a>
     <a href="#processing">Processing pipeline</a>
+    <a href="#hardware">Tractor cameras</a>
 
     <div class="grp">Field · Phone</div>
     <a href="#phone-sign-in">Sign-in</a>
@@ -425,7 +426,7 @@
     <div class="grp">Office · Web</div>
     <a href="#web-sign-in">Sign-in</a>
     <a href="#web-overview">Overview</a>
-    <a href="#web-ai">AI chatbot</a>
+    <a href="#web-ai">Trsee assistant</a>
     <a href="#web-map">Orchard map</a>
     <a href="#web-tree">Tree detail</a>
     <a href="#web-blocks">Blocks</a>
@@ -476,9 +477,9 @@
           </div>
           <div class="card">
             <h3>Elvin · Driver</h3>
-            <p><strong>Needs:</strong> Simple start/stop, row progress, reliable upload.<br>
-            <strong>Uses:</strong> Phone app — Scan tab.<br>
-            <strong>Demo:</strong> OTP sign-in → Start scan → End scan.</p>
+            <p><strong>Needs:</strong> Start and end only — no live camera in the phone app.<br>
+            <strong>Uses:</strong> Scan tab with live GPS on the farm map.<br>
+            <strong>Demo:</strong> OTP → Start scan → End scan → upload copy.</p>
           </div>
         </div>
         <div class="card" style="margin-top:14px">
@@ -501,7 +502,7 @@
               <li>SMS OTP sign-in (demo)</li>
               <li>Home — harvest &amp; alerts</li>
               <li>Map — tap a tree</li>
-              <li>Scan — ready → drive → end</li>
+              <li>Scan — Start / End + GPS (no live view)</li>
               <li>Upload / offline queue</li>
             </ol>
           </div>
@@ -648,6 +649,28 @@
         </div>
       </section>
 
+      <section class="section" id="hardware">
+        <div class="section-head">
+          <p class="eyebrow">Field hardware</p>
+          <h2>Camera rig on the tractor</h2>
+        </div>
+        <p class="mut">Farmers do not watch a live video feed on the phone. RGB and depth cameras on the tractor capture rows at 3–5&nbsp;km/h; the app shows GPS position and session status while Start/End bracket the pass.</p>
+        <figure class="shot-web" style="max-width:880px">
+          <div class="shot-wrap"><img src="product-journey/images/tractor-camera-mount.png" alt="Photorealistic illustration of cameras mounted above a tractor cab in an orchard row" loading="lazy" width="1024" height="576"></div>
+          <figcaption><strong>Concept · Roof bracket</strong>Dual cameras over the cab, cabled to the edge box. Generated reference image for stakeholder discussions — not a product photo.</figcaption>
+        </figure>
+        <div class="grid2" style="margin-top:14px">
+          <div class="card">
+            <h3>MVP · Driver phone</h3>
+            <p style="margin:0">Start scan, live GPS dot on the block map, end scan, offline-friendly upload message. Counters and rows are simulated in the prototype.</p>
+          </div>
+          <div class="card">
+            <h3>Next · Intelligence</h3>
+            <p style="margin:0"><strong>Yield prediction</strong> from July fruitlets and May outcomes; <strong>crop health monitoring</strong> from repeated scan imagery and weak-row alerts — surfaced on web Overview and roadmap cards today as placeholders.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="processing">
         <div class="section-head">
           <p class="eyebrow">Behind the UI</p>
@@ -688,7 +711,7 @@
 
         <article class="walkthrough-step" id="phone-home">
           <div class="step-title"><span class="step-num">2</span><h3>Home</h3></div>
-          <p>Expected tonnes, block mix, latest scan photo, alerts, block list — mirrors web Overview for one-handed use.</p>
+          <p>Expected tonnes, latest scan photo, alerts, block list, and a small roadmap chip row (yield + health). Content fills after sign-in — no skeleton that hides cards.</p>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-02-home.png" alt="Phone home" loading="lazy"></div>
             <figcaption><strong>Phone · Home</strong>Harvest card updates after each published scan (simulated in demo).</figcaption>
@@ -710,14 +733,14 @@
 
         <article class="walkthrough-step" id="phone-scan">
           <div class="step-title"><span class="step-num">4</span><h3>Tractor scan</h3></div>
-          <p>Ready (block context, storage) → running (timer, trees, row) → complete (summary, upload copy).</p>
+          <p>Ready (GPS on map, rig checks) → recording (live GPS trail, no camera stream) → complete (summary, upload copy).</p>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-05-scan-ready.png" alt="Scan ready" loading="lazy"></div>
             <figcaption><strong>Scan · Ready</strong>Unit chip TR-A01; start is one tap.</figcaption>
           </figure>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-06-scan-running.png" alt="Scan running" loading="lazy"></div>
-            <figcaption><strong>Scan · In progress</strong>Counters are simulated; production would stream from edge.</figcaption>
+            <figcaption><strong>Scan · Recording</strong>Live GPS on the block map; tree counts are simulated until edge sync exists.</figcaption>
           </figure>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-07-scan-complete.png" alt="Scan complete" loading="lazy"></div>
@@ -744,7 +767,7 @@
 
         <article class="walkthrough-step" id="web-overview">
           <div class="step-title"><span class="step-num">2</span><h3>Overview</h3></div>
-          <p>Harvest hero, KPIs, heatmap card, needs-a-look, blocks table — default landing after sign-in.</p>
+          <p>Harvest hero beside KPIs, block cards, activity + roadmap (with tractor rig image), map preview, alerts, and blocks table.</p>
           <figure class="shot-web">
             <div class="shot-wrap"><img src="product-journey/images/web-02-overview.png" alt="Overview" loading="lazy"></div>
             <figcaption><strong>Web · Overview</strong>Quick actions in hero; ribbon for live scan (demo).</figcaption>
@@ -752,11 +775,11 @@
         </article>
 
         <article class="walkthrough-step" id="web-ai">
-          <div class="step-title"><span class="step-num">3</span><h3>AI chatbot</h3></div>
-          <p>Ask about yield, weak blocks, missing trees. Prototype uses scan aggregates (rules), not a live model.</p>
+          <div class="step-title"><span class="step-num">3</span><h3>Trsee assistant</h3></div>
+          <p>Bottom dock on the dashboard — not “Orchard AI”. Ask about yield, weak blocks, or missing trees. Prototype uses scan aggregates (rules), not a live model.</p>
           <figure class="shot-web">
-            <div class="shot-wrap"><img src="product-journey/images/web-03-orchard-ai-open.png" alt="AI chatbot" loading="lazy"></div>
-            <figcaption><strong>AI chatbot</strong>Hints and history; production should cite tree IDs and scans.</figcaption>
+            <div class="shot-wrap"><img src="product-journey/images/web-03-field-chat-open.png" alt="Trsee assistant chat expanded" loading="lazy"></div>
+            <figcaption><strong>Trsee assistant</strong>Collapsed bar + expanded sheet; production should cite tree IDs and scans.</figcaption>
           </figure>
         </article>
 
