@@ -103,6 +103,16 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
 .kpi .v{font:700 28px/1.1 'Inter Tight';letter-spacing:-.02em;margin:10px 0 4px}
 .kpi .v small{font-size:15px;color:var(--mut);font-weight:600;margin-left:3px}
 .kpi .s{font-size:13px;color:var(--mut)}
+.pageLead{font-size:14px;color:var(--mut);margin:-8px 0 18px;max-width:60ch;line-height:1.45}
+.blockGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.blockCard{padding:14px 16px;cursor:pointer;text-align:left;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
+.blockCard:hover{border-color:var(--g2);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.blockCard.warn{border-color:#f0d4bc}
+.blockCard .bh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.blockCard .bh b{font:700 17px 'Inter Tight'}
+.blockCard .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);margin-top:8px}
+.reportsPanel{display:flex;flex-direction:column;gap:14px}
+.reportsPanel>.card{padding:16px 18px;box-shadow:var(--shadow-sm)}
 .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:16px}
 #attCard{border-color:#f0d4bc;box-shadow:0 4px 24px rgba(227,111,30,.08)}
 .panelNote{font-size:13px;color:var(--mut);padding:0 20px 14px;line-height:1.45}
@@ -235,7 +245,7 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
 .stepn{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:1180px){#shell{grid-template-columns:68px 1fr}:root{--sidebar-w:68px}aside.sb .t,.farm div,.me div,.nav .badge,.navLabel{display:none}.farm,.me{justify-content:center;padding:8px}.nav button{justify-content:center}.decisionStrip,.quickActs{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.topbar{padding:12px 16px}.scanLive{display:none!important}}
+@media(max-width:1180px){#shell{grid-template-columns:68px 1fr}:root{--sidebar-w:68px}aside.sb .t,.farm div,.me div,.nav .badge,.navLabel{display:none}.farm,.me{justify-content:center;padding:8px}.nav button{justify-content:center}.decisionStrip,.quickActs{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.topbar{padding:12px 16px}.scanLive{display:none!important}}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:fixed;left:0;top:0;box-shadow:none}}
 </style>
 </head>
@@ -302,7 +312,10 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
   <!-- blocks -->
   <section class="page" id="p-blocks">
    <div class="ph"><div><h1 data-t="hBlocks">Blocks</h1><div class="sub" data-t="sBlocks">Latest scan of each block</div></div><button class="btn sec" data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button></div>
-   <div class="card"><table class="tbl" id="blkTbl"></table></div>
+   <p class="pageLead" data-t="pBlocks">Compare blocks at a glance, then open one for row photos and weak-spot detail.</p>
+   <div class="kpis" id="blkKpis"></div>
+   <div class="blockGrid" id="blockGrid"></div>
+   <div class="card" style="box-shadow:var(--shadow-sm)"><div class="ch" style="padding-bottom:6px"><h3 data-t="blkTable">Full comparison</h3></div><table class="tbl" id="blkTbl"></table></div>
   </section>
 
   <!-- block detail -->
@@ -311,22 +324,25 @@ main{overflow-y:auto;position:relative;background:var(--bg)}
   <!-- scans -->
   <section class="page" id="p-scans">
    <div class="ph"><div><h1 data-t="hScans">Scans</h1><div class="sub" data-t="sScans">Every tractor run, newest first</div></div><div class="seg" id="scanSeg"><button class="on" data-f="all" data-t="all">All</button><button data-f="month" data-t="month">This month</button></div></div>
-   <div class="card"><table class="tbl" id="scanTbl"></table></div>
+   <p class="pageLead" data-t="pScans">Each run is one tractor pass — open a row to see coverage on the farm map.</p>
+   <div class="kpis" id="scanKpis"></div>
+   <div class="card" style="box-shadow:var(--shadow-sm)"><table class="tbl" id="scanTbl"></table></div>
   </section>
 
   <!-- reports -->
   <section class="page" id="p-reports">
    <div class="ph"><div><h1 data-t="hReports">Reports</h1><div class="sub" data-t="sReports">Pick a report, check the preview, download</div></div></div>
+   <p class="pageLead" data-t="pReports">Choose a template, tune blocks and format, then download or print to PDF.</p>
    <div class="rgrid">
-    <div>
-     <div class="tmpl" id="tmpl"></div>
-     <div class="card" style="padding:16px 18px;margin-top:6px">
+    <div class="reportsPanel">
+     <div class="card"><div class="ch" style="padding:16px 18px 10px"><h3 data-t="repPick">Report type</h3></div><div class="tmpl" id="tmpl" style="padding:0 18px 14px"></div></div>
+     <div class="card" style="padding:16px 18px">
       <div class="lbl" style="margin-top:0">Blocks</div><div class="picks" id="rBlocks"></div>
       <div class="lbl">Scan</div><select class="sel" id="rScan"><option>Latest scan of each block</option><option>3 Oct 2026</option><option>14–15 Jul 2026</option></select>
       <div class="lbl">Format</div><div class="seg" id="rFmt"><button data-f="pdf" class="on">PDF</button><button data-f="xlsx">Excel</button><button data-f="csv">CSV</button></div>
       <button class="btn" id="rGo" style="width:100%;justify-content:center;margin-top:18px;height:42px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download report</button>
      </div>
-     <div class="card" style="margin-top:14px"><div class="ch" style="padding-bottom:6px"><h3>Recent</h3></div><div id="recent"></div></div>
+     <div class="card"><div class="ch" style="padding:16px 18px 6px"><h3 data-t="repRecent">Recent downloads</h3></div><div id="recent"></div></div>
     </div>
     <div class="paperWrap"><div class="paper" id="paper"></div></div>
    </div>
@@ -464,7 +480,9 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  next:'Növbəti',skip:'Keç',done:'Hazır',of:'{i} / {n}',
  t1:'Mövsüm dörd rəqəmdə',p1:'Hər skan bütün təsərrüfat üçün gözlənilən məhsulu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Birinə klikləyin, birbaşa ora gedin.',
  t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni təsərrüfat ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca klikləyin.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
- t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.'},
+ t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.',
+ qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca toxunun',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
+ pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr'},
  ru:{nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
@@ -473,7 +491,9 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  next:'Далее',skip:'Пропустить',done:'Готово',of:'{i} из {n}',
  t1:'Сезон в четырёх цифрах',p1:'Каждый скан обновляет ожидаемый урожай по всему хозяйству.',t2:'Что требует внимания',p2:'Слабые ряды и пропавшие деревья находятся автоматически. Нажмите на пункт, чтобы сразу перейти к нему.',
  t3:'Каждое дерево на карте',p3:'Цвет показывает число плодов на дереве относительно среднего по хозяйству. Прокрутите для масштаба и нажмите на любое дерево.',t4:'У каждого дерева есть фото',p4:'Фото скана с отмеченными плодами, обе стороны дерева и изменения с июля.',
- t5:'Блоки и ряды',p5:'Сравните блоки, затем откройте один, чтобы увидеть плоды по рядам и фото.',t6:'Поделитесь отчётом',p6:'Скачайте прогноз урожая или список для подсадки в PDF или Excel.'},
+ t5:'Блоки и ряды',p5:'Сравните блоки, затем откройте один, чтобы увидеть плоды по рядам и фото.',t6:'Поделитесь отчётом',p6:'Скачайте прогноз урожая или список для подсадки в PDF или Excel.',
+ qaMapB:'Открыть карту',qaMapS:'Нажмите на дерево — фото и счёт',qaAlertB:'3 замечания',qaAlertS:'Слабые ряды и список подсадки',qaRepB:'Поделиться отчётом',qaRepS:'PDF или Excel для покупателей',
+ pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки'},
  en:{nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
@@ -482,7 +502,9 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  next:'Next',skip:'Skip',done:'Done',of:'Step {i} of {n}',
  t1:'The season in four numbers',p1:'Every scan updates the expected harvest for the whole farm.',t2:'What needs a look',p2:'Weak rows and missing trees are found for you. Click one to go straight there.',
  t3:'Every tree on the map',p3:'Colour shows fruit per tree against the farm average. Scroll to zoom and click any tree.',t4:'Each tree has a photo',p4:'See the scan photo with every fruit outlined, both sides of the tree and how it changed since July.',
- t5:'Blocks and rows',p5:'Compare blocks, then open one to see fruit per row and scan photos.',t6:'Share a report',p6:'Download a harvest estimate or replant list as PDF or Excel.'}};
+ t5:'Blocks and rows',p5:'Compare blocks, then open one to see fruit per row and scan photos.',t6:'Share a report',p6:'Download a harvest estimate or replant list as PDF or Excel.',
+ qaMapB:'Inspect the map',qaMapS:'Tap any tree for photos and counts',qaAlertB:'3 alerts',qaAlertS:'Weak rows and replant list',qaRepB:'Share a report',qaRepS:'PDF or Excel for buyers',
+ pBlocks:'Compare blocks at a glance, then open one for row photos and weak-spot detail.',pScans:'Each row is one tractor pass — open it to see coverage on the farm map.',pReports:'Choose a template, tune blocks and format, then download or print to PDF.',blkTable:'Full comparison',repPick:'Report type',repRecent:'Recent downloads'}};
 let lang='en';try{lang=localStorage.getItem('trsee-web-lang')||'en'}catch(e){}
 const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e){}document.documentElement.lang=l;
@@ -519,9 +541,9 @@ function renderOverview(){
  <div class="card insight"><div class="l">${T('kExp')}</div><div class="v">${Math.round(tons)}<small>t</small></div><div class="s">${Math.round(tons*.92)}–${Math.round(tons*1.08)} t ${T('kRange')} · ${season==='oct'?'pre-harvest scan':'fruitlet count'}</div>
   <div class="meta"><span>${totalHa.toFixed(1)} ha</span><span>${BL.length} blocks</span><span>${jul?farmJul:farmPer} fruit/tree</span></div></div>
  <div class="quickActs">
-  <button type="button" data-qa="map"><b>Inspect the map</b><span>Tap any tree for photos and counts</span></button>
-  <button type="button" data-qa="alerts"><b>3 alerts</b><span>Weak rows and replant list</span></button>
-  <button type="button" data-qa="reports"><b>Share a report</b><span>PDF or Excel for buyers</span></button></div>`;
+  <button type="button" data-qa="map"><b>${T('qaMapB')}</b><span>${T('qaMapS')}</span></button>
+  <button type="button" data-qa="alerts"><b>${T('qaAlertB')}</b><span>${T('qaAlertS')}</span></button>
+  <button type="button" data-qa="reports"><b>${T('qaRepB')}</b><span>${T('qaRepS')}</span></button></div>`;
  $$('#decisionStrip [data-qa]').forEach(b=>b.onclick=()=>{const q=b.dataset.qa;if(q==='map')go('map');else if(q==='reports')go('reports');else $('#attCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
  $('#kpis').innerHTML=`
  <div class="card kpi accent"><div class="l">${jul?'Fruitlets':'Fruit'} per tree</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?'Before June drop':'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span> since July'}</div></div>
@@ -550,7 +572,20 @@ function blockTable(compact){
 function bindBlockRows(sel){$$(sel+' [data-b]').forEach(r=>{r.tabIndex=0;r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});$$(sel+' [data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]))}
 function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
  b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1,(t.y-b.y)*ky-1,2,2)})}
-function renderBlocks(){$('#blkTbl').innerHTML=blockTable(false);bindBlockRows('#blkTbl')}
+function blockCard(b){const p=pct(b.per),ton=tonsOf(b).toFixed(1),flag=b.weak.length?'warn':'';
+ return`<button type="button" class="card blockCard ${flag}" data-b="${b.n}"><div class="bh"><div><b>Block ${b.n}</b><div class="mut" style="font-size:12px;margin-top:2px">${b.v}</div></div><canvas class="thumbC" width="80" height="80" data-th="${b.n}" style="width:48px;height:48px;border-radius:8px"></canvas></div>
+ <div class="row" style="justify-content:space-between;align-items:baseline"><span class="num" style="font-size:26px">${ton}<small style="font-size:14px;color:var(--mut);font-weight:600"> t</small></span><span class="${p<=-5?'down':'mut'}" style="font-weight:600;font-size:13px">${sgn(p)}% vs farm</span></div>
+ <div class="meta"><span>${b.per} fruit/tree</span><span>${b.miss} missing</span>${b.weak.length?`<span class="chip warn" style="height:22px;padding:0 8px">Low rows</span>`:'<span class="chip" style="height:22px;padding:0 8px">OK</span>'}</div></button>`}
+function renderBlocks(){
+ const TT=tonsOf({fruit:BL.reduce((s,b)=>s+b.fruit,0)}),weakN=BL.filter(b=>b.weak.length).length;
+ $('#blkKpis').innerHTML=`
+ <div class="card kpi accent"><div class="l">Expected harvest</div><div class="v">${Math.round(TT)}<small>t</small></div><div class="s">${totalHa.toFixed(1)} ha across ${BL.length} blocks</div></div>
+ <div class="card kpi"><div class="l">Farm average</div><div class="v">${farmPer}</div><div class="s">Fruit per live tree</div></div>
+ <div class="card kpi ${weakN?'warn':''}"><div class="l">Needs a look</div><div class="v">${weakN}</div><div class="s">${weakN?`Block${weakN>1?'s':''} with weak rows`:'All blocks within range'}</div></div>`;
+ $('#blockGrid').innerHTML=BL.map(blockCard).join('');
+ $$('#blockGrid [data-b]').forEach(r=>{r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});
+ bindBlockRows('#blockGrid');
+ $('#blkTbl').innerHTML=blockTable(false);bindBlockRows('#blkTbl')}
 
 /* ---------- block detail ---------- */
 let selRow=null;
@@ -562,10 +597,9 @@ function renderBlock(n){curBlock=n;const b=BL[n-1],p=pct(b.per),TB=tonsOf(b);
  <div class="ph"><div><h1>Block ${n}</h1><div class="sub">${b.v} · ${b.ha} ha · scanned ${SCAN_OF[n]} 2026</div></div>
   <div class="row"><div class="seg" id="bNav">${BL.map(x=>`<button data-bn="${x.n}" class="${x.n===n?'on':''}">${x.n}</button>`).join('')}</div><button class="btn sec" id="bReport">${ICON.dl}PDF</button><button class="btn" id="bMapBtn">${ICON.map}Open on map</button></div></div>
  <div class="kpis">
-  <div class="card kpi"><div class="l">Expected harvest</div><div class="v">${TB.toFixed(1)}<small>t</small></div><div class="s">${(TB/b.ha).toFixed(1)} t per ha</div></div>
+  <div class="card kpi accent"><div class="l">Expected harvest</div><div class="v">${TB.toFixed(1)}<small>t</small></div><div class="s">${(TB/b.ha).toFixed(1)} t per ha</div></div>
   <div class="card kpi"><div class="l">Fruit per tree</div><div class="v">${b.per}</div><div class="s"><span class="${p<0?'down':'up'}" style="font-weight:600">${sgn(p)}%</span> vs farm average</div></div>
-  <div class="card kpi"><div class="l">Trees</div><div class="v">${fmt(b.live)}</div><div class="s">${b.rows} rows · ${fmt(b.count)} tree spots</div></div>
-  <div class="card kpi"><div class="l">Missing or dead</div><div class="v">${b.miss}</div><div class="s">${(b.miss/b.count*100).toFixed(1)}% of spots</div></div></div>
+  <div class="card kpi ${b.miss?'warn':''}"><div class="l">Trees & gaps</div><div class="v">${fmt(b.live)}</div><div class="s">${b.rows} rows · ${b.miss} missing (${(b.miss/b.count*100).toFixed(1)}%)</div></div></div>
  <div class="bhead" style="grid-template-columns:1.5fr 1fr">
   <div class="card"><div class="ch"><h3>Fruit per tree, by row</h3><span class="mut" style="font-size:13px">Click a row</span></div><svg id="rowChart" viewBox="0 0 760 250" style="width:100%;display:block;padding:8px 12px 12px"></svg>
    <div class="mut" style="font-size:13px;padding:0 20px 16px">${lowRows.length?`<span class="chip warn" style="margin-right:6px">${lowRows.length} low ${lowRows.length>1?'rows':'row'}</span> Rows ${lowRows.join(', ')} are more than 15% below the block average.`:'No rows far below the block average.'}</div></div>
@@ -686,7 +720,13 @@ const SCANS=[
 SCANS.forEach(s=>{s.trees=s.bl.reduce((a,n)=>a+BL[n-1].count,0);s.ha=s.bl.reduce((a,n)=>a+BL[n-1].ha,0);if(s.st==='up')s.trees=Math.round(s.trees*.64)});
 const stChip=s=>s.st==='up'?'<span class="chip blue">Uploading 64%</span>':'<span class="chip">Processed</span>';
 let scanF='all';$$('#scanSeg [data-f]').forEach(b=>b.onclick=()=>{scanF=b.dataset.f;$$('#scanSeg button').forEach(x=>x.classList.toggle('on',x===b));renderScans()});
-function renderScans(){const list=SCANS.map((s,i)=>[s,i]).filter(([s])=>scanF==='all'||s.date==='Today');$('#scanTbl').innerHTML=`<thead><tr><th>Date</th><th>Blocks</th><th>Driver</th><th class="r">Trees</th><th class="r">Area</th><th class="r">Time</th><th class="r">Status</th></tr></thead><tbody>${list.map(([s,i])=>`<tr class="click" data-s="${i}" tabindex="0"><td><b style="font-weight:600">${s.date}</b><div class="mut" style="font-size:12px">${s.time} · TR-A01</div></td><td>${s.bl.map(n=>'Block '+n).join(', ')}</td><td>${s.drv}</td><td class="r num" style="font-size:15px">${fmt(s.trees)}</td><td class="r">${s.ha.toFixed(1)} ha</td><td class="r mut">${s.dur}</td><td class="r">${stChip(s)}</td></tr>`).join('')}</tbody>`;
+function renderScans(){const list=SCANS.map((s,i)=>[s,i]).filter(([s])=>scanF==='all'||s.date==='Today');
+ const live=SCANS.filter(s=>s.st==='up').length,trees=list.reduce((a,[s])=>a+s.trees,0),area=list.reduce((a,[s])=>a+s.ha,0);
+ $('#scanKpis').innerHTML=`
+ <div class="card kpi accent"><div class="l">Runs shown</div><div class="v">${list.length}</div><div class="s">${scanF==='month'?'This month':'All tractor passes'}</div></div>
+ <div class="card kpi"><div class="l">Trees covered</div><div class="v">${fmt(trees)}</div><div class="s">${area.toFixed(1)} ha in this list</div></div>
+ <div class="card kpi" style="${live?'border-left:3px solid var(--blue)':''}"><div class="l">In progress</div><div class="v">${live}</div><div class="s">${live?'Uploading scan to the cloud':'All listed scans processed'}</div></div>`;
+ $('#scanTbl').innerHTML=`<thead><tr><th>Date</th><th>Blocks</th><th>Driver</th><th class="r">Trees</th><th class="r">Area</th><th class="r">Time</th><th class="r">Status</th></tr></thead><tbody>${list.map(([s,i])=>`<tr class="click" data-s="${i}" tabindex="0"><td><b style="font-weight:600">${s.date}</b><div class="mut" style="font-size:12px">${s.time} · TR-A01</div></td><td>${s.bl.map(n=>'Block '+n).join(', ')}</td><td>${s.drv}</td><td class="r num" style="font-size:15px">${fmt(s.trees)}</td><td class="r">${s.ha.toFixed(1)} ha</td><td class="r mut">${s.dur}</td><td class="r">${stChip(s)}</td></tr>`).join('')}</tbody>`;
  $$('#scanTbl [data-s]').forEach(r=>{r.onclick=()=>openScan(SCANS[r.dataset.s]);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}})}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
 $('#scrim').onclick=closeDrawer;
