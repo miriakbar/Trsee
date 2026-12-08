@@ -1,6 +1,12 @@
 ---
-description: Always use installed ~/.cursor/skills when relevant; read SKILL.md before acting
+description: Trsee default skills and MDS-without-McKinsey-branding
 alwaysApply: true
 ---
 
-Before implementing, check `/home/ubuntu/.cursor/skills/` for a matching skill. If one applies, read its `SKILL.md` completely and follow it. See repository root `AGENTS.md` for the routing table and Trsee-specific defaults (`dashboard-design`, `dashboard-design-evaluator`, `html-security`, `archive-before-editing`, `aze-writing`).
+Read `AGENTS.md` in the repo root. Default skills: `audit-content-for-ai-tells`, `aze-writing`, `dashboard-design`, `dashboard-design-evaluator`, `em-business-case-reviewer`, `mds-design-system`.
+
+For `mds-design-system`: follow spacing, elevation, and layout discipline — **never** McKinsey fonts, colors, or branding; use Trsee tokens (green `#1F5D3A`, persimmon `#E36F1E`, Inter/Inter Tight).
+
+Before UI work read `dashboard-design`; after UI changes run `dashboard-design-evaluator`. AZ copy → `aze-writing`; user-facing prose → `audit-content-for-ai-tells`; business cases → `em-business-case-reviewer`.
+
+Skill files: `/home/ubuntu/.cursor/skills/<name>/SKILL.md`.

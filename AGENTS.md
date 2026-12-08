@@ -2,66 +2,61 @@
 
 ## Custom skills on this machine (required)
 
-This Cloud Agent environment installs **32 team skills** under:
+Team skills live under **`/home/ubuntu/.cursor/skills/<skill-name>/SKILL.md`**.
 
-**`/home/ubuntu/.cursor/skills/<skill-name>/SKILL.md`**
+On every task: if a skill matches, **read `SKILL.md` in full** and follow it before improvising.
 
-On **every task**, before improvising:
+Staging copy: `/home/ubuntu/.cursor/skills-staging/cursor-skills/`
 
-1. Decide whether any skill below matches the user request (including implicit matches — e.g. dashboard screenshot → evaluator).
-2. If yes, **read that `SKILL.md` in full** and follow its workflow exactly.
-3. Prefer skills over generic advice for deliverables they cover (decks, Excel, fact-check, AZE copy, dashboard eval, etc.).
+Cursor built-ins when relevant: `/home/ubuntu/.cursor/skills-cursor/` (canvas, walkthrough-artifacts, env-setup, …).
 
-Staging copy (same content): `/home/ubuntu/.cursor/skills-staging/cursor-skills/`
+---
 
-Also use Cursor built-ins when relevant: `/home/ubuntu/.cursor/skills-cursor/` (agent-sdk, canvas, env-setup, walkthrough-artifacts, …).
+## Trsee default skills (owner-configured)
 
-### Skill routing table
+These six skills are **in scope by default** for Trsee work. Read and apply them whenever the task touches that area (not only when the user names the skill).
+
+| Skill | When to use on Trsee |
+|--------|----------------------|
+| **`audit-content-for-ai-tells`** | Any user-facing copy in the app, README, PR descriptions, docs, or chat strings — review and de-AI before shipping. |
+| **`aze-writing`** | All Azerbaijani (`az`) UI strings, marketing copy, and EN→AZ for the orchard / ag context. |
+| **`dashboard-design`** | **Before** implementing or redesigning dashboard or map UI: requirements → layout → visualization plan. |
+| **`dashboard-design-evaluator`** | **After** meaningful dashboard/UI changes: evaluate screenshots and produce the HTML eval report (e.g. under `docs/`). |
+| **`em-business-case-reviewer`** | Trsee product narrative, ROI, pilot economics, investment / rollout slides or memos — pressure-test assumptions and decision readiness. |
+| **`mds-design-system`** | UI structure, spacing grid, elevation, typography hierarchy, forms, tables, dataviz layout — see **Trsee branding override** below. |
+
+### Trsee branding override (`mds-design-system`)
+
+Use the **MDS skill for discipline** (4px spacing, consistent elevation, accessible contrast, component layout patterns, token-minded CSS).
+
+Do **not** apply McKinsey visual identity on Trsee:
+
+- **No** McKinsey fonts (Bower, McKinsey Sans), **no** Firm blue/cyan palette, **no** McKinsey logos or “looks like McKinsey” styling.
+- **Use Trsee tokens** already in prototypes: orchard green `#1F5D3A`, persimmon accent `#E36F1E`, ink `#14201A`, chalk backgrounds, **Inter / Inter Tight** (and IBM Plex Mono for tree IDs).
+- Treat MDS as a **layout and quality bar**, with **Trsee** as the brand layer on top.
+
+### Typical workflow (dashboard work)
+
+1. `dashboard-design` — plan  
+2. Implement in `prototypes/` with `mds-design-system` (Trsee tokens only)  
+3. `audit-content-for-ai-tells` + `aze-writing` for copy  
+4. `dashboard-design-evaluator` — screenshot → HTML report  
+5. `em-business-case-reviewer` when the deliverable is a business case, not pure UI  
+
+---
+
+## Other skills (use when the task matches)
 
 | Skill | Trigger (use when…) |
 |--------|---------------------|
-| `dashboard-design` | Planning or designing a dashboard (requirements → layout → viz) before coding |
-| `dashboard-design-evaluator` | Reviewing/evaluating dashboard or analytics UI screenshots; scored HTML report |
-| `mds-design-system` | McKinsey MDS fonts, colors, tokens in UI code |
-| `html-security` | Before sharing self-contained HTML externally; secrets/PII/XSS scan |
-| `archive-before-editing` | Before overwriting versioned deliverables (.pptx, .xlsx, .html, etc.) |
-| `audit-content-for-ai-tells` | Humanizing AI-drafted prose |
-| `aze-writing` | Azerbaijani copy for KTN / Ministry of Agriculture |
-| `factcheck` | Fact-check docs against KB/web; PASS/WARN/BLOCK gate |
-| `financial-modeling` | Excel financial models, DCF, WACC, McKinsey model standards |
-| `excel-house-style` | Formatting Excel to house style |
-| `xlsx` | Any spreadsheet as primary input/output |
-| `docx` | Word documents |
-| `pdf` | PDF read/create/manipulate |
-| `pptx` | Generic PowerPoint read/edit |
-| `pptx-mck-page-creator` | Build McKinsey-style decks from template bank |
-| `mckinsey-deck-crafter` | CREATE or REVIEW McKinsey decks / storylines |
-| `mckinsey-em-deck-review` | EM-level deck review |
-| `mckinsey-lede` | Slide action titles / ledes |
-| `mckinsey-writing` | McKinsey prose structure and style |
-| `mckinsey-problem-solving` | Issue trees, MECE, synthesis |
-| `em-business-case-reviewer` | Business case / investment case QA |
-| `sg-interactive-deck-maker` | PPTX → interactive HTML presentation |
-| `snappy-upload` | Share self-contained HTML/Markdown via Snappy |
-| `ktn-weekly-deck` | KTN weekly DnA discussion HTML deck |
-| `thinkcell-v2` | Think-cell charts (read skill for triggers) |
-| `agentic-icons-lite` | Icons on slides without Python |
-| `markitdown-convert` | Document conversion (read skill) |
-| `second-brain` | Personal knowledge workflow (read skill) |
-| `build-voice-skill` | Build email voice skill from Outlook |
-| `miralam-email-voice` | Draft email as Miralam |
-| `outlook-triage` | Outlook inbox/calendar triage (Windows COM) |
-| `onenote-com` | OneNote read/write (Windows COM) |
-
-### Trsee prototype work (default skills)
-
-| Task | Skills |
-|------|--------|
-| Web/phone dashboard UI changes | `dashboard-design` → implement; `dashboard-design-evaluator` after meaningful UI changes |
-| HTML prototypes in `prototypes/` | `html-security` if sharing outside the team |
-| Overwriting eval reports in `docs/` | `archive-before-editing` |
-| Azerbaijani UI copy | `aze-writing` |
+| `html-security` | Before sharing self-contained HTML externally |
+| `archive-before-editing` | Before overwriting versioned deliverables |
+| `factcheck` | Fact-check docs; export gate |
+| `financial-modeling` / `xlsx` / `excel-house-style` | Spreadsheets and models |
+| `docx` / `pdf` / `pptx` / deck skills | Office deliverables |
+| `snappy-upload` | Share HTML via Snappy |
+| … | Full list: `ls ~/.cursor/skills/` |
 
 ### If a skill is missing on disk
 
-The zip is expected at environment install from `cursor-skills.zip`. If `~/.cursor/skills/` is empty, note it in the reply and use env-setup skill to fix the environment — do not silently skip skill workflows.
+Note it in the reply and use the **env-setup** skill — do not skip configured workflows silently.
