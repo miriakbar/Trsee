@@ -250,7 +250,7 @@ main{overflow-y:auto;position:relative}
    <div class="ph"><div><h1 data-t="hOverview">Overview</h1><div class="sub" id="ovSub"></div></div><div class="row"><div class="seg" id="seasonSeg"><button data-s="jul">14 Jul</button><button class="on" data-s="oct">3 Oct</button></div><button class="btn sec" data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button></div></div>
    <div class="kpis" id="kpis"></div>
    <div class="grid2">
-    <div class="card" style="overflow:hidden"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="openMap">Open map</button></div><div class="mut" style="font-size:13px;padding:2px 20px 12px">Fruit per tree, compared with the farm average</div><canvas id="ovMap" style="width:100%;height:360px;display:block;cursor:pointer"></canvas></div>
+    <div class="card" style="overflow:hidden"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="openMap">Open map</button></div><div class="mut" style="font-size:13px;padding:2px 20px 12px" id="ovCap"></div><canvas id="ovMap" style="width:100%;height:360px;display:block;cursor:pointer"></canvas></div>
     <div class="card" id="attCard"><div class="ch" style="padding-bottom:12px"><h3 data-t="needs">Needs a look</h3><span class="chip warn">3</span></div><div class="att" id="att"></div></div>
    </div>
    <div class="card"><div class="ch" style="padding-bottom:6px"><h3>Blocks</h3><button class="link" data-go="blocks">All blocks</button></div><table class="tbl" id="ovBlocks"></table></div>
@@ -376,6 +376,7 @@ const totalTrees=BL.reduce((s,b)=>s+b.count,0),totalMiss=BL.reduce((s,b)=>s+b.mi
 const farmPer=Math.round(BL.reduce((s,b)=>s+b.fruit,0)/BL.reduce((s,b)=>s+b.live,0));
 const farmJul=Math.round(BL.reduce((s,b)=>s+b.july,0)/BL.reduce((s,b)=>s+b.live,0));
 const pct=v=>Math.round((v-farmPer)/farmPer*100);
+const KEEP=0.74; // share of mid-July fruitlets expected to reach harvest (historical drop rate), used for the July forecast
 // how much less fruit the given rows carry than the rest of their block, in %
 const rowGap=(b,rows)=>{const tr=b.trees.filter(t=>!t.miss),inn=tr.filter(t=>rows.includes(t.row)),out=tr.filter(t=>!rows.includes(t.row)),av=a=>a.reduce((s,t)=>s+t.f,0)/a.length;return Math.round((1-av(inn)/av(out))*100)};
 const NEUTRAL='#f1eee4'; // lower-case: canvas fillStyle reads back lower-case
@@ -417,6 +418,7 @@ function paint(c,vw,vh,S,TX,TY,layer,opt={}){
  if(layer!=='none')for(const t of trees){const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)continue;
   if(opt.only&&t.b!==opt.only)continue;
   if(layer==='fruit'){if(t.miss)continue;c.fillStyle=ramp(((near?t.f:t.fs)-farmPer)/farmPer)}
+  else if(layer==='july'){if(t.miss)continue;c.fillStyle=ramp(((near?t.july:t.js)-farmJul)/farmJul)}
   else if(layer==='change'){if(t.miss)continue;const d=(near?t.f/t.july:t.fs/t.js)-(farmPer/farmJul);c.fillStyle=ramp(d*1.6)}
   else if(layer==='missing'){if(!t.miss)continue;c.fillStyle='#E36F1E';c.strokeStyle='#fff';c.lineWidth=1.5;c.beginPath();c.arc(x,y,Math.max(rad,4),0,7);c.fill();c.stroke();continue}
   c.globalAlpha=c.fillStyle===NEUTRAL?.5:1;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
@@ -481,12 +483,13 @@ let season='oct';
 $$('#seasonSeg button').forEach(b=>b.onclick=()=>{season=b.dataset.s;$$('#seasonSeg button').forEach(x=>x.classList.toggle('on',x===b));renderOverview()});
 function renderOverview(){
  const TT=BL.reduce((s,b)=>s+tonsOf(b),0),jul=season==='jul';
- const tons=jul?TT*farmJul/farmPer*0.93:TT;
+ const tons=jul?TT*farmJul/farmPer*KEEP:TT;
  $('#ovSub').textContent=jul?'Fruitlet count, 14–15 July':'Pre-harvest count, scanned 1–3 October';
+ $('#ovCap').textContent=jul?'Fruitlets per tree in July, compared with the farm average':'Fruit per tree, compared with the farm average';
  $('#farmSub').textContent=`${totalHa.toFixed(1)} ha · ${BL.length} blocks`;
  $('#kpis').innerHTML=`
  <div class="card kpi"><div class="l">${T('kExp')}</div><div class="v">${Math.round(tons)}<small>t</small></div><div class="s">${Math.round(tons*.92)}–${Math.round(tons*1.08)} t ${T('kRange')}</div></div>
- <div class="card kpi"><div class="l">${jul?'Fruitlets':'Fruit'} per tree</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?'Before June drop':'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span> since July'}</div></div>
+ <div class="card kpi"><div class="l">${jul?'Fruitlets':'Fruit'} per tree</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?'Counted after June drop':'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span> since July'}</div></div>
  <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">${totalHa.toFixed(1)} ha in ${BL.length} blocks</div></div>
  <div class="card kpi"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${(totalMiss/totalTrees*100).toFixed(1)}% of tree spots</div></div>`;
  $('#att').innerHTML=`
@@ -495,7 +498,7 @@ function renderOverview(){
  <button data-a="m"><span class="ic" style="background:#EFECE4;color:var(--mut)">${ICON.tree}</span><span><b>${totalMiss} missing trees</b><span>Replant list is ready</span></span></button>`;
  $$('#att [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='m'){go('map');setLayer('missing');fit()}else{go('block',+a)}});
  $('#ovBlocks').innerHTML=blockTable(true);bindBlockRows('#ovBlocks');
- requestAnimationFrame(()=>{const cv=$('#ovMap'),[c,vw,vh]=sizeC(cv);const S=Math.min((vw-40)/W,(vh-30)/H);paint(c,vw,vh,S,(vw-W*S)/2,(vh-H*S)/2+8,jul?'none':'fruit',{minR:.9})});
+ requestAnimationFrame(()=>{const cv=$('#ovMap'),[c,vw,vh]=sizeC(cv);const S=Math.min((vw-40)/W,(vh-30)/H);paint(c,vw,vh,S,(vw-W*S)/2,(vh-H*S)/2+8,jul?'july':'fruit',{minR:.9})});
 }
 $('#ovMap').onclick=()=>go('map');
 
@@ -555,7 +558,8 @@ function drawRowSection(b){const r=selRow.r,v=b.rowsAvg[r-1],d=Math.round((v-b.p
  $('#rowTitle').textContent=`Row ${r} scan photos`;
  $('#rowStat').innerHTML=`${rt.length} trees · ${v} fruit per tree · <span class="${d<0?'down':'up'}" style="font-weight:600">${sgn(d)}%</span> vs block`;
  const off=(r*5)%TILES.length,sc=v/b.per,tiles=TILES.map((_,i)=>TILES[(i+off)%TILES.length]);
- $('#strip').innerHTML=tiles.map(([id],i)=>{const t=rt[Math.min(rt.length-1,i*3)];return`<button data-tree="${t.id}"><img src="img/t${id}.jpg" alt="Scan photo of tree ${t.id}" loading="lazy"><div style="padding-top:6px" class="row" ><b class="mono" style="font-size:12px">${t.id.slice(-8)}</b><span style="margin-left:auto">${t.miss?'missing':t.f+' fruit'}</span></div></button>`}).join('');
+ const live=rt.filter(t=>!t.miss);
+ $('#strip').innerHTML=tiles.map(([id],i)=>{const t=live[Math.round(i*(live.length-1)/(tiles.length-1))];return`<button data-tree="${t.id}"><img src="img/t${id}.jpg" alt="Scan photo of tree ${t.id}" loading="lazy"><div style="padding-top:6px" class="row" ><b class="mono" style="font-size:12px">${t.id.slice(-8)}</b><span style="margin-left:auto">${t.f} fruit</span></div></button>`}).join('');
  $$('#strip [data-tree]').forEach((x,i)=>x.onclick=()=>{const t=trees.find(z=>z.id===x.dataset.tree);openViewer(t,`img/t${tiles[i][0]}.jpg`)})}
 
 /* ---------- main map ---------- */
@@ -710,7 +714,7 @@ function csvFor(){const bs=rep.blocks.map(n=>BL[n-1]);
 $('#rGo').onclick=()=>{const tpl=TPL.find(x=>x.k===rep.t),name=`${tpl.t}${rep.blocks.length===6?', all blocks':', block'+(rep.blocks.length>1?'s ':' ')+rep.blocks.join(', ')}`;
  RECENT.unshift({n:name,d:'Today',f:rep.f==='xlsx'?'Excel':rep.f.toUpperCase()});
  if(rep.f==='pdf'){toast('Opening print to save as PDF');setTimeout(()=>{try{window.print()}catch(e){}},300)}
- else{(async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvFor()],{type:'text/csv'}));a.download='trsee-'+rep.t+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Report downloaded');return}await dl.save({filename:`trsee-${rep.t}.csv`,data:csvFor()});toast('Report saved')}catch(e){toast('Download cancelled')}})()}
+ else{(async()=>{try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvFor()],{type:'text/csv'}));a.download='trsee-'+rep.t+'.csv';document.body.appendChild(a);a.click();a.remove();toast(rep.f==='xlsx'?'Downloaded as CSV, which opens in Excel':'Report downloaded');return}await dl.save({filename:`trsee-${rep.t}.csv`,data:csvFor()});toast('Report saved')}catch(e){toast('Download cancelled')}})()}
  renderReports()};
 
 /* ---------- settings ---------- */
