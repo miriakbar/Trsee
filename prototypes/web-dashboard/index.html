@@ -11,7 +11,7 @@
 /* VOICE: calm, confident farm office tool. IDEA: the orchard from above; every tree opens.
    COLOUR: Orchard green, Persimmon accent for problems only, Chalk ground, Soil ink.
    TYPE: Inter Tight numbers and titles, Inter UI, Plex Mono tree IDs. LAYOUT: sidebar app, map-first. */
-:root{--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--bg:#F6F4EE;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3}
+:root{--g:#1F5D3A;--g2:#2E7D4F;--g3:#184C2F;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pd:#B4520F;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--mut2:#69716B;--warnTxt:#9A4209;--line:#E6E3DA;--line2:#D8D4C8;--bg:#F6F4EE;--bg2:#FBFAF6;--card:#fff;--err:#B3261E;--blue:#2F6FB0;--hov:#FAF8F3;--shadow-sm:0 1px 2px rgba(31,93,58,.05);--shadow-md:0 4px 20px rgba(31,93,58,.08);--shadow-lg:0 12px 40px rgba(20,32,26,.12);--radius-lg:16px;--radius-md:12px;--sidebar-w:248px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden}
@@ -53,34 +53,59 @@ h1,h2,h3{margin:0}
 .siForm .btn{height:46px;justify-content:center;font-size:15px}
 
 /* shell */
-#shell{display:grid;grid-template-columns:232px 1fr;height:100vh}
-aside.sb{background:#FBFAF6;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px}
-.farm{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;margin:18px 0 16px;width:100%;text-align:left}
+#shell{display:grid;grid-template-columns:var(--sidebar-w) 1fr;height:100vh}
+aside.sb{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px 16px;box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
+.navLabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);padding:18px 10px 6px}
+.farm{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--radius-md);border:1px solid var(--line);background:linear-gradient(180deg,#fff 0,#FBFAF6 100%);margin:20px 0 8px;width:100%;text-align:left;box-shadow:var(--shadow-sm);transition:box-shadow .15s,border-color .15s}
+.farm:hover{border-color:var(--g2);box-shadow:var(--shadow-md)}
 .farm b{display:block;font-size:13px}.farm span{font-size:12px;color:var(--mut)}
-.nav button{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:9px;width:100%;color:#3F4842;font-weight:500}
+.nav button{display:flex;align-items:center;gap:11px;height:40px;padding:0 12px;border-radius:10px;width:100%;color:#3F4842;font-weight:500;position:relative}
 .nav button:hover{background:#F0EEE7}
-.nav button.on{background:var(--leaf);color:var(--g);font-weight:600}
+.nav button.on{background:var(--leaf2);color:var(--g);font-weight:600;box-shadow:inset 3px 0 0 var(--g)}
 .nav svg{width:18px;height:18px;flex:none}
 .nav .badge{margin-left:auto;background:var(--p);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
 .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;width:100%;text-align:left}
 .me:hover{background:#F0EEE7}
 .av{width:32px;height:32px;border-radius:16px;background:var(--leaf);color:var(--g);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
-main{overflow-y:auto;position:relative}
-.page{display:none;padding:28px 32px 48px;max-width:1320px}
+main{overflow-y:auto;position:relative;background:var(--bg)}
+.topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 32px;border-bottom:1px solid var(--line);background:rgba(246,244,238,.92);backdrop-filter:blur(10px)}
+.topbar .crumb{font-size:13px;color:var(--mut);margin:0}
+.topbar .crumb b{color:var(--ink);font-weight:600}
+.topbar .scanLive{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--g);background:var(--leaf2);border:1px solid var(--leaf);padding:6px 12px;border-radius:999px}
+.topbar .scanLive i{width:8px;height:8px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 3px rgba(46,125,79,.25);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+#shell:has(#p-map.on) .topbar{display:none}
+.page{display:none;padding:24px 32px 48px;max-width:1360px;margin:0 auto}
 .page.on{display:block}
-#p-map{padding:0;max-width:none;height:100vh;position:relative;overflow:hidden}
-.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
-.ph h1{font:700 26px/1.15 'Inter Tight';letter-spacing:-.02em}
-.ph .sub{color:var(--mut);margin-top:4px}
+#p-map{padding:0;max-width:none;height:100vh;position:relative;overflow:hidden;margin:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ph h1{font:700 28px/1.12 'Inter Tight';letter-spacing:-.025em}
+.ph .sub{color:var(--mut);margin-top:6px;font-size:15px;max-width:52ch}
+.decisionStrip{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:18px}
+.insight{padding:18px 20px;background:linear-gradient(135deg,var(--g) 0%,#2a6b45 100%);color:#fff;border:0;box-shadow:var(--shadow-md)}
+.insight .l{font-size:13px;opacity:.88;font-weight:500}
+.insight .v{font:800 42px/1 'Inter Tight';letter-spacing:-.03em;margin:10px 0 6px}
+.insight .v small{font-size:20px;font-weight:700;opacity:.85}
+.insight .s{font-size:13px;opacity:.8}
+.insight .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.insight .meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+.quickActs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quickActs button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px;border-radius:var(--radius-md);border:1px solid var(--line);background:#fff;text-align:left;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s}
+.quickActs button:hover{border-color:var(--g2);transform:translateY(-1px)}
+.quickActs b{font-size:14px;font-weight:600}.quickActs span{font-size:12px;color:var(--mut)}
 .crumb{font-size:13px;color:var(--mut);margin-bottom:6px}.crumb button{color:var(--mut)}.crumb button:hover{color:var(--ink)}
 
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.kpi{padding:16px 18px}
-.kpi .l{font-size:13px;color:var(--mut);font-weight:500}
-.kpi .v{font:700 30px/1.1 'Inter Tight';letter-spacing:-.02em;margin:8px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{padding:16px 18px;box-shadow:var(--shadow-sm);border-left:3px solid var(--leaf)}
+.kpi.accent{border-left-color:var(--g)}
+.kpi.warn{border-left-color:var(--p)}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font:700 28px/1.1 'Inter Tight';letter-spacing:-.02em;margin:10px 0 4px}
 .kpi .v small{font-size:15px;color:var(--mut);font-weight:600;margin-left:3px}
 .kpi .s{font-size:13px;color:var(--mut)}
-.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:16px}
+#attCard{border-color:#f0d4bc;box-shadow:0 4px 24px rgba(227,111,30,.08)}
+.panelNote{font-size:13px;color:var(--mut);padding:0 20px 14px;line-height:1.45}
 
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{font-size:12px;font-weight:600;color:var(--mut);text-align:left;padding:12px 20px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -210,7 +235,7 @@ main{overflow-y:auto;position:relative}
 .stepn{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;opacity:0;transition:all .25s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:1180px){#shell{grid-template-columns:68px 1fr}aside.sb .t,.farm div,.me div,.nav .badge{display:none}.farm,.me{justify-content:center;padding:8px}.nav button{justify-content:center}.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}}
+@media(max-width:1180px){#shell{grid-template-columns:68px 1fr}:root{--sidebar-w:68px}aside.sb .t,.farm div,.me div,.nav .badge,.navLabel{display:none}.farm,.me{justify-content:center;padding:8px}.nav button{justify-content:center}.decisionStrip,.quickActs{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.topbar{padding:12px 16px}.scanLive{display:none!important}}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:fixed;left:0;top:0;box-shadow:none}}
 </style>
 </head>
@@ -234,23 +259,27 @@ main{overflow-y:auto;position:relative}
  <aside class="sb">
   <div class="logo" style="padding:0 6px"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg><span class="t" style="font-size:21px">trsee</span></div>
   <button class="farm" id="farmBtn"><canvas class="thumbC" id="farmTh" width="80" height="80" style="width:32px;height:32px"></canvas><div><b>Quba Orchard</b><span id="farmSub"></span></div></button>
+  <div class="navLabel t">Farm</div>
   <nav class="nav" id="nav">
    <button data-p="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t" data-t="nOverview">Overview</span></button>
    <button data-p="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span class="t" data-t="nMap">Map</span></button>
    <button data-p="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="t" data-t="nBlocks">Blocks</span><span class="badge" aria-label="2 blocks need a look" title="2 blocks need a look">2</span></button>
    <button data-p="scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
+   <div class="navLabel t">Share</div>
    <button data-p="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="t" data-t="nReports">Reports</span></button>
   </nav>
   <button class="me" data-p="settings" id="meBtn"><span class="av">MA</span><div><b style="font-size:13px;display:block" data-t="nSettings">Settings</b><span style="font-size:12px;color:var(--mut)" data-t="setSub">Farm, team, units</span></div></button>
  </aside>
 
  <main id="main">
+  <header class="topbar" id="topbar"><div class="crumb" id="topCrumb"><b>Quba Orchard</b> · <span id="topPage">Overview</span></div><div class="row" style="gap:10px"><span class="scanLive" id="scanLive"><i></i>Block 1 scan uploading</span><button class="btn sec" style="height:34px" data-go="map">Open map</button></div></header>
   <!-- overview -->
   <section class="page" id="p-overview">
    <div class="ph"><div><h1 data-t="hOverview">Overview</h1><div class="sub" id="ovSub"></div></div><div class="row"><div class="seg" id="seasonSeg"><button data-s="jul">14 Jul</button><button class="on" data-s="oct">3 Oct</button></div><button class="btn sec" data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export</button></div></div>
+   <div class="decisionStrip" id="decisionStrip"></div>
    <div class="kpis" id="kpis"></div>
    <div class="grid2">
-    <div class="card" style="overflow:hidden"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="openMap">Open map</button></div><div class="mut" style="font-size:13px;padding:2px 20px 12px">Fruit per tree, compared with the farm average</div><canvas id="ovMap" style="width:100%;height:360px;display:block;cursor:pointer"></canvas></div>
+    <div class="card" style="overflow:hidden;box-shadow:var(--shadow-md)"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="openMap">Open map</button></div><div class="panelNote">Yield heatmap at farm zoom — compare blocks before you drill into rows.</div><canvas id="ovMap" style="width:100%;height:380px;display:block;cursor:pointer;background:var(--bg)"></canvas></div>
     <div class="card" id="attCard"><div class="ch" style="padding-bottom:12px"><h3 data-t="needs">Needs a look</h3><span class="chip warn">3</span></div><div class="att" id="att"></div></div>
    </div>
    <div class="card"><div class="ch" style="padding-bottom:6px"><h3>Blocks</h3><button class="link" data-go="blocks">All blocks</button></div><table class="tbl" id="ovBlocks"></table></div>
@@ -462,8 +491,10 @@ function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e)
 
 /* ---------- navigation ---------- */
 let page='overview',curBlock=3;
+const PAGE_LABEL={overview:'hOverview',map:'nMap',blocks:'hBlocks',block:'hBlocks',scans:'hScans',reports:'hReports',settings:'hSettings'};
 function go(p,arg){page=p;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
  $$('#nav [data-p]').forEach(b=>{const on=b.dataset.p===(p==='block'?'blocks':p);b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#meBtn').classList.toggle('on',p==='settings');
+ const tb=$('#topPage');if(tb)tb.textContent=T(PAGE_LABEL[p]||'hOverview');
  $('#main').scrollTop=0;
  if(p==='overview')renderOverview();
  if(p==='map'){sizeMap();if(!fitted)fit()}
@@ -484,11 +515,18 @@ function renderOverview(){
  const tons=jul?TT*farmJul/farmPer*0.93:TT;
  $('#ovSub').textContent=jul?'Fruitlet count, 14–15 July':'Pre-harvest count, scanned 1–3 October';
  $('#farmSub').textContent=`${totalHa.toFixed(1)} ha · ${BL.length} blocks`;
+ $('#decisionStrip').innerHTML=`
+ <div class="card insight"><div class="l">${T('kExp')}</div><div class="v">${Math.round(tons)}<small>t</small></div><div class="s">${Math.round(tons*.92)}–${Math.round(tons*1.08)} t ${T('kRange')} · ${season==='oct'?'pre-harvest scan':'fruitlet count'}</div>
+  <div class="meta"><span>${totalHa.toFixed(1)} ha</span><span>${BL.length} blocks</span><span>${jul?farmJul:farmPer} fruit/tree</span></div></div>
+ <div class="quickActs">
+  <button type="button" data-qa="map"><b>Inspect the map</b><span>Tap any tree for photos and counts</span></button>
+  <button type="button" data-qa="alerts"><b>3 alerts</b><span>Weak rows and replant list</span></button>
+  <button type="button" data-qa="reports"><b>Share a report</b><span>PDF or Excel for buyers</span></button></div>`;
+ $$('#decisionStrip [data-qa]').forEach(b=>b.onclick=()=>{const q=b.dataset.qa;if(q==='map')go('map');else if(q==='reports')go('reports');else $('#attCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
  $('#kpis').innerHTML=`
- <div class="card kpi"><div class="l">${T('kExp')}</div><div class="v">${Math.round(tons)}<small>t</small></div><div class="s">${Math.round(tons*.92)}–${Math.round(tons*1.08)} t ${T('kRange')}</div></div>
- <div class="card kpi"><div class="l">${jul?'Fruitlets':'Fruit'} per tree</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?'Before June drop':'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span> since July'}</div></div>
- <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">${totalHa.toFixed(1)} ha in ${BL.length} blocks</div></div>
- <div class="card kpi"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${(totalMiss/totalTrees*100).toFixed(1)}% of tree spots</div></div>`;
+ <div class="card kpi accent"><div class="l">${jul?'Fruitlets':'Fruit'} per tree</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?'Before June drop':'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span> since July'}</div></div>
+ <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">Counted across ${BL.length} blocks</div></div>
+ <div class="card kpi warn"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${(totalMiss/totalTrees*100).toFixed(1)}% of tree spots · replant ready</div></div>`;
  $('#att').innerHTML=`
  <button data-a="4"><span class="ic">${ICON.warn}</span><span><b>Block 4, rows 18–24</b><span>${rowGap(BL[3],BL[3].weak)}% less fruit than the rest of the block</span></span></button>
  <button data-a="3"><span class="ic">${ICON.warn}</span><span><b>Block 3, rows 4 and 17</b><span>${rowGap(BL[2],BL[2].weak)}% less fruit than the rest of the block</span></span></button>
@@ -729,7 +767,7 @@ $('#siForm').onsubmit=e=>{e.preventDefault();const b=$('#siGo');b.innerHTML=`<sp
 
 /* ---------- tour ---------- */
 const steps=[
- {el:'#kpis',t:'t1',p:'p1',pre:()=>go('overview')},
+ {el:'#decisionStrip',t:'t1',p:'p1',pre:()=>go('overview')},
  {el:'#attCard',t:'t2',p:'p2',pre:()=>go('overview')},
  {el:'#mapc',t:'t3',p:'p3',pre:()=>{go('map');closeTree();setLayer('fruit');fit()},inset:true},
  {el:'#tp',t:'t4',p:'p4',pre:()=>{go('map');setLayer('fruit');const t=BL[2].trees.find(x=>x.row===4&&x.k===12);openTree(t);focusTree(t)},wait:420},
