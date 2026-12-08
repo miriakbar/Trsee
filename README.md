@@ -27,8 +27,8 @@ Both prototypes are single HTML files with no build step. They load fonts from G
 
 - Farm, blocks, numbers and people are sample data.
 - Tree photos are real detection frames from the Trsee pilot (partnership one-pager).
-- The web dashboard loads **real satellite imagery** (Esri World Imagery near Quba, AZ) when you are online, with a procedural backdrop if tiles are blocked. Run `prototypes/web-dashboard/scripts/fetch-satellite-quba.sh` once to save `img/satellite-quba.jpg` for offline demos.
-- The phone app map is still drawn in code.
+- Maps load **Esri World Imagery** georeferenced to the **pilot orchard site** (~41.361°N, 48.512°E from design mockups), not a random tile center.
+- **Field boundaries** come from **OpenStreetMap** orchard/farmland polygons in that bbox when your browser can reach Overpass; otherwise `prototypes/shared/quba-orchard-fields.geojson`. Refresh OSM outlines: `prototypes/web-dashboard/scripts/fetch-osm-fields.sh` (needs network). Offline imagery: `scripts/fetch-satellite-quba.sh` → `img/satellite-quba.jpg`.
 
 ## Brand at a glance (v0.1, draft)
 

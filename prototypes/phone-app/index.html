@@ -210,6 +210,7 @@ nav.tabs svg{width:24px;height:24px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div></div>
 
+<script src="../shared/field-georef.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -257,11 +258,9 @@ const ramp=d=>d< -.15?'#E36F1E':d< -.05?'#F4B27E':d<=.05?NEUTRAL:d<=.15?'#9FD3A8
 /* ---------- satellite imagery (Esri / bundled / procedural) ---------- */
 const PX=4,M=120,TL=M*PX,sat=document.createElement('canvas'),field=document.createElement('canvas');
 sat.width=(W+2*M)*PX;sat.height=(H+2*M)*PX;field.width=field.height=TL;
-const SAT_CENTER={lat:41.362,lon:48.514},ESRI_TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const ESRI_TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const SAT_BUNDLED=['img/satellite-quba.jpg','../web-dashboard/img/satellite-quba.jpg'];
-let satImagery='procedural';const satRng=rng(7);
-function lon2tile(lon,z){return Math.floor((lon+180)/360*2**z)}
-function lat2tile(lat,z){const r=lat*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z)}
+let satImagery='procedural',fieldSource='bundled';const satRng=rng(7);
 function loadSatImage(url){return new Promise((ok,no)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=url})}
 function paintFieldPattern(fctx,r=()=>0){fctx.fillStyle='#8B8A64';fctx.fillRect(0,0,TL,TL);
  for(let n=0;n<400;n++){const x=r()*TL,y=r()*TL,s=20+r()*140,q=s*(.5+r()),a=r()*3;fctx.fillStyle=`rgba(${90+r()*60|0},${95+r()*50|0},${55+r()*30|0},.10)`;
@@ -273,22 +272,26 @@ function drawSatTracks(c,r=()=>0){c.save();c.translate(M*PX,M*PX);
 function drawSatBlocksProcedural(c){c.save();c.translate(M*PX,M*PX);
  BL.forEach(b=>{c.fillStyle='#6E7550';c.fillRect(b.x*PX,b.y*PX,(b.w+2)*PX,(b.len+6)*PX);
   for(let i=0;i<b.rows;i++){c.fillStyle='rgba(150,135,95,.55)';c.fillRect((b.x+3+i*RS+1.4)*PX,(b.y+1)*PX,1.4*PX,(b.len+4)*PX)}});c.restore()}
-function drawSatBlockGuides(c){c.save();c.translate(M*PX,M*PX);c.lineWidth=2*PX;
- BL.forEach(b=>{c.strokeStyle='rgba(255,255,255,.42)';c.strokeRect(b.x*PX+.5,b.y*PX+.5,(b.w+2)*PX-1,(b.len+6)*PX-1)});c.restore()}
+function drawSatFieldOutlines(c){c.save();c.translate(M*PX,M*PX);TrseeFields.drawFieldPolygons(c,BL,0,0,PX,{stroke:'rgba(255,255,255,.55)',lineWidth:2*PX});c.restore()}
 function buildProceduralSatCanvas(){const c=sat.getContext('2d');c.fillStyle=c.createPattern(field,'repeat');c.fillRect(0,0,sat.width,sat.height);
  drawSatTracks(c,satRng);drawSatBlocksProcedural(c);
  const id=c.getImageData(0,0,sat.width,sat.height),d=id.data;for(let i=0;i<d.length;i+=4){const n=(satRng()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}c.putImageData(id,0,0)}
-async function stitchEsriSatCanvas(){const z=16,tw=256,cols=Math.ceil(sat.width/tw),rows=Math.ceil(sat.height/tw);
- const cx=lon2tile(SAT_CENTER.lon,z),cy=lat2tile(SAT_CENTER.lat,z),x0=cx-Math.floor(cols/2),y0=cy-Math.floor(rows/2);
- const tmp=document.createElement('canvas');tmp.width=cols*tw;tmp.height=rows*tw;const tc=tmp.getContext('2d');
+async function stitchEsriSatCanvas(){const z=17,tw=256,world=tw*2**17;
+ const sw=TrseeFields.metersToLonLat(-M,-M),ne=TrseeFields.metersToLonLat(W+M,H+M);
+ const toPx=(lon,lat)=>{const x=(lon+180)/360*world;const r=lat*Math.PI/180;const y=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*world;return {x,y}};
+ const pW=toPx(sw.lon,ne.lat),pE=toPx(ne.lon,sw.lat);
+ const x0=Math.floor(pW.x/tw),x1=Math.floor(pE.x/tw),y0=Math.floor(pW.y/tw),y1=Math.floor(pE.y/tw);
+ const cols=x1-x0+1,rows=y1-y0+1;const tmp=document.createElement('canvas');tmp.width=cols*tw;tmp.height=rows*tw;const tc=tmp.getContext('2d');
  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
-  const im=await loadSatImage(ESRI_TILE.replace('{z}',z).replace('{y}',y0+row).replace('{x}',x0+col));
+  const im=await loadSatImage(ESRI_TILE.replace('{z}',17).replace('{y}',y0+row).replace('{x}',x0+col));
   tc.drawImage(im,col*tw,row*tw)}
- const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,0,0,tmp.width,tmp.height,0,0,sat.width,sat.height);
- drawSatTracks(c,satRng);drawSatBlockGuides(c)}
+ const sx=pW.x-x0*tw,sy=pW.y-y0*tw,swPx=pE.x-pW.x,shPx=pE.y-pW.y;
+ const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,sx,sy,swPx,shPx,0,0,sat.width,sat.height);
+ drawSatTracks(c,satRng);drawSatFieldOutlines(c)}
 function refreshSatelliteSurfaces(){if(tab==='map')draw();if(tab==='home')renderHome()}
 async function initSatelliteImagery(){buildProceduralSatCanvas();refreshSatelliteSurfaces();
- for(const p of SAT_BUNDLED){try{const im=await loadSatImage(p);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatTracks(c,satRng);drawSatBlockGuides(c);satImagery='bundled';refreshSatelliteSurfaces();return}catch(_){}}
+ try{const r=await TrseeFields.loadFieldPolygons(BL,trees);fieldSource=r.source}catch(e){console.warn('Field polygons unavailable',e)}
+ for(const p of SAT_BUNDLED){try{const im=await loadSatImage(p);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);drawSatTracks(c,satRng);drawSatFieldOutlines(c);satImagery='bundled';refreshSatelliteSurfaces();return}catch(_){}}
  try{await stitchEsriSatCanvas();satImagery='esri'}catch(e){console.warn('Satellite imagery unavailable',e)}
  refreshSatelliteSurfaces()}
 buildProceduralSatCanvas();
@@ -395,6 +398,7 @@ function fit(){S=Math.min(vw/(W+10),(vh-160)/(H+10));TX=(vw-W*S)/2;TY=60+(vh-160
 function focus(b){S=Math.min(vw/(b.w+30),(vh-200)/(b.len+30));TX=vw/2-(b.x+b.w/2)*S;TY=(vh-60)/2-(b.y+b.len/2)*S;fitted=true;draw()}
 function draw(){if(!vw)return;cx.setTransform(dpr,0,0,dpr,0,0);const pat=cx.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([S/PX,0,0,S/PX,TX-M*S,TY-M*S]));cx.fillStyle=pat;cx.fillRect(0,0,vw,vh);cx.fillStyle='#C9BB96';cx.fillRect(0,TY+124*S,vw,6*S);cx.fillRect(0,TY+240*S,vw,7*S);cx.fillRect(TX+128*S,0,7*S,vh);
  cx.imageSmoothingQuality='high';cx.drawImage(sat,TX-M*S,TY-M*S,(W+2*M)*S,(H+2*M)*S);
+ TrseeFields.drawFieldPolygons(cx,BL,TX,TY,S,{stroke:'rgba(255,255,255,.75)',lineWidth:Math.max(1.2,2*S/PX)});
  const rad=Math.max(1.3,Math.min(SP*S*.3,7)),near=SP*S>=5;
  if(layer!=='none'){trees.forEach(t=>{const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)return;
   if(layer==='fruit'){if(t.miss)return;cx.fillStyle=ramp(((near?t.f:t.fs)-farmPer)/farmPer);cx.globalAlpha=cx.fillStyle===NEUTRAL?.5:1;cx.beginPath();cx.arc(x,y,rad,0,7);cx.fill();cx.globalAlpha=1}
