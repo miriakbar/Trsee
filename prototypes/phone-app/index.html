@@ -395,7 +395,7 @@ $('#otpBack').onclick=()=>{otpT.forEach(clearTimeout);otpT=[];show('signin')};
 /* ---------- home ---------- */
 function renderHome(){
  const tons=totalTons();
- $('#hTons').textContent=tons;$('#latestSub').textContent=`${T('d3oct')} · ${fmt(BL[2].count)} ${T('treesW')} · Elvin M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} ${T('tU')} · ${BL.reduce((s,b)=>s+b.ha,0).toFixed(1)} ${T('haU')} · ${T('nbl')}`;
+ $('#hTons').textContent=tons;$('#latestSub').textContent=`${T('d3oct')} · ${fmt(BL[2].count)} ${T('treesW')} · Elvin M.`;$('#hRange').textContent=`${Math.round(tons*.92)}–${Math.round(tons*1.08)} ${T('tU')} · ${fmt(BL.reduce((s,b)=>s+b.ha,0),1)} ${T('haU')} · ${T('nbl')}`;
  $('#hBar').innerHTML=BL.map(b=>`<i style="flex:${tonsOf(b)};background:${ramp(pct(b.per)/100)}" title="${T('block')} ${b.n}"></i>`).join('');
  $('#hBarL').innerHTML=BL.map(b=>`<span style="flex:${tonsOf(b)}">${b.n}</span>`).join('');
  const b4=BL[3],b3=BL[2];
@@ -408,7 +408,7 @@ function renderHome(){
  $$('[data-blk]').forEach(e=>e.onclick=()=>openBlock(+e.dataset.blk));$('#latest').onclick=()=>openBlock(3);
  BL.forEach(b=>$$(`canvas[data-th="${b.n}"]`).forEach(cv=>thumb(cv,b)));
 }
-const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">${T('block')} ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${b.ha} ${T('haU')}</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
+const blockRow=b=>{const p=pct(b.per);return`<button data-blk="${b.n}"><canvas class="thumb" width="128" height="128" data-th="${b.n}"></canvas><span style="flex:1"><b style="font-weight:600">${T('block')} ${b.n}</b><br><span class="mut" style="font-size:13px">${b.v} · ${fmt(b.ha,1)} ${T('haU')}</span></span><span style="text-align:right"><b style="font:700 17px 'Inter Tight'">${b.per}</b><br><span style="font-size:12px;font-weight:600;color:${p<=-5?'#B4520F':p>=5?'#2E7D4F':'#5D6660'}">${p>0?'+':''}${p}%</span></span></button>`};
 function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
  b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1.5,(t.y-b.y)*ky-1.5,3,3)})}
 
@@ -422,7 +422,7 @@ function openBlock(n){const b=BL[n-1],p=pct(b.per);
  <button id="bBack" aria-label="Back" style="position:absolute;top:16px;left:14px;width:44px;height:44px;border-radius:22px;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.2)">←</button>
  <button id="bMap" style="position:absolute;top:16px;right:14px;height:40px;padding:0 14px;border-radius:20px;background:#fff;font-weight:600;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)">${T('openMap')}</button></div>
  <div style="overflow-y:auto;flex:1;padding-bottom:30px">
- <div style="padding:18px 20px 6px"><h1 class="h1">${T('block')} ${b.n}</h1><div class="mut">${b.v} · ${b.ha} ${T('haU')} · ${b.rows} ${T('rows')}</div></div>
+ <div style="padding:18px 20px 6px"><h1 class="h1">${T('block')} ${b.n}</h1><div class="mut">${b.v} · ${fmt(b.ha,1)} ${T('haU')} · ${b.rows} ${T('rows')}</div></div>
  <div class="kv" style="margin:12px 16px"><div><b>${tonsOf(b)} ${T('tU')}</b><span>${T('expected')}</span></div><div><b>${b.per}</b><span>${T('fpt')} <span style="color:${p<0?'#B4520F':'#2E7D4F'};font-weight:600">${p>0?'+':''}${p}%</span></span></div><div><b>${fmt(b.live)}</b><span>${T('trees')}</span></div></div>
  <div class="card"><div class="row" style="justify-content:space-between"><b style="font-weight:600">${T('byRow')}</b><span class="mut" style="font-size:12px">${T('avg',{n:avg})}</span></div>
  <div class="bars" style="margin-top:10px" role="list">${rows.map((v,i)=>`<div class="r ${v<avg*.85?'low':''}" role="listitem" aria-label="${T('rowN',{r:i+1})}: ${v}${v<avg*.85?', '+T('low'):''}"><span>${i+1}</span><span style="flex:1"><i style="width:${v/mx*100}%"></i></span><b>${v}${v<avg*.85?' <small style="color:var(--warnTxt);font-weight:700">'+T('low')+'</small>':''}</b></div>`).join('')}</div></div>
