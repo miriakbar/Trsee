@@ -44,7 +44,7 @@ async function captureWeb(browser) {
 
   await page.click('#orchardAiToggle');
   await sleep(400);
-  await shot(page, 'web-03-orchard-ai-open.png');
+  await shot(page, 'web-03-field-chat-open.png');
   await page.click('#orchardAiMin');
   await sleep(300);
 

@@ -111,7 +111,11 @@ nav.tabs svg{width:24px;height:24px}
 #tip h3{margin:0 0 6px;font:700 19px 'Inter Tight'}
 #tip p{margin:0 0 14px;color:var(--mut);font-size:14px}
 .dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:3px;background:#D8D4C8}.dots i.on{background:var(--g);width:18px}
-.skel .card,.skel .list button{position:relative;overflow:hidden}.skel .card>*{visibility:hidden}.skel .card{background:linear-gradient(90deg,#ECE9E1 0,#F6F4EE 50%,#ECE9E1 100%);background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.skelPulse .harvestCard,.skelPulse .card.list{position:relative;overflow:hidden;background:linear-gradient(90deg,#ECE9E1 0,#F6F4EE 50%,#ECE9E1 100%);background-size:200% 100%;animation:sh 1s linear infinite;min-height:88px}@keyframes sh{to{background-position:-200% 0}}
+.gpsDot{position:absolute;width:14px;height:14px;border-radius:7px;background:#2F6FB0;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);z-index:2}
+.gpsTrail{position:absolute;inset:0;pointer-events:none}
+.scanStatus{font:700 22px/1.2 'Inter Tight';letter-spacing:-.02em}
+.scanMeta{font-size:14px;color:var(--mut);margin-top:6px}
 .spin{width:18px;height:18px;border-radius:9px;border:2.5px solid rgba(31,93,58,.25);border-top-color:#1F5D3A;animation:rot .8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:8px}@keyframes rot{to{transform:rotate(360deg)}}
 .lang{position:absolute;top:18px;right:20px;display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}.lang button{height:36px;min-width:44px;padding:0 10px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}.lang button.on{background:#fff;color:var(--g)}
 .stepn{font-size:12px;color:var(--mut);font-weight:600;margin-bottom:4px}
@@ -158,6 +162,8 @@ nav.tabs svg{width:24px;height:24px}
   <div class="card list" id="alerts" style="padding:6px 18px"></div>
   <div class="sec" data-t="blocks">Blocks</div>
   <div class="card list" id="homeBlocks" style="padding:6px 18px"></div>
+  <div class="sec" data-t="roadmap">Roadmap</div>
+  <div class="card"><b style="font-weight:600;font-size:15px" data-t="futureYield">Yield prediction</b><p class="mut" style="font-size:13px;margin:8px 0 14px" data-t="futureNote">Planned for the MVP — this prototype focuses on scan + map only.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" data-t="futureYield">Yield prediction</span><span class="chip" data-t="futureHealth">Crop health monitoring</span></div></div>
  </div>
 
  <div class="view" id="v-map">
@@ -316,7 +322,7 @@ const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nöm
  next:'Növbəti',skip:'Keç',got:'Aydındır',of:'{i} / {n}',
  t1:'Məhsulunuz bir baxışda',p1:'Hər skan bütün təsərrüfat üçün gözlənilən tonu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Xəritədə görmək üçün birinə toxunun.',
  t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni göstərir. Yaxınlaşdırın və ağaca toxunaraq fotosunu görün.',t4:'Ağaca toxunun',p4:'Hər nöqtə bir ağacdır. Turdan sonra istənilən nöqtəyə toxunaraq fotosunu və saylarını açın.',
- t5:'Skan iki toxunuşdur',p5:'Sürücü bir dəfə Başlat, bir dəfə Bitir basır. Trsee bloku tapır və cərgələri özü sayır.',
+ t5:'Skan iki toxunuşdur',p5:'Sürücü bir dəfə Başlat, bir dəfə Bitir basır. Trsee bloku tapır və cərgələri özü sayır.',recording:'Qeydə alınır',gpsLive:'Canlı GPS',gpsHint:'Xəritədə mövqeyiniz görünür — kamera yayımlaması yoxdur.',scanSimple:'Skan gedir. Maşını dayandıranda Bitir basın.',futureYield:'Məhsul proqnozu',futureHealth:'Bitki sağlamlığı',futureNote:'MVP-də planlaşdırılıb — bu prototipdə yalnız skan və xəritə.',roadmap:'Yol xəritəsi',
  tU:'t',haU:'ha',mU:'m',gU:'q',rowN:'Cərgə {r}',d3oct:'3 okt',d14jul:'14 iyl',d22mar:'22 mar',bFoot:'Ağac başına görünən meyvə. Təsərrüfat ortalaması {n}.',
  openMap:'Xəritədə aç',expected:'gözlənilir',fpt:'meyvə / ağac',byRow:'Cərgələr üzrə ağac başına meyvə',avg:'orta {n}',low:'az',rowPhotos:'Cərgə {r} fotoları',treeN:'Ağac {n}',fruitN:'{n} meyvə',
  show:'Göstər ›',pdf:'Blok hesabatı (PDF)',share:'Paylaş ›',scans:'Skanlar',s1:'3 okt · yığımdan əvvəl',s2:'14 iyl · meyvəciklər',s3:'22 mar · yalnız ağaclar',fptL:'Ağac başına meyvə',
@@ -336,7 +342,7 @@ const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nöm
  next:'Далее',skip:'Пропустить',got:'Понятно',of:'Шаг {i} из {n}',
  t1:'Урожай с одного взгляда',p1:'Каждый скан обновляет ожидаемые тонны по всему хозяйству.',t2:'Что требует внимания',p2:'Слабые ряды и пропавшие деревья находятся автоматически. Нажмите на пункт, чтобы увидеть его на карте.',
  t3:'Каждое дерево на карте',p3:'Цвет показывает число плодов на дереве. Приблизьте и нажмите на дерево, чтобы увидеть фото.',t4:'Нажмите на дерево',p4:'Каждая точка — одно дерево. После тура нажмите на любую, чтобы открыть фото и подсчёт.',
- t5:'Скан в два нажатия',p5:'Водитель нажимает «Начать» один раз и «Закончить» один раз. Trsee сам находит блок и считает ряды.',
+ t5:'Скан в два нажатия',p5:'Водитель нажимает «Начать» один раз и «Закончить» один раз. Trsee сам находит блок и считает ряды.',recording:'Идёт запись',gpsLive:'GPS в реальном времени',gpsHint:'Ваше место на карте хозяйства — камера в приложении не транслируется.',scanSimple:'Идёт скан. Нажмите «Закончить», когда завершите ряд или блок.',futureYield:'Прогноз урожая',futureHealth:'Здоровье растений',futureNote:'Запланировано в MVP — этот прототип показывает только скан и карту.',roadmap:'План развития',
  tU:'т',haU:'га',mU:'м',gU:'г',rowN:'Ряд {r}',d3oct:'3 окт',d14jul:'14 июл',d22mar:'22 мар',bFoot:'Видимые плоды на дерево. Среднее по хозяйству {n}.',
  openMap:'На карте',expected:'ожидается',fpt:'плодов / дерево',byRow:'Плодов на дерево по рядам',avg:'сред. {n}',low:'мало',rowPhotos:'Фото ряда {r}',treeN:'Дерево {n}',fruitN:'{n} плодов',
  show:'Показать ›',pdf:'Отчёт по блоку (PDF)',share:'Отправить ›',scans:'Сканы',s1:'3 окт · перед уборкой',s2:'14 июл · завязь',s3:'22 мар · только деревья',fptL:'Плодов на дерево',
@@ -357,7 +363,7 @@ const I18N={az:{tag:'Hər ağacı tanı, hər meyvəni say.',phone:'Telefon nöm
  next:'Next',skip:'Skip',got:'Got it',of:'Step {i} of {n}',
  t1:'Your harvest, at a glance',p1:'Every scan updates the expected tonnes for the whole farm.',t2:'What needs a look',p2:'Weak rows and missing trees, found for you. Tap one to see it on the map.',
  t3:'Every tree on the map',p3:'Colour shows fruit per tree. Zoom in and tap any tree to see its photo.',t4:'Tap a tree',p4:'Each dot is one tree. After the tour, tap any dot to open its photo and counts.',
- t5:'Scanning is two taps',p5:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.',
+ t5:'Scanning is two taps',p5:'The driver presses Start once and End once. Trsee finds the block and counts rows on its own.',recording:'Recording',gpsLive:'Live GPS',gpsHint:'Your position on the farm map — no live camera feed in the app.',scanSimple:'Scan in progress. Press End when you finish the row or block.',futureYield:'Yield prediction',futureHealth:'Crop health monitoring',futureNote:'Planned for the MVP — this prototype focuses on scan + map only.',roadmap:'Roadmap',
  tU:'t',haU:'ha',mU:'m',gU:'g',rowN:'Row {r}',d3oct:'3 Oct',d14jul:'14 Jul',d22mar:'22 Mar',bFoot:'Fruit per tree, visible fruit. Farm average {n}.',
  openMap:'Open on map',expected:'expected',fpt:'fruit / tree',byRow:'Fruit per tree by row',avg:'avg {n}',low:'low',rowPhotos:'Row {r} photos',treeN:'Tree {n}',fruitN:'{n} fruit',
  show:'Show ›',pdf:'Block report (PDF)',share:'Share ›',scans:'Scans',s1:'3 Oct · before harvest',s2:'14 Jul · fruitlets',s3:'22 Mar · trees only',fptL:'Fruit per tree',
@@ -377,12 +383,12 @@ $$('.lang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 /* ---------- navigation ---------- */
 const show=id=>{$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id||(id==='blk'&&s.id==='main')))};
 let tab='home';
-function go(t){tab=t;$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='map'){sizeMap();if(!fitted)fit()}if(t==='scan')renderScan()}
+function go(t){tab=t;$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));if(t==='home')renderHome();if(t==='map'){sizeMap();if(!fitted)fit()}if(t==='scan')renderScan()}
 $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
 /* sign in */
 let otpT=[];
-$('#toOtp').onclick=()=>{show('otp');$('#otpMsg').innerHTML=`<span>${T('otpFill')}</span>`;const sp=$$('.otp span');sp.forEach(s=>{s.textContent='';s.style.borderColor=''});const later=(f,ms)=>otpT.push(setTimeout(f,ms));[4,7,1,9].forEach((d,i)=>later(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));later(()=>{$('#otpMsg').innerHTML=`<span class="spin"></span>${T('otpCheck')}`},1500);later(()=>{$('#v-home').classList.add('skel');setTimeout(()=>$('#v-home').classList.remove('skel'),650);show('main');go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,400)},2300)};
+$('#toOtp').onclick=()=>{show('otp');$('#otpMsg').innerHTML=`<span>${T('otpFill')}</span>`;const sp=$$('.otp span');sp.forEach(s=>{s.textContent='';s.style.borderColor=''});const later=(f,ms)=>otpT.push(setTimeout(f,ms));[4,7,1,9].forEach((d,i)=>later(()=>{sp[i].textContent=d;sp[i].style.borderColor='#1F5D3A'},500+i*280));later(()=>{$('#otpMsg').innerHTML=`<span class="spin"></span>${T('otpCheck')}`},1500);later(()=>{show('main');renderHome();go('home');let seen=false;try{seen=localStorage.getItem('trsee-tour')==='1'}catch(e){}if(!seen)setTimeout(startTour,400)},2300)};
 $('#otpBack').onclick=()=>{otpT.forEach(clearTimeout);otpT=[];show('signin')};
 
 /* ---------- home ---------- */
@@ -496,16 +502,15 @@ $('#langRow').onclick=()=>setLang({az:'ru',ru:'en',en:'az'}[lang]);
 $('#signOut').onclick=()=>{closeSheets();show('signin')};
 
 /* ---------- scan (driver) ---------- */
-let scanState='ready',sec=0,cnt=0,timer=null,rowNow=1;
+let scanState='ready',sec=0,cnt=0,timer=null,rowNow=1,gpsX=40,gpsY=40,gpsTrail=[];
 function renderScan(){const v=$('#v-scan');clearInterval(timer);
  if(scanState==='ready')v.innerHTML=`<div class="top"><h1 class="h1">${T('scan')}</h1><span class="chip"><span class="dot" style="background:#2E7D4F;width:8px;height:8px"></span>TR-A01</span></div>
-  <div class="card" style="padding:0;overflow:hidden"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div style="padding:14px 18px"><div class="mut" style="font-size:12px;font-weight:600">${T('youAt')}</div><div style="font:700 20px 'Inter Tight'">${T('block')} 3 · Golden Delicious</div></div></div>
+  <div class="card" style="padding:0;overflow:hidden;position:relative"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div class="gpsDot" id="gpsDot" style="left:12%;top:22%"></div><div style="padding:14px 18px"><div class="mut" style="font-size:12px;font-weight:600">${T('gpsLive')}</div><div style="font:700 20px 'Inter Tight'">${T('block')} 3 · Golden Delicious</div><div class="mut" style="font-size:13px;margin-top:4px">${T('gpsHint')}</div></div></div>
   <div class="card" style="padding:4px 18px"><div class="check"><span class="ok">${ck}</span><span style="flex:1">${T('cam')}</span><span class="mut">${T('ready')}</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">GPS</span><span class="mut">±1.2 ${T('mU')}</span></div><div class="check"><span class="ok">${ck}</span><span style="flex:1">${T('store')}</span><span class="mut">${T('left')}</span></div></div>
   <div class="dock"><button class="btn" id="sStart"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2l11 6-11 6z" fill="#fff"/></svg>${T('start')}</button><div class="mut" style="text-align:center;font-size:13px;margin-top:10px">${T('drive')}</div></div>`;
- if(scanState==='run')v.innerHTML=`<div class="top"><div class="row" style="gap:8px;font-weight:700;color:var(--err)"><span class="pulse"></span>${T('scanning')}</div><span class="mono" style="font-weight:600;font-size:17px" id="sT">00:00:00</span></div>
-  <div style="padding:8px 20px 0"><div class="big" style="font-size:76px" id="sC">0</div><div class="mut" style="font-size:16px">${T('counted')}</div></div>
-  <div class="card" style="padding:0;overflow:hidden;margin-top:18px"><div class="row" style="justify-content:space-between;padding:14px 18px 10px"><b style="font-weight:600">${T('block')} 3</b><span class="mut" id="sR">${T('rowOf',{r:rowNow})}</span></div><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas></div>
-  <div class="kv" style="margin:0 16px 14px"><div><b>4.2</b><span>${T('kmh')}</span></div><div><b>OK</b><span>${T('camera')}</span></div><div><b>±1.2</b><span>${T('mU')} GPS</span></div></div>
+ if(scanState==='run')v.innerHTML=`<div class="top"><div class="row" style="gap:8px;font-weight:700;color:var(--err)"><span class="pulse"></span>${T('recording')}</div><span class="mono" style="font-weight:600;font-size:15px" id="sT">00:00:00</span></div>
+  <div style="padding:12px 20px 0"><div class="scanStatus">${T('scanSimple')}</div><div class="scanMeta" id="sR">${T('rowOf',{r:rowNow})} · 4.2 ${T('kmh')}</div></div>
+  <div class="card" style="padding:0;overflow:hidden;margin-top:14px;position:relative"><canvas id="sMap" width="700" height="300" style="width:100%;display:block"></canvas><div class="gpsDot" id="gpsDot"></div></div>
   <div class="dock"><button class="btn line" id="sEnd"><svg width="14" height="14"><rect width="14" height="14" rx="2" fill="#14201A"/></svg>${T('end')}</button></div>`;
  if(scanState==='done')v.innerHTML=`<div style="padding:40px 24px 0"><div class="ok pop glow" style="width:72px;height:72px;border-radius:36px"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#1F5D3A" stroke-width="2.6" stroke-linecap="round"/></svg></div>
   <div class="rise"><h1 class="h1" style="margin-top:24px">${T('nice')}</h1><div class="mut">${T('scannedIn')} ${fmtT(sec).replace(/^00:/,'')}</div></div></div>
@@ -513,17 +518,19 @@ function renderScan(){const v=$('#v-scan');clearInterval(timer);
   <div class="card"><div class="row" style="justify-content:space-between;font-size:14px"><b style="font-weight:600">${T('sending')}</b><span class="mut" id="upP">0%</span></div><div class="prog" style="margin-top:10px"><i id="upB"></i></div><div class="mut" style="font-size:13px;margin-top:10px">${T('nosig')}</div></div>
   <div class="dock"><button class="btn" id="sDone">${T('seeMap')}</button></div>`;
  drawMini();
- if(scanState==='ready')$('#sStart').onclick=()=>{scanState='run';sec=0;cnt=0;rowNow=1;renderScan()};
- if(scanState==='run'){timer=setInterval(()=>{const b=BL[2];sec+=7;cnt=Math.min(b.count,cnt+Math.round(7+Math.random()*4));rowNow=Math.min(b.rows,1+Math.floor(cnt/(b.count/b.rows)));$('#sT').textContent=fmtT(sec);$('#sC').textContent=fmt(cnt);$('#sR').textContent=T('rowOf',{r:rowNow});drawMini()},400);
+ if(scanState==='ready')$('#sStart').onclick=()=>{scanState='run';sec=0;cnt=0;rowNow=1;gpsTrail=[];gpsX=40;gpsY=220;renderScan()};
+ if(scanState==='run'){timer=setInterval(()=>{const b=BL[2];sec+=7;cnt=Math.min(b.count,cnt+Math.round(7+Math.random()*4));rowNow=Math.min(b.rows,1+Math.floor(cnt/(b.count/b.rows)));gpsX=Math.min(620,40+sec*5.5);gpsY=220-Math.sin(sec*.25)*18;gpsTrail.push([gpsX,gpsY]);if(gpsTrail.length>80)gpsTrail.shift();$('#sT').textContent=fmtT(sec);const r=$('#sR');if(r)r.textContent=`${T('rowOf',{r:rowNow})} · 4.2 ${T('kmh')}`;positionGpsDot();drawMini()},400);
   $('#sEnd').onclick=()=>{scrim.classList.add('on');const s=$('#treeSheet');s.innerHTML=`<div class="grab"></div><h2 style="margin:0;font:700 22px 'Inter Tight'">${T('endQ')}</h2><p class="mut" style="margin:8px 0 18px">${T('endP',{r:rowNow})}</p><button class="btn dark" id="eYes">${T('end')}</button><button class="btn ghost" id="eNo" style="margin-top:8px">${T('keep')}</button>`;s.classList.add('on');
    $('#eYes').onclick=()=>{closeSheets();scanState='done';renderScan()};$('#eNo').onclick=closeSheets}}
  if(scanState==='done'){let p=0;const it=setInterval(()=>{p=Math.min(100,p+4);const b=$('#upB');if(!b){clearInterval(it);return}b.style.width=p+'%';$('#upP').textContent=p+'%';if(p===100){clearInterval(it);$('#upP').innerHTML=`<b style="color:#2E7D4F">${T('sentOk')}</b>`}},120);$('#sDone').onclick=()=>{scanState='ready';go('map');focus(BL[2])}}
 }
 const ck='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"/></svg>';
 const fmtT=s=>[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function positionGpsDot(){const d=$('#gpsDot'),m=$('#sMap');if(!d||!m)return;d.style.left=(gpsX/700*100)+'%';d.style.top=(gpsY/300*100)+'%'}
 function drawMini(){const m=$('#sMap');if(!m)return;const c=m.getContext('2d'),b=BL[2],sw=b.w+16,sh=sw*300/700;c.drawImage(sat,(b.x-6+M)*PX,(b.y+b.len/2-sh/2+M)*PX,sw*PX,sh*PX,0,0,700,300);
- if(scanState!=='ready'){const k=700/sw;for(let i=0;i<b.rows;i++){const x=(3+i*RS+6)*k;if(i+1<rowNow||scanState==='done'&&i+1<rowNow){c.fillStyle='rgba(124,240,176,.55)';c.fillRect(x-5,0,10,300)}else if(i+1===rowNow&&scanState==='run'){c.fillStyle='rgba(227,111,30,.8)';c.fillRect(x-5,0,10,300)}}}
- else{c.fillStyle='#2F6FB0';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(40,40,12,0,7);c.fill();c.stroke()}}
+ if(scanState==='run'&&gpsTrail.length>1){c.strokeStyle='rgba(47,111,176,.85)';c.lineWidth=4;c.lineCap='round';c.beginPath();gpsTrail.forEach(([x,y],i)=>{if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke()}
+ if(scanState!=='ready'){const k=700/sw;for(let i=0;i<b.rows;i++){const x=(3+i*RS+6)*k;if(i+1<rowNow||scanState==='done'&&i+1<rowNow){c.fillStyle='rgba(124,240,176,.35)';c.fillRect(x-5,0,10,300)}else if(i+1===rowNow&&scanState==='run'){c.fillStyle='rgba(227,111,30,.45)';c.fillRect(x-5,0,10,300)}}}
+ positionGpsDot()}
 
 /* ---------- tour ---------- */
 const steps=[

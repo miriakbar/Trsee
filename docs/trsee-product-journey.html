@@ -350,6 +350,34 @@
     }
     .callout strong { color: #7A3A0B; }
 
+    .hw-nums {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+    .hw-nums .n {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(31, 93, 58, 0.05);
+    }
+    .hw-nums .n b {
+      display: block;
+      font: 800 clamp(22px, 2.8vw, 30px)/1.1 "Inter Tight", Inter, sans-serif;
+      color: var(--g);
+      margin-bottom: 4px;
+    }
+    .hw-nums .n span { font-size: 13px; color: var(--mut); }
+    .hw-sheet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      margin: 8px 0 20px;
+    }
+
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border-radius: var(--radius); }
 
     @media (max-width: 960px) {
@@ -377,6 +405,7 @@
         background: rgba(255,255,255,.06);
       }
       .grid2, .grid3, .lanes { grid-template-columns: 1fr; }
+      .hw-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       main { padding: 0 16px 56px; }
       .hero { margin: 0 -16px 28px; padding: 28px 16px 32px; }
       .hero h1 { max-width: none; }
@@ -415,6 +444,8 @@
     <a href="#gaps">Gap table</a>
     <a href="#roadmap">MVP backlog</a>
     <a href="#processing">Processing pipeline</a>
+    <a href="#hardware">Tractor cameras</a>
+    <a href="#camera-bar">Trsee camera bar</a>
 
     <div class="grp">Field · Phone</div>
     <a href="#phone-sign-in">Sign-in</a>
@@ -425,7 +456,7 @@
     <div class="grp">Office · Web</div>
     <a href="#web-sign-in">Sign-in</a>
     <a href="#web-overview">Overview</a>
-    <a href="#web-ai">AI chatbot</a>
+    <a href="#web-ai">Trsee assistant</a>
     <a href="#web-map">Orchard map</a>
     <a href="#web-tree">Tree detail</a>
     <a href="#web-blocks">Blocks</a>
@@ -476,9 +507,9 @@
           </div>
           <div class="card">
             <h3>Elvin · Driver</h3>
-            <p><strong>Needs:</strong> Simple start/stop, row progress, reliable upload.<br>
-            <strong>Uses:</strong> Phone app — Scan tab.<br>
-            <strong>Demo:</strong> OTP sign-in → Start scan → End scan.</p>
+            <p><strong>Needs:</strong> Start and end only — no live camera in the phone app.<br>
+            <strong>Uses:</strong> Scan tab with live GPS on the farm map.<br>
+            <strong>Demo:</strong> OTP → Start scan → End scan → upload copy.</p>
           </div>
         </div>
         <div class="card" style="margin-top:14px">
@@ -501,7 +532,7 @@
               <li>SMS OTP sign-in (demo)</li>
               <li>Home — harvest &amp; alerts</li>
               <li>Map — tap a tree</li>
-              <li>Scan — ready → drive → end</li>
+              <li>Scan — Start / End + GPS (no live view)</li>
               <li>Upload / offline queue</li>
             </ol>
           </div>
@@ -648,6 +679,85 @@
         </div>
       </section>
 
+      <section class="section" id="hardware">
+        <div class="section-head">
+          <p class="eyebrow">Field hardware</p>
+          <h2>Camera rig on the tractor</h2>
+        </div>
+        <p class="mut">Farmers do not watch a live video feed on the phone. RGB and depth cameras on the tractor capture rows at 3–5&nbsp;km/h; the app shows GPS position and session status while Start/End bracket the pass.</p>
+        <figure class="shot-web" style="max-width:880px">
+          <div class="shot-wrap"><img src="product-journey/images/tractor-camera-mount.png" alt="Photorealistic illustration of cameras mounted above a tractor cab in an orchard row" loading="lazy" width="1024" height="576"></div>
+          <figcaption><strong>Concept · Roof bracket</strong>Dual cameras over the cab, cabled to the edge box. Generated reference image for stakeholder discussions — not a product photo.</figcaption>
+        </figure>
+        <div class="grid2" style="margin-top:14px">
+          <div class="card">
+            <h3>MVP · Driver phone</h3>
+            <p style="margin:0">Start scan, live GPS dot on the block map, end scan, offline-friendly upload message. The driver sees no tree count; the row number is simulated in the prototype.</p>
+          </div>
+          <div class="card">
+            <h3>MVP (planned) · Yield prediction, later · Crop health</h3>
+            <p style="margin:0"><strong>Yield prediction</strong> is planned for the MVP: tonnes from July fruitlets, 0.74 of which reach harvest. The web Overview shows it as an "MVP preview". <strong>Crop health monitoring</strong> from repeated scan imagery and weak-row alerts comes later.</p>
+          </div>
+        </div>
+
+        <div class="section-head" id="camera-bar" style="margin-top:40px;padding-top:8px;border-top:1px solid var(--line)">
+          <p class="eyebrow">Hardware sheet</p>
+          <h2>Trsee camera bar — clamp-on rig</h2>
+        </div>
+        <p class="mut">From the <strong>Trsee camera bar</strong> fitting pack: one housing with two side-facing stereo cameras, edge computer, and GPS. Clamps to the roll bar in about two minutes — no mast or drilling. Full printable sheet:
+          <a class="hw-sheet-link" href="product-journey/camera-bar/index.html">Open camera bar sheet →</a>
+        </p>
+
+        <figure class="shot-web">
+          <div class="shot-wrap"><img src="product-journey/camera-bar/hero.jpg" alt="Rear three-quarter render of a compact orchard tractor with a single dark bar clamped across the roll bar at 1.75 m, camera windows at both ends and GPS dome on top" loading="lazy" width="1240" height="698"></div>
+          <figcaption><strong>Concept render · Hero</strong>Generic tractor model; bar drawn to real size. Both cameras, ZED Box and GPS in one unit; one 12 V cable.</figcaption>
+        </figure>
+
+        <div class="hw-nums">
+          <div class="n"><b>2</b><span>lever clamps, no tools</span></div>
+          <div class="n"><b>1</b><span>cable to 12 V socket</span></div>
+          <div class="n"><b>1.75 m</b><span>camera height on roll bar</span></div>
+          <div class="n"><b>1.2 m</b><span>bar width, inside rear wheels</span></div>
+        </div>
+
+        <div class="grid2">
+          <figure class="shot-web">
+            <div class="shot-wrap"><img src="product-journey/camera-bar/close.jpg" alt="Close-up of the bar housing with GPS dome, camera windows and orange clamp levers" loading="lazy"></div>
+            <figcaption><strong>Close-up</strong>GPS in the lid, camera at each end, orange clamp levers.</figcaption>
+          </figure>
+          <figure class="shot-web">
+            <div class="shot-wrap"><img src="product-journey/camera-bar/coverage.jpg" alt="Elevated rear view with field-of-view panels from each camera onto both tree rows" loading="lazy"></div>
+            <figcaption><strong>Coverage</strong>~1.6 m to trunks; ~0.4–3.1 m of tree height per frame at 4.5 m row spacing (ZED X wide).</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card">
+            <h3>Fitting it (farmer steps)</h3>
+            <div class="table-wrap">
+              <table class="tbl" style="width:100%;border-collapse:collapse;font-size:14px">
+                <thead><tr><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)">Step</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)">Time</th><th style="text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)">Action</th></tr></thead>
+                <tbody>
+                  <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)">1. Clip on</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">~1 min</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Hold bar on roll-bar posts; flip both orange levers (fixed height stop → 1.75 m).</td></tr>
+                  <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)">2. Plug in</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">~10 s</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Single cable to 12 V; bar boots on its own.</td></tr>
+                  <tr><td style="padding:10px 12px;border-bottom:1px solid var(--line)">3. Tablet / phone</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">~30 s</td><td style="padding:10px 12px;border-bottom:1px solid var(--line)">Connect to bar Wi-Fi; press <strong>Start</strong> in the app (no live video).</td></tr>
+                  <tr><td style="padding:10px 12px">Remove</td><td style="padding:10px 12px">~1 min</td><td style="padding:10px 12px">Unplug, flip levers, lift off; store indoors.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>vs mast version &amp; notes</h3>
+            <ul style="margin:0;padding-left:1.2em;font-size:14px;color:var(--mut)">
+              <li style="margin-bottom:8px"><strong style="color:var(--ink)">Dropped:</strong> hitch mast, separate edge box, roll-bar antenna, long camera cables, wheel-speed sensor — F9R IMU covers short GPS drop-outs.</li>
+              <li style="margin-bottom:8px"><strong style="color:var(--ink)">Coverage:</strong> cameras ~1.6 m from trunks (0.4–3.1 m tree height); optional 6° down tilt for low fruit.</li>
+              <li style="margin-bottom:8px"><strong style="color:var(--ink)">Fit:</strong> two-post roll bar, posts 60–100 mm, 0.8–1.0 m apart; cab tractors need a roof clip variant.</li>
+              <li><strong style="color:var(--ink)">Heat:</strong> finned lid cools Orin; validate under 40 °C sun.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="processing">
         <div class="section-head">
           <p class="eyebrow">Behind the UI</p>
@@ -688,7 +798,7 @@
 
         <article class="walkthrough-step" id="phone-home">
           <div class="step-title"><span class="step-num">2</span><h3>Home</h3></div>
-          <p>Expected tonnes, block mix, latest scan photo, alerts, block list — mirrors web Overview for one-handed use.</p>
+          <p>Expected tonnes, latest scan photo, alerts, block list, and a small roadmap card (yield prediction planned for the MVP, crop health later). Content fills after sign-in — no skeleton that hides cards.</p>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-02-home.png" alt="Phone home" loading="lazy"></div>
             <figcaption><strong>Phone · Home</strong>Harvest card updates after each published scan (simulated in demo).</figcaption>
@@ -710,14 +820,14 @@
 
         <article class="walkthrough-step" id="phone-scan">
           <div class="step-title"><span class="step-num">4</span><h3>Tractor scan</h3></div>
-          <p>Ready (block context, storage) → running (timer, trees, row) → complete (summary, upload copy).</p>
+          <p>Ready (GPS on map, rig checks) → recording (live GPS trail, no camera stream) → complete (summary, upload copy).</p>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-05-scan-ready.png" alt="Scan ready" loading="lazy"></div>
             <figcaption><strong>Scan · Ready</strong>Unit chip TR-A01; start is one tap.</figcaption>
           </figure>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-06-scan-running.png" alt="Scan running" loading="lazy"></div>
-            <figcaption><strong>Scan · In progress</strong>Counters are simulated; production would stream from edge.</figcaption>
+            <figcaption><strong>Scan · Recording</strong>Live GPS on the block map. No tree count on the driver's screen.</figcaption>
           </figure>
           <figure class="shot-phone">
             <div class="shot-wrap"><img src="product-journey/images/phone-07-scan-complete.png" alt="Scan complete" loading="lazy"></div>
@@ -744,7 +854,7 @@
 
         <article class="walkthrough-step" id="web-overview">
           <div class="step-title"><span class="step-num">2</span><h3>Overview</h3></div>
-          <p>Harvest hero, KPIs, heatmap card, needs-a-look, blocks table — default landing after sign-in.</p>
+          <p>Harvest hero beside KPIs, block cards, activity + roadmap (with tractor rig image), map preview, alerts, and blocks table.</p>
           <figure class="shot-web">
             <div class="shot-wrap"><img src="product-journey/images/web-02-overview.png" alt="Overview" loading="lazy"></div>
             <figcaption><strong>Web · Overview</strong>Quick actions in hero; ribbon for live scan (demo).</figcaption>
@@ -752,11 +862,11 @@
         </article>
 
         <article class="walkthrough-step" id="web-ai">
-          <div class="step-title"><span class="step-num">3</span><h3>AI chatbot</h3></div>
-          <p>Ask about yield, weak blocks, missing trees. Prototype uses scan aggregates (rules), not a live model.</p>
+          <div class="step-title"><span class="step-num">3</span><h3>Trsee assistant</h3></div>
+          <p>Bottom dock on the dashboard — not “Orchard AI”. Ask about yield, weak blocks, or missing trees. Prototype uses scan aggregates (rules), not a live model.</p>
           <figure class="shot-web">
-            <div class="shot-wrap"><img src="product-journey/images/web-03-orchard-ai-open.png" alt="AI chatbot" loading="lazy"></div>
-            <figcaption><strong>AI chatbot</strong>Hints and history; production should cite tree IDs and scans.</figcaption>
+            <div class="shot-wrap"><img src="product-journey/images/web-03-field-chat-open.png" alt="Trsee assistant chat expanded" loading="lazy"></div>
+            <figcaption><strong>Trsee assistant</strong>Collapsed bar + expanded sheet; production should cite tree IDs and scans.</figcaption>
           </figure>
         </article>
 
@@ -840,6 +950,7 @@ python3 -m http.server 8083</code></pre>
           <p>Open <a href="http://localhost:8083/trsee-product-journey.html"><code class="mono">http://localhost:8083/trsee-product-journey.html</code></a> — images live in <code class="mono">docs/product-journey/images/</code>.</p>
           <p><strong>Cloud agent:</strong> forward port <code class="mono">8083</code> (or <code class="mono">8081</code> if using the dashboard folder) in Cursor <strong>Ports</strong>, then open the same path on localhost.</p>
           <p><strong>Do not</strong> rely on the GitHub file viewer — it shows HTML source, not this layout.</p>
+          <p><strong>Camera bar sheet</strong> (from zip): <a href="product-journey/camera-bar/index.html"><code class="mono">product-journey/camera-bar/index.html</code></a> — serve from <code class="mono">docs/</code> like this journey page.</p>
           <p style="margin-bottom:0"><strong>Prototypes:</strong> <code class="mono">prototypes/web-dashboard</code> (8081) · <code class="mono">prototypes/phone-app</code> (8082) · Vision doc: <code class="mono">docs/product-vision-mvp-architecture.pdf</code></p>
         </div>
       </section>
