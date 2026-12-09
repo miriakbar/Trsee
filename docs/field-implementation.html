@@ -41,13 +41,19 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <p class="lede">Field implementation for the Quba Orchard pilot. Drawings are to scale, based on 4.5 m rows, trees about 3.2 m tall with a 2 m wide canopy, and an MTZ‑80/82‑type tractor with a cab. The full reasoning, sources and assumptions are in <span class="mono">docs/field-implementation.md</span>.</p>
 
 <div class="card rec">
-<b>Recommendation for the pilot:</b> a steel mast on the rear three‑point hitch, centred behind the tractor. It carries one ZED X stereo camera per side, back to back, turned on its side (portrait), about 1.1 m high and tilted up about 12°, at least 1.2 m behind the rear axle. Bolt holes for a second pair at 2.3 m, used only if the top of the canopy is under‑counted. GNSS antenna on the cab roof centre, compute box in the cab, power from the battery through a fused, protected DC‑DC converter.
+<b>Recommendation for the pilot:</b> a steel tool bar bolted to the tractor's front weight bracket, with no drilling into the bonnet. Two side‑facing camera enclosures sit at the bar ends, one per row side, on uprights with quick‑release clamps, spring hinges, sun hoods and wire‑rope dampers. Each holds one ZED X stereo camera turned on its side (portrait), lens about 0.3 m from the centreline, about 1.3 m high and tilted up about 12°. A slot for a second camera per side at 2.2 m, used only if the top of the canopy is under‑counted. GNSS antenna on the cab roof centre with the lever arm to each camera measured, compute box in the cab, power from the battery through a fused, protected DC‑DC converter.
 </div>
+<div class="card">
+<b>What changed:</b> the earlier recommendation was a centre mast on the rear three‑point hitch. It is now the fallback, for tractors with a front loader or no usable front weight bracket. Both designs scan both sides of the row in one pass, so pass counts and scan time (about 3.5–4 h for 5.1 ha) stay the same. The front bar frees the hitch, keeps the tractor out of the cameras' view and lets the driver see the rig. It sees slightly less of the canopy face (0.41–3.54 m against 0.05–3.76 m in 4.5 m rows) and sits in the roughest spot for vibration.
+</div>
+
+<h2>Reference: front tool‑bar rig</h2>
+<p>The owner shared a photo of a rig they like. It is not stored here because its copyright is unknown. It shows a narrow John Deere 5‑series‑style orchard tractor with a cab and a tank sprayer behind, in a high‑density apple row. A black bar runs across the front at about headlight height, on or just above the front weight bracket, roughly as wide as the front axle. A hooded black camera enclosure sits on a short upright at each end, at about bonnet height, looking out sideways or slightly forward at its tree wall. Small devices on top of the right enclosure could be lights or GNSS/IMU units; the photo does not show which. The trees in the photo look like narrow trellised walls; Quba's canopies are 1.6–2.2 m wide, which is why this plan keeps the enclosures closer to the centreline than the photo seems to.</p>
 
 <h2>Side view: candidate positions</h2>
 <figure>
 <svg viewBox="0 0 960 440" role="img" aria-labelledby="sideT">
-<title id="sideT">Side view of an orchard tractor showing five candidate camera positions and their heights</title>
+<title id="sideT">Side view of an orchard tractor with the recommended front tool bar and camera at 1.3 m, plus the alternative positions</title>
 <!-- height axis -->
 <g stroke="#b9b6ab" stroke-width="1" font-size="12" fill="#4b5a50">
 <line x1="60" y1="390" x2="60" y2="70"/>
@@ -71,37 +77,47 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <rect x="295" y="160" width="130" height="10" rx="2" fill="#c9d3cb"/>
 <circle cx="200" cy="350" r="40" fill="#3a3f3b"/><circle cx="200" cy="350" r="16" fill="#9aa39c"/>
 <circle cx="390" cy="328" r="62" fill="#3a3f3b"/><circle cx="390" cy="328" r="24" fill="#9aa39c"/>
+<rect x="96" y="318" width="16" height="34" fill="#9aa39c"/>
 </g>
-<!-- hitch mast (option A) -->
+<!-- front tool bar (option C, recommended) -->
 <g stroke="#1F5D3A" stroke-width="4" fill="none">
+<line x1="84" y1="334" x2="98" y2="334"/>
+<line x1="81" y1="334" x2="81" y2="292"/>
+</g>
+<rect x="76" y="329" width="10" height="10" fill="#1F5D3A"/>
+<circle cx="81" cy="326" r="3.5" fill="#fff" stroke="#1F5D3A" stroke-width="2"/>
+<line x1="81" y1="276" x2="81" y2="220" stroke="#1F5D3A" stroke-width="2.5" stroke-dasharray="4 3"/>
+<rect x="74" y="276" width="14" height="20" rx="2" fill="#E36F1E"/>
+<line x1="70" y1="274" x2="92" y2="274" stroke="#14201A" stroke-width="2.5"/>
+<rect x="74" y="204" width="14" height="18" rx="2" fill="none" stroke="#E36F1E" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="96" y="244" font-size="12" font-weight="700" fill="#14201A">C · front tool bar, cameras 1.3 m</text>
+<text x="96" y="212" font-size="12" fill="#14201A">C · optional pair 2.2 m</text>
+<text x="10" y="352" font-size="11" fill="#1F5D3A">spring</text>
+<text x="10" y="365" font-size="11" fill="#1F5D3A">hinge</text>
+<line x1="81" y1="404" x2="160" y2="404" stroke="#14201A"/><line x1="81" y1="398" x2="81" y2="410" stroke="#14201A"/><line x1="160" y1="398" x2="160" y2="410" stroke="#14201A"/>
+<text x="74" y="424" font-size="11" fill="#14201A">≥0.6 m ahead of front tyre</text>
+<!-- hitch mast (option A, previous plan) -->
+<g stroke="#8a948c" stroke-width="3" fill="none" stroke-dasharray="6 4">
 <line x1="400" y1="350" x2="470" y2="354"/>
 <line x1="430" y1="285" x2="488" y2="270"/>
 <line x1="490" y1="356" x2="490" y2="190"/>
 <line x1="470" y1="354" x2="490" y2="250"/>
+<rect x="484" y="294" width="14" height="18"/>
 </g>
-<path d="M425 168 Q470 170 494 192" fill="none" stroke="#1F5D3A" stroke-width="2.5" stroke-dasharray="6 3"/>
-<text x="436" y="160" font-size="11" fill="#1F5D3A">branch deflector</text>
-<rect x="484" y="294" width="14" height="18" rx="2" fill="#E36F1E"/>
-<rect x="484" y="198" width="14" height="18" rx="2" fill="none" stroke="#E36F1E" stroke-width="2" stroke-dasharray="3 2"/>
-<text x="505" y="307" font-size="12" font-weight="700" fill="#14201A">A · cameras 1.1 m</text>
-<text x="505" y="211" font-size="12" fill="#14201A">A · optional pair 2.3 m</text>
-<line x1="390" y1="404" x2="490" y2="404" stroke="#14201A"/><line x1="390" y1="398" x2="390" y2="410" stroke="#14201A"/><line x1="490" y1="398" x2="490" y2="410" stroke="#14201A"/>
-<text x="392" y="424" font-size="11" fill="#14201A">≥1.2 m behind rear axle</text>
+<text x="505" y="290" font-size="12" fill="#4b5a50">A · hitch mast 1.1 m (previous)</text>
 <!-- GNSS, compute, tablet -->
 <path d="M350 160 a10 8 0 0 1 20 0 z" fill="#1F5D3A"/>
 <text x="330" y="148" font-size="12" fill="#14201A">GNSS 2.85 m</text>
-<line x1="360" y1="160" x2="490" y2="303" stroke="#4b5a50" stroke-dasharray="4 3"/>
-<text x="505" y="262" font-size="11" fill="#4b5a50">dashed: GNSS-to-camera lever arm, measured</text>
+<line x1="360" y1="160" x2="81" y2="286" stroke="#4b5a50" stroke-dasharray="4 3"/>
+<text x="452" y="134" font-size="11" fill="#4b5a50">dashed: GNSS-to-camera lever arm ≈3.4 m forward, measured</text>
 <rect x="388" y="258" width="24" height="16" fill="#14201A"/><text x="366" y="250" font-size="11" fill="#14201A">compute</text>
 <rect x="314" y="226" width="8" height="14" fill="#E36F1E"/><text x="326" y="238" font-size="11" fill="#14201A">tablet</text>
+<path d="M300 300 L300 323 L112 323 L98 332" fill="none" stroke="#1F5D3A" stroke-width="2" stroke-dasharray="2 3"/>
 <!-- option B roof -->
 <circle cx="300" cy="166" r="9" fill="#fff" stroke="#E36F1E" stroke-width="2"/><text x="296" y="170" font-size="11" font-weight="700" fill="#E36F1E">B</text>
 <text x="190" y="150" font-size="12" fill="#14201A">B · roof edge 2.7 m</text>
 <!-- option E clamp -->
 <circle cx="420" cy="250" r="9" fill="#fff" stroke="#E36F1E" stroke-width="2"/><text x="416" y="254" font-size="11" font-weight="700" fill="#E36F1E">E</text>
-<!-- option C front -->
-<circle cx="96" cy="318" r="9" fill="#fff" stroke="#E36F1E" stroke-width="2"/><text x="92" y="322" font-size="11" font-weight="700" fill="#E36F1E">C</text>
-<text x="76" y="345" font-size="12" fill="#14201A">C · front 0.9 m</text>
 <!-- option D cart -->
 <g stroke="#8a948c" stroke-width="2" fill="none" stroke-dasharray="6 4">
 <line x1="470" y1="362" x2="600" y2="362"/>
@@ -112,76 +128,89 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <rect x="714" y="198" width="14" height="18"/>
 </g>
 <text x="612" y="320" font-size="12" fill="#4b5a50">D · towed cart (later)</text>
-<text x="370" y="110" font-size="12" fill="#4b5a50">E · clamp bar on roll bar or pillar, 1.75 m (PR #16)</text>
-<line x1="420" y1="116" x2="420" y2="240" stroke="#b9b6ab" stroke-dasharray="2 3"/>
+<text x="370" y="100" font-size="12" fill="#4b5a50">E · clamp bar on roll bar or pillar, 1.75 m (PR #16)</text>
+<line x1="420" y1="106" x2="420" y2="240" stroke="#b9b6ab" stroke-dasharray="2 3"/>
 </svg>
-<figcaption>Scale 80 px per metre. A (green) is recommended. B to E are the alternatives compared below. The cameras look sideways, out of the page, at the tree walls on both sides.</figcaption>
+<figcaption>Scale 80 px per metre. C (green) is recommended: the bar sits on the front weight bracket, the camera on a spring‑hinged upright with a sun hood; the dotted green line is the camera cable route along the chassis to the cab. A (grey, dashed) was the previous recommendation. B, D and E are the other alternatives compared below. The cameras look sideways, out of the page, at the tree walls on both sides.</figcaption>
 </figure>
 
-<h2>Rear view: what each camera sees in a 4.5 m alley</h2>
+<h2>Front view: what each camera sees in a 4.5 m alley</h2>
 <div class="two">
 <figure>
-<svg viewBox="0 0 700 470" role="img" aria-labelledby="rearA">
-<title id="rearA">Rear view of the recommended centre mast with portrait cameras covering both canopy faces</title>
+<svg viewBox="0 0 700 470" role="img" aria-labelledby="frontC">
+<title id="frontC">Front view of the recommended front tool bar with two side-facing portrait cameras covering both canopy faces</title>
 <line x1="0" y1="440" x2="700" y2="440" stroke="#8a7f68" stroke-width="2"/>
 <g fill="#DDEBD9" stroke="#2E7D4F">
 <polygon points="225,370 225,240 165,120 85,120 25,240 25,370"/>
 <polygon points="475,370 475,240 535,120 615,120 675,240 675,370"/>
 </g>
 <rect x="117" y="360" width="16" height="80" fill="#7a5a3a"/><rect x="567" y="360" width="16" height="80" fill="#7a5a3a"/>
-<polygon points="362,330 480,440 575,440 575,20 494,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
-<polygon points="338,330 220,440 125,440 125,20 206,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
+<polygon points="380,310 519,440 575,440 575,20 503,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
+<polygon points="320,310 181,440 125,440 125,20 197,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
 <g stroke="#14201A" stroke-width="1.5">
-<rect x="250" y="285" width="40" height="155" rx="10" fill="#3a3f3b"/>
-<rect x="410" y="285" width="40" height="155" rx="10" fill="#3a3f3b"/>
-<rect x="290" y="330" width="120" height="70" fill="#c9d3cb"/>
+<rect x="250" y="285" width="40" height="155" rx="10" fill="#6b716c"/>
+<rect x="410" y="285" width="40" height="155" rx="10" fill="#6b716c"/>
 <rect x="290" y="160" width="120" height="145" fill="#e8efe9"/>
 <rect x="284" y="152" width="132" height="10" fill="#c9d3cb"/>
+<rect x="312" y="280" width="76" height="120" rx="6" fill="#c9d3cb"/>
+<rect x="262" y="330" width="30" height="110" rx="8" fill="#3a3f3b"/>
+<rect x="408" y="330" width="30" height="110" rx="8" fill="#3a3f3b"/>
+<rect x="318" y="380" width="64" height="30" fill="#9aa39c"/>
 </g>
 <path d="M340 152 a10 8 0 0 1 20 0 z" fill="#1F5D3A"/>
-<g stroke="#1F5D3A" stroke-width="4"><line x1="350" y1="395" x2="350" y2="210"/><line x1="310" y1="395" x2="350" y2="300"/><line x1="390" y1="395" x2="350" y2="300"/></g>
-<rect x="356" y="320" width="8" height="20" fill="#E36F1E"/><rect x="336" y="320" width="8" height="20" fill="#E36F1E"/>
+<rect x="305" y="366" width="90" height="8" fill="#1F5D3A"/>
+<g stroke="#1F5D3A" stroke-width="5"><line x1="320" y1="370" x2="320" y2="322"/><line x1="380" y1="370" x2="380" y2="322"/></g>
+<g stroke="#1F5D3A" stroke-width="2" stroke-dasharray="4 3"><line x1="320" y1="296" x2="320" y2="234"/><line x1="380" y1="296" x2="380" y2="234"/></g>
+<rect x="312" y="206" width="16" height="28" rx="2" fill="none" stroke="#E36F1E" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="372" y="206" width="16" height="28" rx="2" fill="none" stroke="#E36F1E" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="312" y="296" width="16" height="28" rx="2" fill="#E36F1E" stroke="#14201A"/>
+<rect x="372" y="296" width="16" height="28" rx="2" fill="#E36F1E" stroke="#14201A"/>
+<g stroke="#14201A" stroke-width="3"><line x1="306" y1="294" x2="330" y2="294"/><line x1="370" y1="294" x2="394" y2="294"/></g>
 <line x1="475" y1="20" x2="475" y2="440" stroke="#14201A" stroke-dasharray="5 4"/>
 <line x1="225" y1="20" x2="225" y2="440" stroke="#14201A" stroke-dasharray="5 4"/>
-<line x1="475" y1="435" x2="475" y2="64" stroke="#1F5D3A" stroke-width="5" stroke-opacity=".8"/>
-<line x1="225" y1="435" x2="225" y2="64" stroke="#1F5D3A" stroke-width="5" stroke-opacity=".8"/>
-<text x="480" y="58" font-size="13" font-weight="700" fill="#1F5D3A">face 0.05–3.76 m</text>
-<text x="96" y="58" font-size="13" font-weight="700" fill="#1F5D3A">face 0.05–3.76 m</text>
-<text x="300" y="460" font-size="12" fill="#14201A">camera 1.1 m, +12°, portrait 110°</text>
+<line x1="475" y1="399" x2="475" y2="86" stroke="#1F5D3A" stroke-width="5" stroke-opacity=".8"/>
+<line x1="225" y1="399" x2="225" y2="86" stroke="#1F5D3A" stroke-width="5" stroke-opacity=".8"/>
+<text x="480" y="80" font-size="13" font-weight="700" fill="#1F5D3A">face 0.41–3.54 m</text>
+<text x="96" y="80" font-size="13" font-weight="700" fill="#1F5D3A">face 0.41–3.54 m</text>
+<text x="232" y="460" font-size="12" fill="#14201A">lenses ±0.3 m, 1.3 m, +12°, portrait 110°</text>
 <text x="482" y="456" font-size="11" fill="#4b5a50">canopy face · trunk line</text>
 </svg>
-<figcaption><b>Recommended:</b> centre mast, cameras back to back. The canopy face is 1.13 m from each lens, and the whole face from the ground to 3.76 m is in view. Dashed lines are the canopy faces; the trunks are 1 m further out.</figcaption>
+<figcaption><b>Recommended:</b> front tool bar, enclosures at the bar ends with lenses 0.3 m either side of the centreline. The canopy face is 0.95 m from each lens and is in view from 0.41 to 3.54 m. Dashed boxes: optional second cameras at 2.2 m. Dashed lines are the canopy faces; the trunks are 1 m further out.</figcaption>
 </figure>
 <figure>
-<svg viewBox="0 0 700 470" role="img" aria-labelledby="rearB">
-<title id="rearB">Rear view of the PR 16 clamp bar with landscape cameras, showing a narrow band of coverage on the canopy face</title>
+<svg viewBox="0 0 700 470" role="img" aria-labelledby="frontW">
+<title id="frontW">Front view of the same bar with the enclosures out past the tyres, showing a narrow band of coverage on the canopy face</title>
 <line x1="0" y1="440" x2="700" y2="440" stroke="#8a7f68" stroke-width="2"/>
 <g fill="#DDEBD9" stroke="#2E7D4F">
 <polygon points="225,370 225,240 165,120 85,120 25,240 25,370"/>
 <polygon points="475,370 475,240 535,120 615,120 675,240 675,370"/>
 </g>
 <rect x="117" y="360" width="16" height="80" fill="#7a5a3a"/><rect x="567" y="360" width="16" height="80" fill="#7a5a3a"/>
-<polygon points="410,265 575,127 575,403" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
-<polygon points="290,265 125,127 125,403" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
+<polygon points="440,310 575,436 575,20 563,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
+<polygon points="260,310 125,436 125,20 137,20" fill="#E36F1E" fill-opacity=".16" stroke="#E36F1E"/>
 <g stroke="#14201A" stroke-width="1.5">
-<rect x="250" y="285" width="40" height="155" rx="10" fill="#3a3f3b"/>
-<rect x="410" y="285" width="40" height="155" rx="10" fill="#3a3f3b"/>
-<rect x="290" y="330" width="120" height="70" fill="#c9d3cb"/>
+<rect x="250" y="285" width="40" height="155" rx="10" fill="#6b716c"/>
+<rect x="410" y="285" width="40" height="155" rx="10" fill="#6b716c"/>
 <rect x="290" y="160" width="120" height="145" fill="#e8efe9"/>
 <rect x="284" y="152" width="132" height="10" fill="#c9d3cb"/>
+<rect x="312" y="280" width="76" height="120" rx="6" fill="#c9d3cb"/>
+<rect x="262" y="330" width="30" height="110" rx="8" fill="#3a3f3b"/>
+<rect x="408" y="330" width="30" height="110" rx="8" fill="#3a3f3b"/>
+<rect x="318" y="380" width="64" height="30" fill="#9aa39c"/>
 </g>
-<rect x="290" y="259" width="120" height="12" fill="#14201A"/>
-<rect x="404" y="256" width="14" height="18" fill="#E36F1E"/><rect x="282" y="256" width="14" height="18" fill="#E36F1E"/>
+<rect x="255" y="366" width="190" height="8" fill="#14201A"/>
+<g stroke="#14201A" stroke-width="5"><line x1="260" y1="370" x2="260" y2="322"/><line x1="440" y1="370" x2="440" y2="322"/></g>
+<rect x="252" y="296" width="16" height="28" rx="2" fill="#E36F1E" stroke="#14201A"/>
+<rect x="432" y="296" width="16" height="28" rx="2" fill="#E36F1E" stroke="#14201A"/>
 <line x1="475" y1="20" x2="475" y2="440" stroke="#14201A" stroke-dasharray="5 4"/>
 <line x1="225" y1="20" x2="225" y2="440" stroke="#14201A" stroke-dasharray="5 4"/>
-<line x1="475" y1="320" x2="475" y2="210" stroke="#E36F1E" stroke-width="5"/>
-<line x1="225" y1="320" x2="225" y2="210" stroke="#E36F1E" stroke-width="5"/>
-<text x="480" y="200" font-size="13" font-weight="700" fill="#E36F1E">face 1.20–2.30 m</text>
-<text x="92" y="200" font-size="13" font-weight="700" fill="#E36F1E">face 1.20–2.30 m</text>
-<text x="560" y="112" font-size="11" fill="#4b5a50">trunk 0.37–3.13</text>
-<text x="250" y="460" font-size="12" fill="#14201A">bar at ±0.6 m, 1.75 m, landscape 80°, level</text>
+<line x1="475" y1="343" x2="475" y2="228" stroke="#E36F1E" stroke-width="5"/>
+<line x1="225" y1="343" x2="225" y2="228" stroke="#E36F1E" stroke-width="5"/>
+<text x="480" y="218" font-size="13" font-weight="700" fill="#E36F1E">face 0.97–2.12 m</text>
+<text x="92" y="218" font-size="13" font-weight="700" fill="#E36F1E">face 0.97–2.12 m</text>
+<text x="200" y="460" font-size="12" fill="#14201A">enclosures past the tyres: lenses ±0.9 m, 1.3 m, +12°</text>
 </svg>
-<figcaption><b>PR #16 clamp bar, as specified:</b> PR #16 quotes 0.4–3.1 m, which is measured at the trunk line. At the canopy face, where most fruit hangs, the view is a 1.1 m band. Turning the cameras to portrait widens it to 0.82–2.68 m.</figcaption>
+<figcaption><b>Not for Quba's rows:</b> enclosures pushed out to the tyres, as the reference photo seems to show. The lens is only 0.35 m from a 2 m wide canopy, so it sees a 1.2 m band, and the enclosure nearly touches the leaves. That layout suits narrow trellised walls. Each 10 cm outward costs about 0.33 m of canopy face.</figcaption>
 </figure>
 </div>
 
@@ -190,71 +219,101 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <tr><th>Setup</th><th>4.5 m rows</th><th>4.0 m rows</th><th>3.5 m rows</th></tr>
 <tr><td>PR #16 bar, landscape, level</td><td class="num">1.20–2.30</td><td class="num">1.41–2.09</td><td class="num">1.62–1.88</td></tr>
 <tr><td>PR #16 bar, portrait</td><td class="num">0.82–2.68</td><td class="num">1.18–2.32</td><td class="num">1.54–1.96</td></tr>
-<tr><td><b>Centre mast, portrait, 1.1 m, +12° (recommended)</b></td><td class="num"><b>0.05–3.76</b></td><td class="num"><b>0.28–3.17</b></td><td class="num">0.51–2.58</td></tr>
-<tr><td>Centre mast, extra camera 2.3 m, +10°</td><td class="num">1.17–4.72</td><td class="num">1.42–4.19</td><td class="num">1.67–3.65</td></tr>
+<tr><td><b>Front tool bar, lenses ±0.3 m, portrait, 1.3 m, +12° (recommended)</b></td><td class="num"><b>0.41–3.54</b></td><td class="num"><b>0.65–2.95</b></td><td class="num">0.88–2.36</td></tr>
+<tr><td>Front tool bar, extra camera 2.2 m, +10°</td><td class="num">1.25–4.24</td><td class="num">1.50–3.70</td><td class="num">1.75–3.17</td></tr>
+<tr><td>Front tool bar, enclosures past the tyres (±0.9 m)</td><td class="num">0.97–2.12</td><td class="num">1.21–1.54</td><td class="num">does not fit</td></tr>
+<tr><td>Rear centre mast, portrait, 1.1 m, +12° (previous recommendation)</td><td class="num">0.05–3.76</td><td class="num">0.28–3.17</td><td class="num">0.51–2.58</td></tr>
+<tr><td>Rear centre mast, extra camera 2.3 m, +10°</td><td class="num">1.17–4.72</td><td class="num">1.42–4.19</td><td class="num">1.67–3.65</td></tr>
 <tr><td>Cab roof edge, 2.7 m, portrait, −20°</td><td class="num">0.09–3.19</td><td class="num">1.02–3.02</td><td class="num">1.95–2.84</td></tr>
 </table></div>
-<p>The table uses straight lines with no lens distortion and no leaves in the way, and assumes the canopy face is 1 m from the trunk. At 3.5 m rows even the centre mast misses the top of the face, so the 2.3 m pair becomes necessary.</p>
+<p>The table uses straight lines with no lens distortion and no leaves in the way, and assumes the canopy face is 1 m from the trunk. At the 4.2 m spacing in the architecture doc the front bar sees 0.55–3.18 m. At 4.0 m rows the front bar misses the top of taller trees, and at 3.5 m every option needs the second camera.</p>
 
 <h2>Top view: field of view along the row, sun and offsets</h2>
 <figure>
 <svg viewBox="0 0 700 540" role="img" aria-labelledby="topT">
-<title id="topT">Top view of the tractor in an alley between two rows, showing camera fields of view, tyre clearance, GNSS lever arm and morning sun direction</title>
+<title id="topT">Top view of the tractor in an alley between two rows, showing the front tool bar, camera fields of view clear of the front tyres, the GNSS lever arm and morning sun direction</title>
 <rect x="155" y="20" width="120" height="500" rx="40" fill="#DDEBD9" stroke="#2E7D4F"/>
 <rect x="425" y="20" width="120" height="500" rx="40" fill="#DDEBD9" stroke="#2E7D4F"/>
 <g fill="#7a5a3a">
 <circle cx="215" cy="40" r="5"/><circle cx="215" cy="130" r="5"/><circle cx="215" cy="220" r="5"/><circle cx="215" cy="310" r="5"/><circle cx="215" cy="400" r="5"/><circle cx="215" cy="490" r="5"/>
 <circle cx="485" cy="40" r="5"/><circle cx="485" cy="130" r="5"/><circle cx="485" cy="220" r="5"/><circle cx="485" cy="310" r="5"/><circle cx="485" cy="400" r="5"/><circle cx="485" cy="490" r="5"/>
 </g>
-<polygon points="357,390 485,283 485,497" fill="#E36F1E" fill-opacity=".18" stroke="#E36F1E"/>
-<polygon points="343,390 215,283 215,497" fill="#E36F1E" fill-opacity=".18" stroke="#E36F1E"/>
+<polygon points="368,232 485,134 485,330" fill="#E36F1E" fill-opacity=".18" stroke="#E36F1E"/>
+<polygon points="332,232 215,134 215,330" fill="#E36F1E" fill-opacity=".18" stroke="#E36F1E"/>
 <g stroke="#14201A" stroke-width="1.5">
-<rect x="320" y="110" width="60" height="190" rx="8" fill="#c9d3cb"/>
-<rect x="300" y="150" width="18" height="40" fill="#3a3f3b"/><rect x="382" y="150" width="18" height="40" fill="#3a3f3b"/>
-<rect x="293" y="265" width="24" height="94" fill="#3a3f3b"/><rect x="383" y="265" width="24" height="94" fill="#3a3f3b"/>
-<rect x="317" y="260" width="66" height="75" fill="#e8efe9"/>
+<rect x="320" y="250" width="60" height="190" rx="8" fill="#c9d3cb"/>
+<rect x="300" y="290" width="18" height="40" fill="#3a3f3b"/><rect x="382" y="290" width="18" height="40" fill="#3a3f3b"/>
+<rect x="293" y="405" width="24" height="94" fill="#3a3f3b"/><rect x="383" y="405" width="24" height="94" fill="#3a3f3b"/>
+<rect x="317" y="400" width="66" height="75" fill="#e8efe9"/>
+<rect x="330" y="238" width="40" height="12" fill="#9aa39c"/>
 </g>
-<g stroke="#1F5D3A" stroke-width="3"><line x1="330" y1="340" x2="344" y2="388"/><line x1="370" y1="340" x2="356" y2="388"/></g>
-<rect x="343" y="384" width="14" height="12" fill="#E36F1E"/>
-<circle cx="350" cy="300" r="6" fill="#1F5D3A"/>
-<line x1="350" y1="300" x2="350" y2="390" stroke="#14201A" stroke-dasharray="3 3"/>
-<text x="246" y="430" font-size="11" fill="#14201A">lever arm ≈1.5 m back,</text>
-<text x="246" y="444" font-size="11" fill="#14201A">0.1 m side, 1.75 m down</text>
+<line x1="326" y1="232" x2="374" y2="232" stroke="#1F5D3A" stroke-width="4"/>
+<rect x="328" y="226" width="8" height="12" fill="#E36F1E"/><rect x="364" y="226" width="8" height="12" fill="#E36F1E"/>
+<circle cx="350" cy="430" r="6" fill="#1F5D3A"/>
+<line x1="350" y1="430" x2="350" y2="238" stroke="#14201A" stroke-dasharray="3 3"/>
+<text x="20" y="440" font-size="11" fill="#14201A">lever arm ≈3.4 m forward,</text>
+<text x="20" y="454" font-size="11" fill="#14201A">0.3 m side, 1.55 m down</text>
 <line x1="425" y1="20" x2="425" y2="520" stroke="#14201A" stroke-dasharray="5 4"/>
 <line x1="275" y1="20" x2="275" y2="520" stroke="#14201A" stroke-dasharray="5 4"/>
-<path d="M350 95 L350 40" stroke="#1F5D3A" stroke-width="3" marker-end="url(#arr)"/>
-<text x="358" y="60" font-size="12" fill="#1F5D3A">driving</text><text x="358" y="76" font-size="12" fill="#1F5D3A">north</text>
+<path d="M350 215 L350 160" stroke="#1F5D3A" stroke-width="3" marker-end="url(#arr)"/>
+<text x="358" y="182" font-size="12" fill="#1F5D3A">driving</text><text x="358" y="198" font-size="12" fill="#1F5D3A">north</text>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E36F1E"/></marker></defs>
 <line x1="690" y1="250" x2="560" y2="250" stroke="#E36F1E" stroke-width="3" marker-end="url(#arr)"/>
 <text x="556" y="236" font-size="12" fill="#E36F1E">low morning sun (east)</text>
+<text x="404" y="352" font-size="11" fill="#14201A">front tyre stays out of view</text>
 <text x="490" y="530" font-size="11" fill="#14201A">right camera: backlit face</text>
 <text x="40" y="530" font-size="11" fill="#14201A">left camera: sunlit face, hard shadows</text>
-<text x="432" y="470" font-size="11" fill="#14201A">80° along the row</text>
+<text x="492" y="90" font-size="11" fill="#14201A">80° along the row</text>
 <text x="24" y="16" font-size="11" fill="#4b5a50">trees drawn 1.5 m apart (spacing not yet known)</text>
 </svg>
-<figcaption>Scale 60 px per metre. With the cameras 1.3 m behind the rear axle, the edge of each view clears the rear tyre. Closer than about 1.2 m, the tyre fills the front edge of the low camera's frame, and software has to mask it. For north–south rows in the morning, one side of every pass is backlit whichever way you drive.</figcaption>
+<figcaption>Scale 60 px per metre. The lenses sit about 1 m ahead of the front tyres, so the rear edge of each 80° view clears the tyre and nothing of the tractor is in frame. The GNSS antenna stays on the cab roof, so the lever arm to the cameras is long: a 1° heading error moves trees by about 6 cm. For north–south rows in the morning, one side of every pass is backlit whichever way you drive.</figcaption>
 </figure>
+
+<h2>Front bar compared with the rear hitch mast</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Front tool bar (new)</th><th>Rear hitch mast (previous)</th></tr>
+<tr><td>View</td><td>Nothing in front of the lenses; canopy seen before the tractor disturbs it</td><td>Rear tyre at the edge unless 1.2 m behind the axle; branches already pushed by the cab</td></tr>
+<tr><td>Canopy face, 4.5 m rows</td><td class="num">0.41–3.54 m</td><td class="num">0.05–3.76 m</td></tr>
+<tr><td>Both row sides per pass</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Hitch</td><td>Free: can scan during spraying or mowing at 3–5 km/h</td><td>Busy: scanning is its own pass</td></tr>
+<tr><td>Driver sees the cameras</td><td>Yes</td><td>No</td></tr>
+<tr><td>Dust</td><td>Ahead of the wheel dust</td><td>In the dust trail</td></tr>
+<tr><td>Vibration</td><td>Worst spot; wire‑rope isolators</td><td>Medium</td></tr>
+<tr><td>Lever arm to roof antenna</td><td>≈3.4 m; heading matters more</td><td>≈1.5 m</td></tr>
+<tr><td>Fit</td><td>Adapter plate per weight‑bracket type</td><td>Any Cat 1/2 hitch</td></tr>
+</table></div>
+
+<h3>Risks and mitigations</h3>
+<div class="scroll"><table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Branch strikes at the bar ends</td><td>Spring‑hinged uprights that fold back and return to a stop; foam bumpers on the outer front corners; enclosures at least 0.1 m inside the tractor's outline</td></tr>
+<tr><td>Front weights removed to fit the bar</td><td>Mount in front of the weights where the bracket allows; the rig adds about 30–40 kg ahead of the axle; ask the owner whether the weights must stay</td></tr>
+<tr><td>Overall width and length</td><td>Rig never wider than the tractor minus 0.2 m; about 0.5 m extra length, so check the narrowest headland</td></tr>
+<tr><td>Mud splash from the front tyres</td><td>Lens at least 0.6 m ahead of the tyre; mudguards where fittings exist; hoods; wipe windows before each block</td></tr>
+<tr><td>Calibration lost after a bump</td><td>Paint marks on clamp bolts; 2‑minute daily check against fixed yard targets; two‑direction self‑test on the first row</td></tr>
+<tr><td>Vibration and engine heat haze</td><td>Wire‑rope isolators; lenses at least 15 cm from the grille; IMU logged and rough passes flagged</td></tr>
+</table></div>
 
 <h2>Mounting options compared</h2>
 <div class="scroll"><table>
-<tr><th></th><th>A. Rear hitch mast</th><th>B. Cab roof / ROPS</th><th>C. Front bracket</th><th>D. Towed cart</th><th>E. Clamp bar (PR #16)</th></tr>
-<tr><td>Coverage, 3 m canopy</td><td>Best</td><td>Good at 4.5 m rows, poor at 3.5 m</td><td>Low part only</td><td>Same as A</td><td>Narrow band unless portrait</td></tr>
-<tr><td>Cameras per side</td><td>1, upgradable to 2</td><td>1</td><td>1</td><td>1–2</td><td>1</td></tr>
-<tr><td>Branch strikes</td><td>Low</td><td>High</td><td>Medium</td><td>Low–medium</td><td>Medium–high</td></tr>
-<tr><td>Vibration</td><td>Medium, needs isolators</td><td>Lowest on a cab</td><td>Worst</td><td>Low</td><td>Medium, clamps creep</td></tr>
-<tr><td>Daily on/off</td><td>~15 min, driver</td><td>~15 min with a ladder</td><td>~10 min</td><td>~5 min</td><td>5–10 min, needs recalibration</td></tr>
-<tr><td>Fits common tractors</td><td>Any Cat 1/2 hitch</td><td>Bracket per model</td><td>Varies by brand</td><td>Any drawbar</td><td>Only with a suitable tube</td></tr>
-<tr><td>Works during other jobs</td><td>No</td><td>Yes (spray mist risk)</td><td>Partly</td><td>No</td><td>Yes</td></tr>
-<tr><td>Frame cost</td><td class="num">$150–400</td><td class="num">$150–500</td><td class="num">$100–300</td><td class="num">$800–2,500</td><td class="num">$100–400</td></tr>
+<tr><th></th><th>A. Rear hitch mast</th><th>B. Cab roof / ROPS</th><th>C. Front tool bar (recommended)</th><th>D. Towed cart</th><th>E. Clamp bar (PR #16)</th></tr>
+<tr><td>Coverage, 3 m canopy</td><td>Best</td><td>Good at 4.5 m rows, poor at 3.5 m</td><td>Close to A at 4.5 m rows</td><td>Same as A</td><td>Narrow band unless portrait</td></tr>
+<tr><td>Cameras per side</td><td>1, upgradable to 2</td><td>1</td><td>1, upgradable to 2</td><td>1–2</td><td>1</td></tr>
+<tr><td>Branch strikes</td><td>Low</td><td>High</td><td>Medium, spring hinges</td><td>Low–medium</td><td>Medium–high</td></tr>
+<tr><td>Vibration</td><td>Medium, needs isolators</td><td>Lowest on a cab</td><td>Worst, wire‑rope isolators</td><td>Low</td><td>Medium, clamps creep</td></tr>
+<tr><td>Daily on/off</td><td>~15 min, driver</td><td>~15 min with a ladder</td><td>~10 min, bar stays on</td><td>~5 min</td><td>5–10 min, needs recalibration</td></tr>
+<tr><td>Fits common tractors</td><td>Any Cat 1/2 hitch</td><td>Bracket per model</td><td>Adapter plate per weight bracket</td><td>Any drawbar</td><td>Only with a suitable tube</td></tr>
+<tr><td>Works during other jobs</td><td>No</td><td>Yes (spray mist risk)</td><td>Yes at 3–5 km/h; not with a front loader</td><td>No</td><td>Yes</td></tr>
+<tr><td>Frame cost</td><td class="num">$150–400</td><td class="num">$150–500</td><td class="num">$200–450</td><td class="num">$800–2,500</td><td class="num">$100–400</td></tr>
 </table></div>
 
 <h2>Bill of materials (ballpark, USD)</h2>
 <div class="scroll"><table>
 <tr><th>Group</th><th>Items</th><th>Range</th></tr>
 <tr><td>Electronics already in the plan</td><td>2 × ZED X 2.2 mm, ZED Box Orin NX, simpleRTK2B Fusion with antenna, 4G router, wheel‑speed sensor</td><td class="num">$2,860–4,270</td></tr>
-<tr><td>Mount and install (new)</td><td>Hitch mast, camera plates and hoods, isolators, deflector, 2 × GMSL2 cables, cable protection, protected power kit, GNSS bracket, cab lockbox and tablet holder, calibration kit</td><td class="num">$750–2,000</td></tr>
-<tr><td>Optional, phase 2</td><td>Second camera pair for 2.3 m; 4 × LED work lights with relay and wiring</td><td class="num">$1,300–1,900</td></tr>
-<tr><td><b>Total per unit, without options</b></td><td></td><td class="num"><b>$3,600–6,300</b></td></tr>
+<tr><td>Mount and install (new)</td><td>Front tool bar with adapter plate and quick‑release uprights, camera plates with yaw swivel and hoods, wire‑rope isolators, spring hinges and foam bumpers, 2 × GMSL2 cables, cable protection, protected power kit, GNSS bracket, cab lockbox and tablet holder, calibration kit with yard targets</td><td class="num">$810–2,110</td></tr>
+<tr><td>Optional, phase 2</td><td>Second camera pair for 2.2 m; 4 × LED work lights with relay and wiring</td><td class="num">$1,300–1,900</td></tr>
+<tr><td><b>Total per unit, without options</b></td><td></td><td class="num"><b>$3,700–6,400</b></td></tr>
 </table></div>
 <div class="card flag">Prices are estimates. Vendor sites could not be opened from this environment, so camera and compute prices need quotes. 1 USD ≈ 1.70 AZN.</div>
 
@@ -263,23 +322,26 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <li>4 km/h normal, 3–5 km/h allowed; 3 km/h in July and in low light. Green 3–5, amber 5–6 and red above 6 km/h on the tablet.</li>
 <li>Steady speed in the middle of the alley, no stops.</li>
 <li>Drive every alley, including the outside of the first and last rows of each block.</li>
+<li>Park on the yard mark for the 2‑minute target check before the first block.</li>
 <li>Wipe the lenses with water and a microfibre cloth before each scan, never dry.</li>
-<li>A full 5.1 ha scan takes about 3.5–4 hours including turns.</li>
+<li>A full 5.1 ha scan takes about 3.5–4 hours including turns. It can run during spraying or mowing only if that job is driven at 3–5 km/h.</li>
 </ul>
 
 <h2>Install checklist</h2>
 <ul class="check">
-<li>Tractor photographed and measured: hitch category, battery voltage and location, cab cable entry</li>
+<li>Tractor photographed and measured: front weight bracket (holes, weights on or off), battery voltage and location, cab cable entry</li>
 <li>Row spacing, canopy width, lowest branch and row direction measured in 3 blocks</li>
-<li>Mast on the hitch, mechanical stop set, check chains and brace fitted</li>
-<li>Cameras in portrait, tilt set, hoods and isolators on</li>
-<li>Cables with hitch loop, strain relief, drip loops and connector caps</li>
+<li>Adapter plate on the weight bracket, bar at least 15 cm ahead of the grille, rig inside the tractor's outline</li>
+<li>Uprights at ±0.3 m lens offset and 1.3 m height, spring hinges at their stops, foam bumpers on</li>
+<li>Cameras in portrait, tilt and yaw set, hoods and isolators on</li>
+<li>Cables along the chassis rail, heat sleeve near the exhaust, loops at the hinges, strain relief, drip loops and connector caps</li>
 <li>Battery feed fused within 30 cm, ignition relay, isolated DC‑DC and hold‑up buffer</li>
 <li>GNSS on the roof centre, IMU bolted rigidly, wheel‑speed sensor fitted</li>
 <li>Compute locked in the cab, tablet holder, 4G antenna</li>
 <li>Voltage logged at idle, under load and during an engine restart</li>
-<li>Offsets measured, photographed and entered; depth check at 1 m and 2 m; live‑view check; tyre mask set</li>
-<li>Driver shown Start, End, speed colours and lens cleaning</li>
+<li>Offsets and lever arm measured, photographed and entered; depth check at 1 m and 2 m; live‑view check; tyre and weight mask set</li>
+<li>Yard targets and parking mark set, reference recorded</li>
+<li>Driver shown Start, End, speed colours, the target check, bolt paint marks and lens cleaning</li>
 </ul>
 
 <h2>First field day</h2>
@@ -288,21 +350,24 @@ ul.check li::before{content:"☐ ";color:var(--g)}
 <li>Test row of 10 tagged, hand‑counted trees: tree count 10/10 on every pass, and fruit per face by canopy third.</li>
 <li>The same row at 3, 4 and 5 km/h.</li>
 <li>The same row early in the morning and at midday; compare the east and west faces.</li>
-<li>GNSS track against tape‑measured trunks, with and without wheel speed.</li>
-<li>Compute temperature, voltage dips, bolt paint marks, dust on the lenses after an hour.</li>
+<li>GNSS track against tape‑measured trunks, with and without wheel speed; trunk positions from both directions within 10 cm.</li>
+<li>Compute temperature, voltage dips, bolt paint marks, dust and mud on the lenses after an hour, branch knocks on the uprights.</li>
+<li>Yard target check at the start and end of the day.</li>
 <li>Time the driver's attach and remove.</li>
-<li>One full block, Start to End.</li>
+<li>One full block, Start to End, including the headland turns with the longer front.</li>
 </ol>
 
 <h2>Open questions</h2>
 <ol>
 <li>The real row spacing, lowest‑branch height and row direction at Quba Orchard.</li>
 <li>How many ZED X cameras we have, and with which lens.</li>
-<li>The pilot tractor: model, cab or open, hitch category, and whether the hitch is free on scan days.</li>
+<li>The pilot tractor: exact model, width, and a photo of the front weight bracket. The reference photo shows a John Deere 5‑series‑style tractor; the plan assumes an MTZ‑80/82.</li>
+<li>Whether the front weights must stay on, especially with a sprayer on the hitch.</li>
 <li>Whether scans must be early in the morning, which decides whether lighting is needed now.</li>
-<li>Whether scans will be combined with spraying or mowing.</li>
+<li>Whether scans will run during spraying or mowing, and at what speed.</li>
 <li>Wheel‑speed sensor or visual odometry. PR #16 dropped the sensor; the plan relies on it.</li>
-<li>Who keeps and stores the mast between seasons.</li>
+<li>Whether the owner wants the enclosures out at the tyres as in the photo. In Quba's canopies that loses most of the face, so this plan keeps them near the centreline.</li>
+<li>Who keeps the bar between seasons, and whether it can stay on the tractor.</li>
 </ol>
 
 </div>
