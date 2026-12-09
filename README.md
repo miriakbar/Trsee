@@ -4,6 +4,38 @@ Tractor-mounted orchard scanning: count every tree and every visible fruit, then
 
 This repository holds the product design work so far. There is no production code yet.
 
+## Open everything on your computer
+
+Everything runs from your own computer. Nothing gets published online.
+
+**Download and double-click**
+
+1. Download the ZIP. To get every prototype and document, including the ones still in open pull requests, use [this link](https://github.com/miriakbar/Trsee/archive/refs/heads/cursor/all-in-one-preview-1282.zip) (you need to be signed in to GitHub). For any other branch, pick it in the branch menu on GitHub, then click **Code > Download ZIP**.
+2. Unzip it. On Windows, right-click the ZIP and choose **Extract All** (the launcher won't work from inside the ZIP). On a Mac, Safari usually unzips it for you.
+3. Open the unzipped folder and double-click:
+   - Windows: **Open Trsee (Windows)**
+   - Mac: **Open Trsee (Mac)**
+   - Linux: `open-trsee.sh`
+
+A small terminal window opens and your browser shows a page listing everything. Keep the terminal window open while you look around, and close it when you're done.
+
+The first time, your computer may warn you because the launcher isn't from a known developer:
+
+- **Windows** ("Windows protected your PC"): click **More info**, then **Run anyway**.
+- **Mac** ("can't be opened because it is from an unidentified developer"): right-click the file, choose **Open**, then **Open** again. On macOS 15 and later, if there's no Open button, go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+
+The launchers need Python 3. Macs usually have it already. If it's missing, the launcher tells you how to install it (on Windows, get it from [python.org](https://www.python.org/downloads/) and tick "Add python.exe to PATH" during setup).
+
+**With git instead**
+
+```
+git clone https://github.com/miriakbar/Trsee.git
+cd Trsee
+python3 serve.py
+```
+
+On Windows, use `py serve.py`. The page opens at http://127.0.0.1:8000 (or the next free port). Press Ctrl+C in the terminal to stop.
+
 ## What's here
 
 | Folder | What it is | How to open |
@@ -14,6 +46,7 @@ This repository holds the product design work so far. There is no production cod
 | `docs/trsee-product-journey.html` | End-to-end user journey map, gap review, and screenshot walkthrough (phone + web prototypes) | Open in a browser (images in `docs/product-journey/images/`) |
 | `design/brand-board/` | Brand identity v0.1: logo, colour, type, voice | Source files of a Claude design canvas (`.dc.html`); see the live board link below |
 | `design/archive/first-mockups/` | First static mockups, superseded by the prototypes | Kept for reference only |
+| `index.html`, `serve.py`, `Open Trsee …` | The hub page and the local server behind the launchers | See "Open everything on your computer" above |
 
 Both prototypes are single HTML files with no build step. They load fonts from Google Fonts; everything else is local.
 
