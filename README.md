@@ -46,6 +46,8 @@ On Windows, use `py serve.py`. The page opens at http://127.0.0.1:8000 (or the n
 | `prototypes/web-simple/` | Simpler alternative to the web dashboard: map-first, three tabs (Orchard, Scans, Reports), one side panel that goes from farm to block to tree | Open `index.html` in a browser |
 | `docs/product-vision-mvp-architecture.pdf` | Product vision, MVP scope for Feb–Mar 2027, roadmap, system architecture, admin panel, risks | Any PDF reader |
 | `docs/architecture.md` | End-to-end system architecture: scan process, tractor unit, cloud, data volumes, team split, milestones, interfaces, risks | GitHub renders it, diagrams included |
+| `docs/market-focus-greenhouse-vs-orchard.html` | Greenhouses or orchards: where Trsee should start, and a small greenhouse test (Markdown version alongside) | Open in a browser |
+| `docs/field-implementation.html` | Where the cameras, GPS antenna and computer go on the tractor, with drawings (Markdown version alongside) | Open in a browser |
 | `docs/trsee-product-journey.html` | End-to-end user journey map, gap review, and screenshot walkthrough (phone + web prototypes) | Open in a browser (images in `docs/product-journey/images/`) |
 | `docs/trsee-web-simple-eval.html` | Design evaluation of the current web dashboard next to the simple version, with screenshots | Open in a browser (images in `docs/trsee-web-simple-eval/`) |
 | `design/brand-board/` | Brand identity v0.1: logo, colour, type, voice | Source files of a Claude design canvas (`.dc.html`); see the live board link below |
