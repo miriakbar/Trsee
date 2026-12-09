@@ -20,7 +20,11 @@ What it costs: coverage of the canopy face is slightly lower than with the hitch
 
 ## Reference: front tool-bar rig
 
-The owner shared a photo of a rig they like (reference: front tool-bar rig; the photo is not stored in the repo because its copyright is unknown). What it shows:
+![Front tool-bar rig on a narrow orchard tractor, with a side-facing camera enclosure at each end of the bar](assets/reference-front-toolbar-rig.jpg)
+
+*Reference: front tool-bar rig with two side-facing camera enclosures (owner's photo). In Quba's ~2 m canopies we keep the enclosures near the centreline — see the front views in [`field-implementation.html`](field-implementation.html).*
+
+The owner shared this photo of a rig they like. What it shows:
 
 - A narrow green orchard tractor, John Deere 5-series style, with a cab, in a high-density apple row. A tank sprayer is hitched behind, so the rig runs while another job uses the hitch.
 - A black horizontal bar across the front, mounted on or just above the front weight bracket, at about headlight height. It looks about as wide as the front axle. The right enclosure reaches roughly the outside of the right front tyre. I cannot tell the exact width from the photo.
