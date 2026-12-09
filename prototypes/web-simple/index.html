@@ -237,6 +237,42 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
 .toast{position:fixed;left:50%;bottom:var(--s6);transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:var(--s3) var(--s5);border-radius:var(--r2);font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:90}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* intro: sign-in over the map, then a three-step coach */
+#intro{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:1.15fr 1fr;background:#fff;overflow:auto;transition:opacity .3s}
+#intro.out{opacity:0;pointer-events:none}
+#intro.off{display:none}
+.inArt{position:relative;overflow:hidden;background:#5b6448;min-height:240px}
+.inArt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.inArt .cap{position:absolute;left:var(--s10);right:var(--s10);bottom:var(--s10);color:#fff}
+.inArt .cap b{display:block;font:800 40px/1.05 'Inter Tight';letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.inArt .cap b span{display:block}
+.inArt .cap>span{display:block;margin-top:var(--s3);font-size:15px;opacity:.88}
+.inForm{display:flex;flex-direction:column;justify-content:center;gap:var(--s4);padding:var(--s10) 12%;max-width:560px;width:100%;margin:0 auto}
+.inForm .logo{font-size:24px}
+.inHead{margin:var(--s4) 0 var(--s1)}
+.inHead h1{font:700 28px/1.15 'Inter Tight';letter-spacing:-.02em}
+.inHead p{color:var(--mut);margin-top:var(--s1)}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld input{width:100%;height:44px;border:1px solid var(--line2);border-radius:var(--r2);padding:0 var(--s3);background:#fff}
+.inForm .btn{height:48px;font-size:15px}
+.inForm .demo{font-size:13px;color:var(--mut);text-align:center}
+.inForm .seg{align-self:center;margin-top:var(--s2)}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rot .8s linear infinite;display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+#coach{position:fixed;inset:0;z-index:55;display:none}
+#coach.on{display:block}
+#hole{position:absolute;border-radius:var(--r3);box-shadow:0 0 0 4000px rgba(10,16,12,.55);transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tip{position:absolute;width:320px;max-width:calc(100vw - 32px);background:#fff;border-radius:var(--r3);padding:var(--s5) var(--s5) var(--s4);box-shadow:var(--e2);transition:top .3s,left .3s}
+#tip .stepn{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:var(--s1)}
+#tip h2{font:700 18px/1.25 'Inter Tight';margin-bottom:var(--s2)}
+#tip p{color:var(--mut);margin-bottom:var(--s4)}
+#tip .row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+#tDots{display:flex;gap:5px}
+#tDots i{width:6px;height:6px;border-radius:3px;background:var(--line2)}
+#tDots i.on{width:16px;background:var(--g)}
+.setRow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+@media (prefers-reduced-motion:reduce){#intro,#hole,#tip,.spin{transition:none;animation:none}}
+
 @media (max-width:1365px){:root{--rail:368px}.search input{width:236px}.farmName{display:none}}
 @media (max-width:1180px){.top{gap:var(--s4);padding:0 var(--s4)}.hint{left:auto;right:var(--s4);transform:none}.tabs button{padding:0 var(--s3)}.repGrid{grid-template-columns:1fr}.hero .big{font-size:56px}}
 @media (max-width:960px){
@@ -248,10 +284,14 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  #v-orchard.on{grid-template-columns:1fr;grid-template-rows:56vh auto}
  .rail{border-left:0;border-top:1px solid var(--line)}
  .page{height:auto;padding:var(--s5)}
+ #intro{grid-template-columns:1fr;grid-template-rows:34vh auto}
+ .inArt .cap{left:var(--s5);right:var(--s5);bottom:var(--s5)}
+ .inArt .cap b{font-size:28px}
+ .inForm{padding:var(--s6) var(--s5) var(--s8);justify-content:flex-start}
 }
 @media print{
  body{display:block;overflow:visible;background:#fff}
- .top,#v-orchard,#v-scans,.repGrid>div:first-child,.toast{display:none!important}
+ .top,#v-orchard,#v-scans,.repGrid>div:first-child,.toast,#intro,#coach{display:none!important}
  main,.view,.page{overflow:visible;height:auto;padding:0}
  #v-reports{display:block!important}.pageH{display:none}
  .repGrid{display:block}.card{box-shadow:none}
@@ -259,6 +299,21 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
 </style>
 </head>
 <body>
+<section id="intro" aria-labelledby="inTitle">
+ <div class="inArt"><canvas id="inC" aria-hidden="true"></canvas><div class="cap"><b><span data-t="inCap1">Hər ağacı tanı.</span><span data-t="inCap2">Hər meyvəni say.</span></b><span id="inMeta"></span></div></div>
+ <form class="inForm" id="inForm">
+  <div class="logo"><svg width="32" height="32" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
+  <div class="inHead"><h1 id="inTitle" data-t="inTitle">Xoş gördük, Leyla</h1><p data-t="inSub">Bağınız, ağac-ağac.</p></div>
+  <div class="fld"><label for="inEm" data-t="inEmail">E-poçt</label><input id="inEm" type="email" value="leyla@qubaorchard.az" autocomplete="off"></div>
+  <div class="fld"><label for="inPw" data-t="inPw">Şifrə</label><input id="inPw" type="password" value="demo-demo" autocomplete="off"></div>
+  <button class="btn block" id="inGo" type="submit" data-t="signIn">Daxil ol</button>
+  <div class="demo" data-t="inDemo">Demo hesab. Sadəcə “Daxil ol” düyməsini basın.</div>
+  <div class="seg" role="group" aria-label="Language / Dil / Язык" id="inLang">
+   <button type="button" data-lang="az" lang="az">Azərbaycanca</button><button type="button" data-lang="ru" lang="ru">Русский</button><button type="button" data-lang="en" lang="en">English</button>
+  </div>
+ </form>
+</section>
+
 <a class="skip" href="#main" data-t="skip">Əsas məzmuna keç</a>
 
 <header class="top">
@@ -329,8 +384,11 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  <div class="dlgB">
   <div class="field"><label for="fw"><span data-t="fwL"></span>: <span id="fwV"></span></label><input type="range" id="fw" min="150" max="260" step="5" value="200"><div class="hintTx" data-t="fwHint"></div></div>
   <div class="field"><div class="l" data-t="team"></div><div class="team" id="team"></div></div>
+  <div class="field" style="margin-bottom:0"><div class="l" data-t="introL"></div><div class="setRow"><button class="btn sec sm" id="replay" data-t="replay"></button><button class="btn sec sm" id="signOut" data-t="signOut"></button></div></div>
  </div>
 </dialog>
+
+<div id="coach" role="dialog" aria-modal="true" aria-labelledby="tT"><div id="hole"></div><div id="tip"><div class="stepn" id="tN"></div><h2 id="tT"></h2><p id="tP"></p><div class="row"><div id="tDots" aria-hidden="true"></div><div class="row"><button class="btn sec sm" id="tSkip"></button><button class="btn sm" id="tNext"></button></div></div></div></div>
 
 <dialog id="viewer" aria-labelledby="vTitle">
  <div class="dlgH"><div><h2 id="vTitle" class="mono"></h2><div class="mut" id="vSub" style="font-size:13px"></div></div><button class="ib" data-close data-t-aria="close" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -416,6 +474,9 @@ const TEAM=[['LH','Leyla Həsənova','rOwner'],['NQ','Nigar Quliyeva','rAgro'],[
 /* ---------- language: AZ first, RU, EN ---------- */
 const I18N={
 az:{skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
+ inCap1:'Hər ağacı tanı.',inCap2:'Hər meyvəni say.',inTitle:'Xoş gəlmisiniz, Leyla',inSub:'Bağınız, ağac-ağac.',inEmail:'E-poçt',inPw:'Şifrə',signIn:'Daxil ol',signing:'Daxil olunur…',inDemo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',
+ c1T:'Hər ağac xəritədə',c1P:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Bloka, sonra istənilən ağaca basın.',c2T:'Mövsüm bir rəqəmdə',c2P:'Bütün bağ üzrə gözlənilən məhsul hər skandan sonra yenilənir. Aşağıda baxılmalı yerlər var.',c3T:'Skanlar və hesabatlar',c3P:'Skanlarda traktorun hər gedişi görünür. Hesabatlarda məhsul proqnozunu alıcı üçün PDF və ya Excel kimi yükləyə bilərsiniz.',
+ tOf:'Addım {i} / {n}',tNext:'Növbəti',tSkip:'Keç',tDone:'Başla',introL:'Tanışlıq',replay:'Turu yenidən göstər',signOut:'Çıxış',
  farmMeta:'{ha} ha · {n} blok · 1–3 oktyabr skanı',expH:'Gözlənilən məhsul',range:'Ehtimal olunan aralıq: {lo}–{hi} t',julyWas:'İyul proqnozu {t} t idi',howT:'Necə hesablanır',
  howP1:'Kamera hər ağacda görünən meyvələri sayır. Yarpaq arxasında qalan meyvələr üçün say 1,22-yə vurulur. Bu əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  howP2:'Ton = meyvə sayı × orta meyvə çəkisi ({g} q). Çəkini Ayarlarda dəyişə bilərsiniz.',
@@ -443,6 +504,9 @@ az:{skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesaba
  fwL:'Orta meyvə çəkisi',fwHint:'Ton hesabı bu çəki ilə aparılır.',fwToast:'Gözlənilən məhsul indi {n} t',team:'Komanda',rOwner:'Sahibkar',rAgro:'Aqronom',rDriver:'Sürücü',
  tU:'t',haU:'ha',gU:'q',kgU:'kq',block:'Blok',rowN:'Cərgə {r}',rowTree:'Cərgə {r} · Ağac {k}',photoCap:'Çərçivələr Trsee modelinin tapdığı meyvələrdir.',photoAlt:'{id} ağacının skan fotosu, tapılan meyvələr çərçivədə'},
 ru:{skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
+ inCap1:'Знайте каждое дерево.',inCap2:'Считайте каждый плод.',inTitle:'С возвращением, Лейла',inSub:'Ваш сад, дерево за деревом.',inEmail:'Эл. почта',inPw:'Пароль',signIn:'Войти',signing:'Вход…',inDemo:'Демо-аккаунт. Просто нажмите «Войти».',
+ c1T:'Каждое дерево на карте',c1P:'Цвет сравнивает число плодов на дереве со средним по саду. Нажмите на блок, затем на любое дерево.',c2T:'Сезон в одной цифре',c2P:'Ожидаемый урожай по всему саду обновляется после каждого скана. Ниже — то, что требует внимания.',c3T:'Сканы и отчёты',c3P:'В «Сканах» — каждый проезд трактора. В «Отчётах» прогноз урожая можно скачать в PDF или Excel для покупателя.',
+ tOf:'Шаг {i} из {n}',tNext:'Далее',tSkip:'Пропустить',tDone:'Начать',introL:'Знакомство',replay:'Показать тур снова',signOut:'Выйти',
  farmMeta:'{ha} га · {n} блоков · скан 1–3 октября',expH:'Ожидаемый урожай',range:'Вероятный диапазон: {lo}–{hi} т',julyWas:'В июле прогноз был {t} т',howT:'Как считается',
  howP1:'Камера считает видимые плоды на каждом дереве. Чтобы учесть плоды за листвой, счёт умножается на 1,22. Коэффициент проверен ручным подсчётом на 40 деревьях.',
  howP2:'Тонны = число плодов × средний вес плода ({g} г). Вес можно изменить в настройках.',
@@ -470,6 +534,9 @@ ru:{skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Ск
  fwL:'Средний вес плода',fwHint:'По этому весу считаются тонны.',fwToast:'Ожидаемый урожай теперь {n} т',team:'Команда',rOwner:'Владелец',rAgro:'Агроном',rDriver:'Водитель',
  tU:'т',haU:'га',gU:'г',kgU:'кг',block:'Блок',rowN:'Ряд {r}',rowTree:'Ряд {r} · Дерево {k}',photoCap:'Рамками отмечены плоды, найденные моделью Trsee.',photoAlt:'Фото скана дерева {id}, найденные плоды в рамках'},
 en:{skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
+ inCap1:'Know every tree.',inCap2:'Count every fruit.',inTitle:'Welcome back, Leyla',inSub:'Your orchard, tree by tree.',inEmail:'Email',inPw:'Password',signIn:'Sign in',signing:'Signing in…',inDemo:'Demo account. Just press Sign in.',
+ c1T:'Every tree on the map',c1P:'Colour compares fruit per tree with the orchard average. Click a block, then any tree.',c2T:'The season in one number',c2P:'Expected harvest for the whole orchard, updated after every scan. Below it: places that need a look.',c3T:'Scans and reports',c3P:'Scans lists every tractor run. In Reports you download the harvest forecast as PDF or Excel for buyers.',
+ tOf:'Step {i} of {n}',tNext:'Next',tSkip:'Skip',tDone:'Start',introL:'Intro',replay:'Show the tour again',signOut:'Sign out',
  farmMeta:'{ha} ha · {n} blocks · scanned 1–3 Oct',expH:'Expected harvest',range:'Likely range {lo}–{hi} t',julyWas:'July forecast was {t} t',howT:'How it is calculated',
  howP1:'The camera counts the fruit it can see on each tree. The count is multiplied by 1.22 for fruit hidden behind leaves, a factor checked against hand counts on 40 trees.',
  howP2:'Tonnes = fruit count × average fruit weight ({g} g). You can change the weight in Settings.',
@@ -531,7 +598,7 @@ async function initImagery(){
  let res=null;try{res=await TrseeFields.loadFieldPolygons(BL,trees,W,H);fieldSource=res.source}catch(e){console.warn('Field polygons unavailable',e)}
  if(res&&res.pilotSatellite){try{const im=await loadImg(res.pilotSatellite);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);satSource='pilot'}catch(e){console.warn('Pilot satellite photo failed',e)}}
  $('#attrib').textContent=satSource==='pilot'?'Reference satellite · pilot site, Quba':'Procedural backdrop (offline)';
- fit();renderRail()}
+ fit();renderRail();drawIntro()}
 
 /* ---------- map ---------- */
 const cv=$('#map');let cx,vw=0,vh=0,S=2,TX=0,TY=0,hovT=null;
@@ -761,9 +828,56 @@ function setLang(l){lang=l;try{localStorage.setItem('trsee-simple-lang',l)}catch
  $$('[data-t-ph]').forEach(e=>e.placeholder=T(e.dataset.tPh));
  $$('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.tAria)));
  $('#liveDot').setAttribute('aria-label',T('liveDot'));$('#liveDot').title=T('liveDot');
- $$('#langSeg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- setLayer(layer);renderRail();if(view==='scans')renderScans();if(view==='reports')renderReports();if($('#settings').open)renderSettings()}
-$$('#langSeg [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+ $$('#langSeg [data-lang],#inLang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ $('#inMeta').textContent=`Quba Orchard · ${T('farmMeta',{ha:nf(totalHa,1),n:BL.length})}`;
+ setLayer(layer);renderRail();if(view==='scans')renderScans();if(view==='reports')renderReports();if($('#settings').open)renderSettings();if($('#coach').classList.contains('on'))stepCoach()}
+$$('#langSeg [data-lang],#inLang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* ---------- intro: sign in, then a short coach on first visit ---------- */
+const introOn=()=>!$('#intro').classList.contains('off');
+const appParts=()=>[$('header.top'),$('#main'),$('.skip')];
+function drawIntro(){if(!introOn())return;const[c,w,h]=sizeC($('#inC'));if(!w)return;
+ const qs=BL.map(bboxOf),x0=Math.min(...qs.map(q=>q.x0)),x1=Math.max(...qs.map(q=>q.x1)),y0=Math.min(...qs.map(q=>q.y0)),y1=Math.max(...qs.map(q=>q.y1));
+ const s=Math.max(w/((x1-x0)*1.1),h/((y1-y0)*.75)),tx=w/2-(x0+x1)/2*s,ty=h*.4-(y0+y1)/2*s;
+ const pat=c.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([s/PX,0,0,s/PX,tx-M*s,ty-M*s]));c.fillStyle=pat;c.fillRect(0,0,w,h);
+ c.imageSmoothingQuality='high';c.drawImage(sat,tx-M*s,ty-M*s,(W+2*M)*s,(H+2*M)*s);
+ const rad=Math.max(1.2,Math.min(SP*s*.3,7));
+ for(const t of trees){if(t.miss||!inBlock(t))continue;const x=tx+t.x*s,y=ty+t.y*s;if(x<-10||y<-10||x>w+10||y>h+10)continue;
+  c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.globalAlpha=c.fillStyle===NEUTRAL?.55:1;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
+ c.globalAlpha=1;const g=c.createLinearGradient(0,h*.4,0,h);g.addColorStop(0,'rgba(10,20,14,0)');g.addColorStop(1,'rgba(10,20,14,.78)');c.fillStyle=g;c.fillRect(0,0,w,h)}
+function showIntro(focus){const el=$('#intro');el.classList.remove('off','out');appParts().forEach(e=>e.inert=true);drawIntro();if(focus)$('#inGo').focus()}
+function leaveIntro(){const el=$('#intro');el.classList.add('out');appParts().forEach(e=>e.inert=false);
+ go('orchard');setLvl({k:'farm'});
+ setTimeout(()=>{el.classList.add('off');let seen=null;try{seen=localStorage.getItem('trsee-simple-tour')}catch(e){}if(!seen)startCoach();else cv.focus()},300)}
+$('#inForm').onsubmit=e=>{e.preventDefault();const b=$('#inGo');b.innerHTML=`<span class="spin"></span>${T('signing')}`;b.disabled=true;
+ setTimeout(()=>{b.textContent=T('signIn');b.disabled=false;leaveIntro()},600)};
+
+const COACH=[
+ {el:'#map',t:'c1T',p:'c1P',inset:true},
+ {el:'#rail .hero',t:'c2T',p:'c2P'},
+ {el:'.tabs',t:'c3T',p:'c3P'}];
+let ci=0;
+function startCoach(){ci=0;go('orchard');setLvl({k:'farm'});$('#coach').classList.add('on');appParts().forEach(e=>e.inert=true);requestAnimationFrame(stepCoach)}
+function endCoach(){$('#coach').classList.remove('on');appParts().forEach(e=>e.inert=false);try{localStorage.setItem('trsee-simple-tour','1')}catch(e){}cv.focus()}
+function stepCoach(){const s=COACH[ci],el=$(s.el);if(!el){endCoach();return}el.scrollIntoView({block:'nearest'});
+ const r=el.getBoundingClientRect(),p=s.inset?-32:6,hole=$('#hole'),tip=$('#tip');
+ Object.assign(hole.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
+ $('#tN').textContent=T('tOf',{i:ci+1,n:COACH.length});$('#tT').textContent=T(s.t);$('#tP').textContent=T(s.p);
+ $('#tSkip').textContent=T('tSkip');$('#tSkip').style.visibility=ci===COACH.length-1?'hidden':'';
+ $('#tNext').textContent=ci===COACH.length-1?T('tDone'):T('tNext');
+ $('#tDots').innerHTML=COACH.map((_,i)=>`<i class="${i===ci?'on':''}"></i>`).join('');
+ const vw2=innerWidth,vh2=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight,g=12,cl=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));let L,Y;
+ if(s.inset){L=r.left+48;Y=r.top+96}
+ else if(r.left-p-tw-g>=16){L=r.left-p-tw-g;Y=r.top}
+ else if(r.bottom+p+g+th<=vh2-16){L=r.left;Y=r.bottom+p+g}
+ else{L=r.left;Y=r.top-p-g-th}
+ tip.style.left=cl(L,16,vw2-tw-16)+'px';tip.style.top=cl(Y,16,vh2-th-16)+'px';$('#tNext').focus()}
+$('#tNext').onclick=()=>{ci++;ci<COACH.length?stepCoach():endCoach()};
+$('#tSkip').onclick=endCoach;
+$('#coach').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();endCoach()}});
+addEventListener('resize',()=>{drawIntro();if($('#coach').classList.contains('on'))stepCoach()});
+$('#replay').onclick=()=>{$('#settings').close();startCoach()};
+$('#signOut').onclick=()=>{$('#settings').close();showIntro(true)};
 
 document.addEventListener('keydown',e=>{if(view!=='orchard'||document.querySelector('dialog[open]'))return;const tag=document.activeElement.tagName;
  if(e.key==='Escape'&&tag!=='INPUT'){if(lvl.k==='tree')setLvl({k:'block',b:lvl.t.b});else if(lvl.k!=='farm')setLvl({k:'farm'})}
@@ -771,7 +885,9 @@ document.addEventListener('keydown',e=>{if(view!=='orchard'||document.querySelec
 
 new ResizeObserver(()=>{if(view==='orchard')sizeMap()}).observe(cv);
 setLang(lang);sizeMap();initImagery();
-document.fonts&&document.fonts.ready.then(draw);
+// ?intro=0 or #app opens the app directly, for links and screenshots
+if(/[?&]intro=0\b/.test(location.search)||location.hash==='#app')$('#intro').classList.add('off');else showIntro();
+document.fonts&&document.fonts.ready.then(()=>{draw();drawIntro()});
 window.__trsee={farmTons,julyTons,BL,totalMiss,setLvl,setLayer,go,setLang,trees};
 }
 </script>
