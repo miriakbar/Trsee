@@ -121,7 +121,7 @@ flowchart TD
 ```
 
 1. **Detection.** One YOLO-family detector with at least two classes, `fruit` and `trunk`. July fruitlets are small and green on green, so they likely need their own model weights and tiled inference at full resolution; October apples can run at lower input size.
-2. **Depth filter.** The stereo camera gives depth per pixel. Detections beyond the near row (for example deeper than 2.8 m when the camera is about 1.8 m from the canopy) are dropped. This stops fruit on the next row, seen through gaps, from being counted twice.
+2. **Depth filter.** The stereo camera gives depth per pixel. Detections beyond the near row (for example deeper than about 2.8 m, the back of the near row's canopy, when the lens is about 0.8 m from the canopy face in 4.2 m rows; see `docs/field-implementation.md`) are dropped. This stops fruit on the next row, seen through gaps, from being counted twice.
 3. **Tracking.** Each fruit is seen in many frames: at 1.4 m/s and 15 fps the camera moves about 9 cm per frame, and a fruit stays in view for 20 to 30 frames. A tracker (ByteTrack or similar) links detections into tracks; one track is one fruit. The tractor's motion is known from odometry, so the expected pixel shift of a fruit at depth Z is close to `focal_px * speed * dt / Z`. Feeding that into the tracker's motion model removes most identity switches. Tracks shorter than a minimum length are dropped as noise.
 4. **3D position.** Each track gets a position in the row frame: distance along the row `s`, height, and depth. This uses the camera pose (GNSS/INS position, heading, wheel odometry, plus the measured camera-to-antenna offset).
 5. **Trunk-to-tree matching.** Trunk tracks give a list of `s` positions along the row. Matching them to the frozen map's slots is a 1D ordered alignment: a small offset and scale correction plus dynamic programming or Hungarian assignment, with the order of trunks fixed. GNSS only has to identify the alley (4.2 m apart, easy even for plain GPS) and keep along-row error under half a tree spacing (0.8 m), which is where RTK helps. Trunk order then fixes any remaining drift. Slots with no matched trunk in two consecutive scans become `missing` candidates for review.
@@ -179,7 +179,7 @@ flowchart LR
 | Power | 12 V from tractor via a wide-input DC-DC with ignition sense, plus a small UPS (supercap or LiFePO4) for 60 s of clean shutdown | Cranking dips and ignition-off without shutdown are the most likely causes of corrupted files. |
 | Connectivity | 4G router with Wi-Fi AP (Teltonika class) | The AP serves the tablet. The 4G link carries NTRIP corrections, telemetry and uploads. Joins yard Wi-Fi as a client when in range. |
 | Time | GNSS PPS into the Orin, chrony disciplining the system clock | At 1.4 m/s, 10 ms of clock error is 1.4 cm of position error. Target under 5 ms between camera timestamps and GNSS. |
-| Enclosure | IP65 box for compute, sun shade, lens hoods, vibration mounts; camera bar per PR #16 | Quba summers reach 30 to 35 C in the shade; a box in the sun gets much hotter and the Orin throttles. Dust on lenses is a daily issue. |
+| Enclosure | IP65 box for compute in the cab; front tool bar on the front weight bracket with two side-facing camera enclosures (sun hoods, wire-rope dampers, spring-hinged uprights), per `docs/field-implementation.md` | Quba summers reach 30 to 35 C in the shade; a box in the sun gets much hotter and the Orin throttles. Dust on lenses is a daily issue. |
 
 **Why two cameras instead of one.** With one side-looking camera and the usual serpentine driving pattern (up one alley, down the next), the camera faces the same row on the way up and on the way back. That covers both faces of every other row and misses the rows in between completely. Getting both faces of every row with one camera means driving every alley twice. Two cameras, one per side, cover both faces of every row by driving every alley once. On this farm that is the difference between about 12 km and about 24 km of driving per scan. The second camera costs far less than the extra tractor and driver hours over a season.
 
@@ -189,7 +189,7 @@ flowchart LR
 - Always log raw GNSS observations (UBX RXM-RAWX). Processing is not real-time, so positions can be corrected afterwards (PPK) against a base station log. This removes the need for live 4G in the orchard.
 - Corrections: AzPOS NTRIP over 4G where signal allows; otherwise a cheap base station at the farm (a second F9P on a fixed mount, surveyed in once). The plan asks what the ZED Box Orin Nano with F9P in the 7 Dec cart was for; a farm base station is a good use for the F9P.
 
-**Camera calibration.** Intrinsics come from the factory. Extrinsics (camera to GNSS antenna offset and rotation) are measured on mounting, and checked with a self-test: drive one row in both directions and compare trunk positions from each side. They should agree within about 10 cm. A larger gap means the offset, the clock sync or the mount has moved.
+**Camera calibration.** Intrinsics come from the factory. Extrinsics (camera to GNSS antenna offset and rotation) are measured on mounting. With the cameras on the front tool bar and the antenna on the cab roof, the lever arm is about 3.4 m forward, 0.3 m to each side and 1.55 m down, so a 1° heading error moves a tree by about 6 cm; each frame uses the full roll, pitch and heading from the F9R. Extrinsics are checked with a self-test: drive one row in both directions and compare trunk positions from each side. They should agree within about 10 cm. A larger gap means the offset, the clock sync or the mount has moved. A 2-minute check against fixed targets in the yard at the start of each scan day catches a knocked camera before the scan.
 
 ### 2.2 Driver app (tablet)
 
@@ -338,7 +338,7 @@ Per unit hardware. Prices are rough list prices from memory, in EUR, and need re
 | 2 TB industrial NVMe | 150 to 300 |
 | 4G router with Wi-Fi | 150 to 300 |
 | Power: DC-DC with ignition sense, UPS, fusing | 150 to 300 |
-| Enclosure, camera bar, mounts, GMSL cables, lens hoods | 400 to 900 |
+| Enclosure, front tool bar, mounts, GMSL cables, lens hoods | 400 to 900 |
 | Driver tablet | 200 to 350 |
 | **Unit total** | **about 4,200 to 6,400** |
 | Farm base station (optional): F9P, antenna, mount | 300 to 600 |
@@ -361,7 +361,7 @@ The GPU workstation is the better buy for the pilot: raw video arrives on SSD an
 
 | Area | Embedded engineer | Data scientist |
 | --- | --- | --- |
-| Rig mechanics, camera bar, mounts, enclosure, thermal | Owns | Reviews field of view and distance to canopy |
+| Rig mechanics, front tool bar, mounts, enclosure, thermal | Owns | Reviews field of view and distance to canopy |
 | Power, ignition sense, clean shutdown | Owns | |
 | Cameras: drivers, sync, exposure settings, recording | Owns | Sets image requirements (resolution, fps, exposure limits) |
 | Camera extrinsics and the two-direction self-test | Owns the procedure | Owns the residual check in the pipeline |
