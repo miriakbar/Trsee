@@ -839,7 +839,7 @@ const introOn=()=>!$('#intro').classList.contains('off');
 const appParts=()=>[$('header.top'),$('#main'),$('.skip')];
 function drawIntro(){if(!introOn())return;const[c,w,h]=sizeC($('#inC'));if(!w)return;
  const qs=BL.map(bboxOf),x0=Math.min(...qs.map(q=>q.x0)),x1=Math.max(...qs.map(q=>q.x1)),y0=Math.min(...qs.map(q=>q.y0)),y1=Math.max(...qs.map(q=>q.y1));
- const s=Math.max(w/((x1-x0)*1.1),h/((y1-y0)*.75)),tx=w/2-(x0+x1)/2*s,ty=h*.4-(y0+y1)/2*s;
+ const s=Math.max(h/((y1-y0)*1.15),w/((x1-x0)*4)),tx=w/2-(x0+x1)/2*s,ty=h*.46-(y0+y1)/2*s;
  const pat=c.createPattern(field,'repeat');pat.setTransform(new DOMMatrix([s/PX,0,0,s/PX,tx-M*s,ty-M*s]));c.fillStyle=pat;c.fillRect(0,0,w,h);
  c.imageSmoothingQuality='high';c.drawImage(sat,tx-M*s,ty-M*s,(W+2*M)*s,(H+2*M)*s);
  const rad=Math.max(1.2,Math.min(SP*s*.3,7));
