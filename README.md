@@ -60,10 +60,12 @@ All prototypes switch between Azerbaijani, Russian and English (sign-in screen, 
 
 `prototypes/web-simple/` tries a calmer layout for the same owner and agronomist, built around four questions: how much harvest to expect, where the problems are, which trees are missing, and how to share a report.
 
+- **Intro.** The app opens on the same sign-in screen as the web dashboard: the orchard map on the left, a prefilled demo account for Leyla Həsənova on the right, and a language switch. On the first visit a three-step tour follows (the map, the expected harvest, the Scans and Reports tabs). Settings can replay the tour or sign out. Add `?intro=0` to the URL to open the app directly.
+
 - **Orchard** is the home screen. The satellite map fills the page, and each block shows its expected tonnes. The side panel has one large number (239 t), a short "Needs a look" list, and the six blocks. Click a block or a problem and the panel moves to that block: tonnes, weak rows, fruit by row, and photos of live trees in the chosen row. Click a tree for its photo and counts. A back link returns to the level above, and Esc does the same.
 - **Scans** lists tractor runs. Click a finished run to open its first block on the map.
 - **Reports** has three report types (harvest forecast, replant list, tree data), a block picker, a preview, and buttons to download or copy a link.
-- Settings (gear icon) holds the fruit weight used for tonnes, and the team list.
+- Settings (gear icon) holds the fruit weight used for tonnes, the team list, and the tour and sign-out buttons.
 - The July forecast (254 t, using the 0.74 share of July fruitlets that reach harvest) and the 1.22 hidden-fruit factor are explained under "How it is calculated" beneath the main number.
 - Azerbaijani is the default language. `img` and `shared` are symlinks to the web dashboard's photos and the shared field outlines.
 - Serve the folder over HTTP (for example `python3 -m http.server`) to see the pilot satellite photo. Opened straight from disk, the map falls back to a drawn backdrop.

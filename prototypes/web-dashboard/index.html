@@ -376,35 +376,35 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   <div class="fld"><label for="pw" data-t="pw">Password</label><input id="pw" type="password" value="demo-demo" autocomplete="off"></div>
   <button class="btn" id="siGo" type="submit" data-t="signIn">Sign in</button>
   <div class="mut" style="font-size:13px;text-align:center" data-t="demo">Demo account. Just press Sign in.</div>
-  <div class="seg" id="siLang" style="align-self:center;margin-top:8px" role="group" aria-label="Language"><button type="button" data-lang="az">Azərbaycan</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en" class="on">English</button></div>
+  <div class="seg" id="siLang" style="align-self:center;margin-top:8px" role="group" data-t-aria="langL" aria-label="Language"><button type="button" data-lang="az">Azərbaycanca</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en" class="on">English</button></div>
  </form>
 </section>
 
-<a class="skipLink" href="#main">Skip to main content</a>
+<a class="skipLink" href="#main" data-t="skipMain">Skip to main content</a>
 <div id="shell">
- <aside class="sb" aria-label="Farm navigation">
+ <aside class="sb" data-t-aria="aFarmNav" aria-label="Farm navigation">
   <div class="logo" style="padding:0 4px"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg><span class="t" style="font-size:20px">trsee</span></div>
-  <nav class="navStrip" id="nav" aria-label="Primary">
-   <button data-p="overview" title="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t" data-t="nOverview">Home</span></button>
-   <button data-p="map" title="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg><span class="t" data-t="nMap">Map</span></button>
-   <button data-p="blocks" title="Blocks"><span class="badge" aria-label="2 blocks need attention">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="t" data-t="nBlocks">Blocks</span></button>
-   <button data-p="scans" title="Scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
-   <button data-p="reports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/></svg><span class="t" data-t="nReports">Reports</span></button>
+  <nav class="navStrip" id="nav" data-t-aria="aPrimary" aria-label="Primary">
+   <button data-p="overview" data-t-title="nOverview" title="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="t" data-t="nOverview">Home</span></button>
+   <button data-p="map" data-t-title="nMap" title="Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/></svg><span class="t" data-t="nMap">Map</span></button>
+   <button data-p="blocks" data-t-title="nBlocks" title="Blocks"><span class="badge" data-t-aria="aBadge" aria-label="2 blocks need attention">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="t" data-t="nBlocks">Blocks</span></button>
+   <button data-p="scans" data-t-title="nScans" title="Scans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span class="t" data-t="nScans">Scans</span></button>
+   <button data-p="reports" data-t-title="nReports" title="Reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/></svg><span class="t" data-t="nReports">Reports</span></button>
   </nav>
   <div class="sbScroll">
    <div class="sbSearchWrap hidden" id="sbSearchWrap">
-    <label class="sbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Tree ID, e.g. B03-R04-T012" aria-label="Find a tree by ID" autocomplete="off" aria-controls="sugg"></label>
+    <label class="sbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Tree ID, e.g. B03-R04-T012" data-t-aria="aFind" aria-label="Find a tree by ID" autocomplete="off" aria-controls="sugg"></label>
     <div class="sugg" id="sugg" role="listbox"></div>
    </div>
    <details class="sbFold" id="blocksFold" open>
     <summary><span data-t="sbBlocks">Blocks</span><span class="mut t" id="sbBlockCount">6</span></summary>
     <div class="sbFoldBody blockData">
-     <div class="blockFilters" id="sbSeasonFilter"><select id="sbYear" aria-label="Season year"><option>2026</option></select><select id="sbScan" aria-label="Scan date"><option value="oct">3 Oct scan</option><option value="jul">14 Jul scan</option></select></div>
+     <div class="blockFilters" id="sbSeasonFilter"><select id="sbYear" data-t-aria="seasonYear" aria-label="Season year"><option>2026</option></select><select id="sbScan" data-t-aria="scanDate" aria-label="Scan date"><option value="oct" data-t="scanOct">3 Oct scan</option><option value="jul" data-t="scanJul">14 Jul scan</option></select></div>
      <div class="blockList" id="sbBlockList"></div>
     </div>
    </details>
   </div>
-  <button class="me" data-p="settings" id="meBtn" aria-label="Settings"><span class="av" aria-hidden="true">LH</span><div><b style="font-size:13px;display:block">Leyla Həsənova</b><span style="font-size:12px;color:var(--mut)">Quba Orchard</span></div></button>
+  <button class="me" data-p="settings" id="meBtn" data-t-aria="nSettings" aria-label="Settings"><span class="av" aria-hidden="true">LH</span><div><b style="font-size:13px;display:block">Leyla Həsənova</b><span style="font-size:12px;color:var(--mut)">Quba Orchard</span></div></button>
  </aside>
 
  <main id="main">
@@ -416,7 +416,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
     <div class="heroBand" id="heroBand"></div>
     <div class="kpis" id="kpis"></div>
    </div>
-   <div class="blockStrip" id="ovBlockStrip" aria-label="Blocks at a glance"></div>
+   <div class="blockStrip" id="ovBlockStrip" data-t-aria="aStrip" aria-label="Blocks at a glance"></div>
    <div class="ovRow">
     <div class="card" id="ovActivity" style="box-shadow:var(--shadow-sm)"></div>
     <div class="card" id="ovRoadmap" style="box-shadow:var(--shadow-sm)"></div>
@@ -430,7 +430,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 
   <!-- map -->
   <section class="page" id="p-map">
-   <canvas id="mapc" aria-label="Orchard map. Click a tree to open it."></canvas>
+   <canvas id="mapc" data-t-aria="aMap" aria-label="Orchard map. Click a tree to open it."></canvas>
    <div class="mapTopBar" id="mapTopBar"></div>
    <div class="mapCoach" id="mapCoach">
     <h3 data-t="coachT">Open a block</h3>
@@ -445,17 +445,17 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
     <div class="legend" id="legend"></div>
    </div>
    <div class="mapFabBar">
-    <button type="button" id="fabLayers" aria-label="Toggle layers" title="Layers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></button>
+    <button type="button" id="fabLayers" data-t-aria="aToggleLayers" aria-label="Toggle layers" data-t-title="aLayers" title="Layers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></button>
     <div class="fabStack">
-     <button type="button" id="zin" aria-label="Zoom in">+</button>
-     <button type="button" id="zout" aria-label="Zoom out">−</button>
-     <button type="button" id="zfit" aria-label="Show whole farm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+     <button type="button" id="zin" data-t-aria="aZin" aria-label="Zoom in">+</button>
+     <button type="button" id="zout" data-t-aria="aZout" aria-label="Zoom out">−</button>
+     <button type="button" id="zfit" data-t-aria="aZfit" aria-label="Show whole farm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
    </div>
    <div class="mapAttrib" id="mapAttrib"></div>
    <div class="blkpick" id="blkpick" hidden></div>
    <div id="hov"></div>
-   <aside id="tp" aria-label="Tree details"></aside>
+   <aside id="tp" data-t-aria="aTreeDet" aria-label="Tree details"></aside>
   </section>
 
   <!-- blocks -->
@@ -502,8 +502,8 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
     <div class="card" style="padding:16px 20px">
      <h3 style="font:600 15px Inter;margin-bottom:14px" data-t="unitsLang">Units and language</h3>
      <div class="lbl" style="margin-top:0"><span data-t="avgFw">Average fruit weight</span> <span class="mut" style="font-weight:500" data-t="usedT">used for tonnes</span></div>
-     <div class="row"><input id="fw" type="range" min="140" max="280" step="5" value="200" style="flex:1;accent-color:#1F5D3A" aria-label="Average fruit weight in grams"><b class="num" id="fwV" style="width:64px;text-align:right">200 g</b></div>
-     <div class="lbl" data-t="langL">Language</div><div class="seg" id="lang"><button data-lang="az">Azərbaycan</button><button data-lang="ru">Русский</button><button data-lang="en" class="on">English</button></div>
+     <div class="row"><input id="fw" type="range" min="140" max="280" step="5" value="200" style="flex:1;accent-color:#1F5D3A" data-t-aria="aFw" aria-label="Average fruit weight in grams"><b class="num" id="fwV" style="width:64px;text-align:right">200 g</b></div>
+     <div class="lbl" data-t="langL">Language</div><div class="seg" id="lang"><button data-lang="az">Azərbaycanca</button><button data-lang="ru">Русский</button><button data-lang="en" class="on">English</button></div>
      <div class="lbl" data-t="tourL">Tour</div><button class="btn sec" id="replay" data-t="replay">Show the tour again</button>
      <div class="lbl" data-t="account">Account</div><button class="btn sec" id="signOut" data-t="signOut">Sign out</button>
     </div>
@@ -511,14 +511,14 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   </section>
  </main>
  <div class="orchardAi" id="orchardAi">
-  <div class="orchardAiSheet" id="orchardAiSheet" role="region" aria-label="Trsee assistant conversation">
+  <div class="orchardAiSheet" id="orchardAiSheet" role="region" data-t-aria="aAiConv" aria-label="Trsee assistant conversation">
    <div class="orchardAiHead">
     <div class="orchardAiBrand">
      <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
      <div><b data-t="aiBrand">Trsee assistant</b><span data-t="aiSub">Answers from your latest scans</span></div>
     </div>
     <button type="button" class="orchardAiNew" id="newChatBtn" data-t="sbChat">New chat</button>
-    <button type="button" class="orchardAiIconBtn" id="orchardAiMin" aria-label="Minimize Trsee assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="orchardAiIconBtn" id="orchardAiMin" data-t-aria="aAiMin" aria-label="Minimize Trsee assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
    </div>
    <div class="chatLog" id="chatLog"></div>
    <div class="chatHints" id="chatHints"></div>
@@ -528,14 +528,14 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
     <span class="orchardAiGlyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.2 3.6L17 8l-3.8 1.2L12 13l-1.2-3.8L7 8l3.8-1.2L12 3z" fill="#fff"/><path d="M8 18c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
     <span class="t" data-t="aiBrand">Trsee assistant</span>
    </button>
-   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh" aria-label="Message Trsee assistant"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+   <form class="chatForm" id="chatForm"><input id="chatIn" type="text" placeholder="Ask about yield, weak rows…" autocomplete="off" data-t-ph="chatPh" data-t-aria="aAiMsg" aria-label="Message Trsee assistant"><button type="submit" data-t-aria="aSend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
   </div>
  </div>
 </div>
 
 <div id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Scan details"></aside>
-<div id="viewer" role="dialog" aria-modal="true" aria-label="Tree photo"><div class="vt"><div><div class="mono" id="vId" style="font-weight:600;font-size:15px"></div><div id="vSub" style="font-size:13px;opacity:.7"></div></div><div class="row"><div class="seg" id="vFace"><button data-f="0" class="on" data-t="closeUp">Close-up</button><button data-f="1" data-t="full">Full frame</button></div><button class="x" id="vClose" aria-label="Close">✕</button></div></div><img id="vImg" alt="Scan photo with detected fruit outlined"><div class="cap" id="vCap"></div></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" data-t-aria="aScanDet" aria-label="Scan details"></aside>
+<div id="viewer" role="dialog" aria-modal="true" data-t-aria="aPhoto" aria-label="Tree photo"><div class="vt"><div><div class="mono" id="vId" style="font-weight:600;font-size:15px"></div><div id="vSub" style="font-size:13px;opacity:.7"></div></div><div class="row"><div class="seg" id="vFace"><button data-f="0" class="on" data-t="closeUp">Close-up</button><button data-f="1" data-t="full">Full frame</button></div><button class="x" id="vClose" data-t-aria="close" aria-label="Close">✕</button></div></div><img id="vImg" alt="Scan photo with detected fruit outlined"><div class="cap" id="vCap"></div></div>
 <div id="tour"><div id="hole"></div><div id="tip"><h3 id="tT"></h3><p id="tP"></p><div class="row" style="justify-content:space-between"><div id="tD"></div><div class="row" style="gap:6px"><button class="btn sec" id="tSkip" style="height:34px">Skip</button><button class="btn" id="tNext" style="height:34px">Next</button></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -544,7 +544,8 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const fmt=n=>n.toLocaleString('en-US');
+// Chrome ships without Azerbaijani number data; de-DE matches the az CLDR separators (1.234,5)
+const fmt=(n,d=0)=>Number(n).toLocaleString({az:'de-DE',ru:'ru-RU'}[document.documentElement.lang]||'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)};
 const sgn=n=>(n>0?'+':'')+n;
 const ICON={dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
@@ -634,8 +635,8 @@ async function stitchEsriSatCanvas(){const z=17,tw=256,world=tw*2**z;
  const c=sat.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(tmp,sx,sy,swPx,shPx,0,0,sat.width,sat.height);
  drawSatTracks(c,satRng);drawSatFieldOutlines(c)}
 function updateMapAttrib(){const el=$('#mapAttrib');if(!el)return;
- const fld=fieldSource==='pilot'?' · Six fields selected on reference satellite':fieldSource==='osm'?' · Field parcels © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>':fieldSource==='bundled'?' · Pilot field outlines (48.51°E, 41.36°N)':'';
- el.innerHTML=satImagery==='pilot'?'Reference satellite · crop analytics on selected strips'+fld:satImagery==='esri'?`Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>${fld}`:satImagery==='bundled'?`Local satellite photo${fld}`:'Procedural backdrop (offline)'}
+ const fld=fieldSource==='pilot'?' · '+T('attSix'):fieldSource==='osm'?' · '+T('attParcels')+' © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>':fieldSource==='bundled'?' · '+T('attOutlines')+' (48.51°E, 41.36°N)':'';
+ el.innerHTML=satImagery==='pilot'?T('attPilot')+fld:satImagery==='esri'?`${T('attImagery')} © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>${fld}`:satImagery==='bundled'?`${T('attLocal')}${fld}`:T('attProc')}
 function refreshSatelliteSurfaces(){drawSignin();refreshFarmThumb();if(page==='map')draw();if(page==='overview')renderOverview();$$('[data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]));updateMapAttrib()}
 function refreshFarmThumb(){const cv=$('#farmTh');if(!cv)return;const c=cv.getContext('2d');c.drawImage(sat,M*PX,(M+(H-W)/2)*PX,W*PX,W*PX,0,0,80,80)}
 async function initSatelliteImagery(){buildProceduralSatCanvas();refreshSatelliteSurfaces();
@@ -678,55 +679,55 @@ function sizeC(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio|
 
 
 /* ---------- language (localization-design): AZ first, RU, EN ---------- */
-const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Skanlar',nReports:'Hesabatlar',nSettings:'Ayarlar',setSub:'Təsərrüfat, komanda, vahidlər',
+const I18N={az:{aFarmNav:'Bağ naviqasiyası',aPrimary:'Əsas bölmələr',aBadge:'Diqqət tələb edən 2 blok',aFind:'Ağacı ID ilə tapın',aStrip:'Bloklar bir baxışda',aMap:'Bağ xəritəsi. Ağacı açmaq üçün ona basın.',aToggleLayers:'Qatları göstər və ya gizlət',aLayers:'Qatlar',aZin:'Yaxınlaşdır',aZout:'Uzaqlaşdır',aZfit:'Bütün bağı göstər',aTreeDet:'Ağac haqqında',aFw:'Orta meyvə çəkisi, qramla',aAiConv:'Trsee köməkçisi ilə söhbət',aAiMin:'Trsee köməkçisini kiçilt',aAiMsg:'Trsee köməkçisinə yazın',aSend:'Göndər',aScanDet:'Skan təfərrüatları',aPhoto:'Ağacın fotosu',sbNew:'Yeni hesabat',sbBlocks:'Blok məlumatları',mapInfra:'Xəritə qatları',mapHint:'Yan paneldən blok seçin və ya xəritədə yaşıl zolağa basın.',coachT:'Blok açın',coachP:'Yan paneldən blok seçin və ya saylar, fotolar və cərgələr üçün xəritədə zolağa basın.',coachSkip:'Təlimatı keç',coachCta:'Bloku aç',skipMain:'Əsas məzmuna keç',seasonYear:'Mövsüm ili',scanDate:'Skan tarixi',scanOct:'3 oktyabr skanı',scanJul:'14 iyul skanı',sbItem:'{n} meyvə/ağac · 1 skan · {ha} ha · {d}',mapMeta:'{n} blok · {t} ağac · {ha} ha',kTreesS:'{n} blokda sayılıb',kMissS:'Ağac yerlərinin {p}%-i · yenidən əkin siyahısı hazırdır',cardVs:'bağa nisbətən {p}%',cardMiss:'{n} itkin',kGaps:'Ağaclar və boşluqlar',kGapsS:'{r} cərgə · {m} itkin ({p}%)',runsShown:'Göstərilən gedişlər',allPasses:'Bütün traktor gedişləri',treesCov:'Əhatə olunan ağaclar',haList:'Bu siyahıda {ha} ha',inProg:'Davam edir',upCloud:'Skan buluda yüklənir',allProc:'Siyahıdakı bütün skanlar emal edilib',attPilot:'İstinad peyk şəkli · seçilmiş zolaqlarda məhsul analitikası',attSix:'peyk şəklində altı sahə seçilib',attParcels:'Sahə sərhədləri',attOutlines:'Pilot sahələrin konturları',attImagery:'Şəkil',attLocal:'Yerli peyk şəkli',attProc:'Çəkilmiş fon (oflayn)',nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Skanlar',nReports:'Hesabatlar',nSettings:'Ayarlar',setSub:'Bağ, komanda, vahidlər',
  hOverview:'İcmal',hBlocks:'Bloklar',hScans:'Skanlar',hReports:'Hesabatlar',hSettings:'Ayarlar',sBlocks:'Hər blokun son skanı',sScans:'Bütün traktor gedişləri, ən yenisi əvvəldə',sReports:'Hesabatı seçin, baxın, yükləyin',
- signIn:'Daxil ol',siSub:'Bağınız, ağac-ağac.',email:'E-poçt',pw:'Şifrə',demo:'Demo hesab. Sadəcə Daxil ol düyməsini basın.',signing:'Daxil olunur…',
+ signIn:'Daxil ol',siSub:'Bağınız, ağac-ağac.',email:'E-poçt',pw:'Şifrə',demo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',signing:'Daxil olunur…',
  kExp:'Gözlənilən məhsul',kRange:'ehtimal olunan aralıq',kTrees:'Sayılmış ağaclar',kMiss:'İtkin və ya quru',needs:'Diqqət tələb edir',oMap:'Bağ xəritəsi',mapOpen:'Bağ xəritəsini aç',blkTableShow:'Tam müqayisə cədvəlini göstər',blkTableHide:'Cədvəli gizlət',
  lChange:'İyuldan bəri qalan meyvə',all:'Hamısı',month:'Bu ay',sLow:'Ən az meyvəli ağaclar',sNone:'“{q}” tapılmadı. Format: B03-R04-T012',
  next:'Növbəti',skip:'Keç',done:'Hazır',of:'{i} / {n}',
- t1:'Mövsüm dörd rəqəmdə',p1:'Hər skan bütün təsərrüfat üçün gözlənilən məhsulu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Birinə klikləyin, birbaşa ora gedin.',
- t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni təsərrüfat ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca klikləyin.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
- t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.',
+ t1:'Mövsüm dörd rəqəmdə',p1:'Hər skan bütün bağ üzrə gözlənilən məhsulu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələri və itkin ağacları sistem özü tapır. Birinə basın, birbaşa ora keçin.',
+ t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca basın.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
+ t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açıb cərgələr üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya yenidən əkin siyahısını PDF və ya Excel kimi yükləyin.',
  tU:'t',haU:'ha',mU:'m',gU:'q',kgU:'kq',block:'Blok',today:'Bu gün',export:'İxrac',allBlocks:'Bütün bloklar',ovSubJ:'Meyvəcik sayı, 14–15 iyul',
- ovSubO:'Yığımdan əvvəlki say, 1–3 oktyabr skanı',ovCapJ:'İyulda ağac başına meyvəcik, təsərrüfat ortalaması ilə müqayisədə',
- ovCapO:'Ağac başına meyvə, təsərrüfat ortalaması ilə müqayisədə',farmSub:'{ha} ha · {n} blok',kFruitlets:'Ağac başına meyvəcik',kFruit:'Ağac başına meyvə',
+ ovSubO:'Yığımdan əvvəlki say, 1–3 oktyabr skanı',ovCapJ:'İyulda ağac başına meyvəcik, bağ ortalaması ilə müqayisədə',
+ ovCapO:'Ağac başına meyvə, bağ ortalaması ilə müqayisədə',farmSub:'{ha} ha · {n} blok',kFruitlets:'Ağac başına meyvəcik',kFruit:'Ağac başına meyvə',
  kAfterDrop:'İyun tökülməsindən sonra sayılıb',kSince:'iyuldan bəri {p}',kHaIn:'{n} blokda {ha} ha',kSpots:'ağac yerlərinin {p}%-i',att1:'Blok 4, cərgə 18–24',
  att2:'Blok 3, cərgə 4 və 17',attLess:'Blokun qalan hissəsindən {p}% az meyvə',attMiss:'{n} itkin ağac',attMissP:'Yenidən əkin siyahısı hazırdır',thHa:'Hektar',
- thTrees:'Ağaclar',thMiss:'İtkin',thVs:'təsərrüfata görə',thExp:'Gözlənilir',thScanned:'Skan',thStatus:'Status',lowRows:'Zəif cərgələr',ok:'Qaydasında',
- scannedOn:'{v} · {ha} ha · skan: {d}',openMap2:'Xəritədə aç',tPerHa:'hektara {n} t',vsFarmAvg:'təsərrüfat ortalamasına görə {p}',rowsSpots:'{r} cərgə · {n} ağac yeri',
- spots:'yerlərin {p}%-i',byRow:'Cərgələr üzrə ağac başına meyvə',clickRow:'Cərgəyə klikləyin',nLow:'{n} zəif cərgə',nLow1:'1 zəif cərgə',
- lowTxt:'Cərgə {r} blok ortalamasından 15%-dən çox aşağıdır.',lowTxt1:'Cərgə {r} blok ortalamasından 15%-dən çox aşağıdır.',
- noLow:'Blok ortalamasından xeyli aşağı cərgə yoxdur.',treeMap:'Ağac xəritəsi',clickTree:'Ağaca klikləyin',missTitle:'İtkin və ya quru ağaclar',
+ thTrees:'Ağaclar',thMiss:'İtkin',thVs:'bağa nisbətən',thExp:'Gözlənilir',thScanned:'Skan',thStatus:'Status',lowRows:'Zəif cərgələr',ok:'Qaydasında',
+ scannedOn:'{v} · {ha} ha · skan: {d}',openMap2:'Xəritədə aç',tPerHa:'hektara {n} t',vsFarmAvg:'bağ ortalamasına nisbətən {p}',rowsSpots:'{r} cərgə · {n} ağac yeri',
+ spots:'yerlərin {p}%-i',byRow:'Cərgələr üzrə ağac başına meyvə',clickRow:'Cərgəyə basın',nLow:'{n} zəif cərgə',nLow1:'1 zəif cərgə',
+ lowTxt:'{r} saylı cərgələr blok ortalamasından 15%-dən çox aşağıdır.',lowTxt1:'{r} saylı cərgə blok ortalamasından 15%-dən çox aşağıdır.',
+ noLow:'Blok ortalamasından xeyli aşağı cərgə yoxdur.',treeMap:'Ağac xəritəsi',clickTree:'Ağaca basın',missTitle:'İtkin və ya quru ağaclar',
  dlReplant:'Yenidən əkin siyahısını yüklə',thTree:'Ağac',thRow:'Cərgə',thSeen:'Son görülmə',rowTreeL:'Cərgə {r}, ağac {k}',notFound2:'Son 2 skanda tapılmayıb',
- showMap:'Xəritədə göstər',showing:'{n} ağacdan 8-i göstərilir. Hamısı yenidən əkin siyahısındadır.',blockAvg:'blok ortası {n}',low:'az',rowN:'Cərgə {r}',
- rowAria:'Cərgə {r}: ağac başına {v} meyvə',rowPhotos:'Cərgə {r} skan fotoları',rowStat:'{n} ağac · ağac başına {v} meyvə · bloka görə {d}',fruitN:'{n} meyvə',
- lFruit:'Meyvə',lMiss:'İtkin',lSat:'Peyk',qPh:'Ağac tapın, məs. B03-R04-T012',legVsAvg:'təsərrüfat ortalaması ({n}) ilə',legVs:'təsərrüfat ortalaması ilə',
- legLo:'−15% və az',legHi:'+15% və çox',legDrop:'çox töküb',legKept:'çox saxlayıb',legMiss:'{n} itkin və ya quru ağac',legSat:'Yalnız peyk. İstənilən ağaca klikləyin.',
- zoomed:'Yaxınlaşdırıldı. İndi ağaca klikləyin.',missingT:'İtkin',rowTreeDot:'Cərgə {r} · Ağac {k}',prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',
+ showMap:'Xəritədə göstər',showing:'{n} ağacdan 8-i göstərilir. Hamısı yenidən əkin siyahısındadır.',blockAvg:'blok ortalaması {n}',low:'az',rowN:'Cərgə {r}',
+ rowAria:'Cərgə {r}: ağac başına {v} meyvə',rowPhotos:'Cərgə {r} skan fotoları',rowStat:'{n} ağac · ağac başına {v} meyvə · bloka nisbətən {d}',fruitN:'{n} meyvə',
+ lFruit:'Meyvə',lMiss:'İtkin',lSat:'Peyk',qPh:'Ağac tapın, məs. B03-R04-T012',legVsAvg:'bağ ortalaması ({n}) ilə müqayisədə',legVs:'bağ ortalaması ilə müqayisədə',
+ legLo:'−15% və daha az',legHi:'+15% və daha çox',legDrop:'çox töküb',legKept:'çox saxlayıb',legMiss:'{n} itkin və ya quru ağac',legSat:'Yalnız peyk. İstənilən ağaca basın.',
+ zoomed:'Yaxınlaşdırıldı. İndi ağaca basın.',missingT:'İtkin',rowTreeDot:'Cərgə {r} · Ağac {k}',prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',
  close:'Bağla',stripL:'{n} ağac · bu ağac qara rəngdədir',treeK:'Ağac {k}',openBlk:'Blok {n} səhifəsi',copyId:'ID-ni kopyala',noTreeH:'Bu yerdə ağac yoxdur',
- noTreeP:'İyul və oktyabr skanlarında tapılmayıb. Yenidən əkin siyahısına əlavə edildi.',openPhoto:'Fotonu aç',visible:'görünən meyvə',vsRow:'cərgəyə görə {d}',
- west:'qərb tərəfi',east:'şərq tərəfi',expected:'gözlənilir',season:'Bu mövsüm',harvest:'Yığım',height:'hündürlük',canopy:'çətir',rowAvg:'cərgə ortası',
- copied:'{id} kopyalandı',closeUp:'Yaxın plan',full:'Tam kadr',vCapTile:'Pilot skandan kadr. Çərçivələr Trsee modelinin tapdığı meyvələrdir.',
- vCapTree:'Çərçivələr Trsee modelinin tapdığı meyvələrdir · bu ağacda {n} meyvə sayılıb',thDate:'Tarix',thDriver:'Sürücü',thArea:'Sahə',thTime:'Müddət',
+ noTreeP:'İyul və oktyabr skanlarında tapılmayıb. Yenidən əkin siyahısına əlavə edildi.',openPhoto:'Fotonu aç',visible:'görünən meyvə',vsRow:'cərgəyə nisbətən {d}',
+ west:'qərb tərəfi',east:'şərq tərəfi',expected:'gözlənilir',season:'Bu mövsüm',harvest:'Yığım',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortalaması',
+ copied:'{id} kopyalandı',closeUp:'Yaxın plan',full:'Tam kadr',vCapTile:'Pilot skandan kadr. Çərçivələr Trsee modelinin tapdığı meyvələri göstərir.',
+ vCapTree:'Çərçivələr Trsee modelinin tapdığı meyvələri göstərir · bu ağacda {n} meyvə sayılıb',thDate:'Tarix',thDriver:'Sürücü',thArea:'Sahə',thTime:'Müddət',
  dur:'{h} saat {m} dəq',durM:'{m} dəq',uploading:'Yüklənir {p}%',processed:'Emal edilib',scannedLeg:'Skan edilib',notInScan:'Bu skanda yoxdur',treesW:'ağac',
- hectares:'hektar',driving:'sürüş',details:'Təfərrüat',unitL:'Traktor və cihaz',unitV:'TR-A01 · Trsee cihazı 0007',crop:'Bitki',apple:'Alma',speed:'Orta sürət',
- speedV:'4.1 km/saat',gps:'GPS dəqiqliyi',readySoon:'Nəticələr təxminən 10 dəqiqəyə hazır olacaq',seeResults:'Nəticələrə xəritədə bax',tplHarvest:'Məhsul proqnozu',
+ hectares:'hektar',driving:'sürüş',details:'Təfərrüatlar',unitL:'Traktor və cihaz',unitV:'TR-A01 · Trsee cihazı 0007',crop:'Bitki',apple:'Alma',speed:'Orta sürət',
+ speedV:'4,1 km/saat',gps:'GPS dəqiqliyi',readySoon:'Nəticələr təxminən 10 dəqiqəyə hazır olacaq',seeResults:'Nəticələrə xəritədə bax',tplHarvest:'Məhsul proqnozu',
  tplHarvestD:'Bloklar üzrə ton, alıcılar və anbar üçün',tplBlock:'Blok hesabatı',tplBlockD:'Bir blok üçün cərgələr, zəif yerlər və fotolar',
  tplReplant:'Yenidən əkin siyahısı',tplReplantD:'Hər itkin ağac və onun yeri',tplData:'Ağac məlumatları',tplDataD:'Hər ağac və onun sayları, öz təhliliniz üçün',
  tplFruitlet:'Meyvəcik sayı',scanL:'Skan',formatL:'Format',recent:'Son hesabatlar',dlBtn:'Yüklə: {n} ({f})',allBlocksL:'bütün bloklar',blocksL:'bloklar {b}',
  blockL:'blok {b}',preSub:'Yığımdan əvvəlki skan, 1–3 oktyabr 2026 · {s}',expRange:'gözlənilir ({lo}–{hi} t)',visCounted:'görünən meyvə sayılıb',thVariety:'Sort',
  thFptS:'Meyvə/ağac',thTonnes:'Ton',thTha:'t/ha',
- footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1.22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla kalibrlənib.',
+ footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1,22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  blkReport:'Blok {n} hesabatı',fptL:'ağac başına meyvə',missTrees:'itkin ağac',replantSub:'{n} ağac · {s}',thTreeId:'Ağac ID',andMore:'və daha {n}',
  dataSub:'{n} sətir · hər ağaca bir',preview26:'İlk 26 sətrin önizləməsi',downloading:'Yüklənir…',printPdf:'PDF kimi saxlamaq üçün çap pəncərəsi açılır',
  csvXl:'CSV kimi yükləndi, Excel-də açılır',dlDone:'Hesabat yükləndi',saved:'Hesabat saxlanıldı',cancelled:'Yükləmə ləğv edildi',team:'Komanda',invite:'Dəvət et',
  unitsLang:'Vahidlər və dil',avgFw:'Orta meyvə çəkisi',usedT:'ton hesabı üçün',langL:'Dil',tourL:'Tur',replay:'Turu yenidən göstər',account:'Hesab',signOut:'Çıxış',
- thName:'Ad',thRole:'Rol',thUses:'İstifadə edir',rOwner:'Sahibkar',rAgro:'Aqronom',rDriver:'Sürücü',uWeb:'Veb',uPhone:'Telefon tətbiqi',uBoth:'Veb, telefon tətbiqi',
+ thName:'Ad',thRole:'Rol',thUses:'İstifadə edir',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',uWeb:'Veb',uPhone:'Telefon tətbiqi',uBoth:'Veb, telefon tətbiqi',
  fwToast:'Gözlənilən məhsul indi {n} t',inviteToast:'Dəvət linki kopyalandı',
- qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca toxunun',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
- pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
- sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaçlar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'İyul meyvəciklərindən ton: 0.74 hissəsi yığıma çatır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, defisit və zəif cərgələr skanlarla izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB + dərinlik kameraları kabin üstü kronşteyndə — sürücü yalnız Başlat və Bitir basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Yolda',actPub:'Blok {n} dərc edildi',actPubS:'3 okt yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul hesablaması paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',hBlocks:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
- ru:{nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
+ qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca basın',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və yenidən əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
+ pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər sətir traktorun bir gedişidir. Xəritədə əhatəni görmək üçün sətrə basın.',pReports:'Şablon seçin, parametrləri tənzimləyin, yükləyin və ya PDF kimi çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
+ sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaclar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'Ton iyul meyvəciklərindən hesablanır: onların 74%-i yığıma qədər ağacda qalır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, qida çatışmazlığı və zəif cərgələr skan şəkillərindən izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB və dərinlik kameraları kabinin üstündəki kronşteyndədir — sürücü yalnız “Başlat” və “Bitir” düymələrini basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Davam edir',actPub:'Blok {n} dərc edildi',actPubS:'3 okt · yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul proqnozu paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',hBlocks:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
+ ru:{aFarmNav:'Навигация по саду',aPrimary:'Основные разделы',aBadge:'2 блока требуют внимания',aFind:'Найти дерево по ID',aStrip:'Обзор блоков',aMap:'Карта сада. Нажмите на дерево, чтобы открыть его.',aToggleLayers:'Показать или скрыть слои',aLayers:'Слои',aZin:'Приблизить',aZout:'Отдалить',aZfit:'Показать весь сад',aTreeDet:'Сведения о дереве',aFw:'Средний вес плода в граммах',aAiConv:'Разговор с помощником Trsee',aAiMin:'Свернуть помощника Trsee',aAiMsg:'Сообщение помощнику Trsee',aSend:'Отправить',aScanDet:'Детали скана',aPhoto:'Фото дерева',sbNew:'Новый отчёт',sbBlocks:'Данные по блокам',mapInfra:'Слои карты',mapHint:'Выберите блок на боковой панели или нажмите на зелёную полосу на карте.',coachT:'Откройте блок',coachP:'Выберите блок на боковой панели или нажмите на полосу на карте, чтобы увидеть счёт, фото и ряды.',coachSkip:'Пропустить подсказку',coachCta:'Открыть блок',skipMain:'Перейти к содержанию',seasonYear:'Год сезона',scanDate:'Дата скана',scanOct:'Скан 3 октября',scanJul:'Скан 14 июля',sbItem:'{n} плодов/дер. · 1 скан · {ha} га · {d}',mapMeta:'блоков: {n} · деревьев: {t} · {ha} га',kTreesS:'Посчитано в блоках: {n}',kMissS:'{p}% мест под деревья · список на подсадку готов',cardVs:'{p}% к саду',cardMiss:'пропавших: {n}',kGaps:'Деревья и пропуски',kGapsS:'рядов: {r} · пропавших: {m} ({p}%)',runsShown:'Показано проездов',allPasses:'Все проезды трактора',treesCov:'Охвачено деревьев',haList:'{ha} га в этом списке',inProg:'В процессе',upCloud:'Скан загружается в облако',allProc:'Все сканы в списке обработаны',attPilot:'Эталонный спутниковый снимок · аналитика по выбранным полосам',attSix:'на снимке выбрано шесть полей',attParcels:'Границы полей',attOutlines:'Контуры пилотных полей',attImagery:'Снимки',attLocal:'Локальный спутниковый снимок',attProc:'Нарисованный фон (офлайн)',nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
  kExp:'Ожидаемый урожай',kRange:'вероятный диапазон',kTrees:'Деревьев посчитано',kMiss:'Пропавшие или сухие',needs:'Требует внимания',oMap:'Карта сада',mapOpen:'Открыть карту сада',blkTableShow:'Показать полную таблицу',blkTableHide:'Скрыть таблицу',
@@ -774,7 +775,7 @@ const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Ska
  qaMapB:'Открыть карту',qaMapS:'Нажмите на дерево — фото и счёт',qaAlertB:'3 замечания',qaAlertS:'Слабые ряды и список подсадки',qaRepB:'Поделиться отчётом',qaRepS:'PDF или Excel для покупателей',
  pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки',
  sbChat:'Новый чат',aiBrand:'Помощник Trsee',aiSub:'Ответы по последним сканам',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай',ovAct:'Недавняя активность',ovRoad:'Дорожная карта',ovRoadL:'Позже',ovYield:'Прогноз урожая',ovYieldD:'Тонны по июльской завязи: до уборки доходит 0.74. На обзоре показан как предпросмотр.',ovHealth:'Здоровье насаждений',ovHealthD:'Стресс, дефициты и слабые ряды по данным сканов.',ovHard:'Крепление на трактор',ovHardD:'RGB и глубина над кабиной — водителю достаточно «Старт» и «Стоп».',actUp1:'Скан блока 1 загружается',ovRoadC:'MVP · фев–мар 2027',mvpPlan:'MVP · в планах',kFcast:'Прогноз (предпросмотр MVP)',allScans:'Все сканы',actUp:'Скан блока {n} загружается',actUpS:'Элвин М. · TR-A01 · осталось ~{m} мин',actFly:'В пути',actPub:'Блок {n} опубликован',actPubS:'3 окт, перед уборкой · {n} деревьев',actOpen:'Открыть ›',actShare:'Оценка урожая отправлена',actShareS:'PDF покупателю · 6 дек',hPre:'скан перед уборкой',hFl:'подсчёт завязи',hBlocks:'{n} блоков',hFpt:'{n} плодов/дерево',hardAlt:'RGB- и глубинные камеры на тракторе в ряду сада'},
- en:{nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
+ en:{aFarmNav:'Farm navigation',aPrimary:'Primary',aBadge:'2 blocks need attention',aFind:'Find a tree by ID',aStrip:'Blocks at a glance',aMap:'Orchard map. Click a tree to open it.',aToggleLayers:'Toggle layers',aLayers:'Layers',aZin:'Zoom in',aZout:'Zoom out',aZfit:'Show whole farm',aTreeDet:'Tree details',aFw:'Average fruit weight in grams',aAiConv:'Trsee assistant conversation',aAiMin:'Minimize Trsee assistant',aAiMsg:'Message Trsee assistant',aSend:'Send message',aScanDet:'Scan details',aPhoto:'Tree photo',skipMain:'Skip to main content',seasonYear:'Season year',scanDate:'Scan date',scanOct:'3 Oct scan',scanJul:'14 Jul scan',sbItem:'{n} fruit/tree · 1 scan · {ha} ha · {d}',mapMeta:'{n} blocks · {t} trees · {ha} ha',kTreesS:'Counted across {n} blocks',kMissS:'{p}% of tree spots · replant ready',cardVs:'{p}% vs farm',cardMiss:'{n} missing',kGaps:'Trees & gaps',kGapsS:'{r} rows · {m} missing ({p}%)',runsShown:'Runs shown',allPasses:'All tractor passes',treesCov:'Trees covered',haList:'{ha} ha in this list',inProg:'In progress',upCloud:'Uploading scan to the cloud',allProc:'All listed scans processed',attPilot:'Reference satellite · crop analytics on selected strips',attSix:'Six fields selected on reference satellite',attParcels:'Field parcels',attOutlines:'Pilot field outlines',attImagery:'Imagery',attLocal:'Local satellite photo',attProc:'Procedural backdrop (offline)',nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
  kExp:'Expected harvest',kRange:'likely range',kTrees:'Trees counted',kMiss:'Missing or dead',needs:'Needs a look',oMap:'Orchard map',mapOpen:'Open orchard map',blkTableShow:'Show full comparison table',blkTableHide:'Hide table',
@@ -826,21 +827,22 @@ const T=(k,v={})=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x
 const MON={en:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',az:'yan fev mar apr may iyn iyl avq sen okt noy dek',ru:'янв фев мар апр мая июн июл авг сен окт ноя дек'};
 const dt=s=>s==='Today'?T('today'):s.replace(/\b[A-Z][a-z]{2}\b/,m=>MON[lang].split(' ')[MON.en.split(' ').indexOf(m)]||m);
 function setLang(l){lang=l;try{localStorage.setItem('trsee-web-lang',l)}catch(e){}document.documentElement.lang=l;
- $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('[data-d]').forEach(e=>e.textContent=dt(e.dataset.d));$('#q').placeholder=T('qPh');$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+ $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$$('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.tAria)));$$('[data-t-title]').forEach(e=>e.title=T(e.dataset.tTitle));$$('[data-d]').forEach(e=>e.textContent=dt(e.dataset.d));$('#q').placeholder=T('qPh');$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
  if($('#chatIn')&&I18N[l].chatPh)$('#chatIn').placeholder=T('chatPh');
+ renderSidebarBlocks();updateMapChrome();updateMapAttrib();
  if(typeof page!=='undefined'&&$('#signin').classList.contains('off'))go(page===null?'overview':page,page==='block'?curBlock:undefined);setLayer(layer);if(sel)openTree(sel)}
 
 /* ---------- navigation ---------- */
 let page='overview',curBlock=3,mapSelectedBlock=3;
-function renderSidebarBlocks(){const el=$('#sbBlockList');if(!el)return;const yr=season==='oct'?'3 Oct':'14 Jul';el.innerHTML=BL.map(b=>`<button type="button" class="blockItem${mapSelectedBlock===b.n?' on':''}" data-sb-b="${b.n}"><b>Block ${b.n} · ${b.v}</b><span class="mut">${b.per} fruit/tree · 1 scan · ${b.ha} ha · ${yr} 2026</span></button>`).join('');
+function renderSidebarBlocks(){const el=$('#sbBlockList');if(!el)return;const yr=dt(season==='oct'?'3 Oct 2026':'14 Jul 2026');el.innerHTML=BL.map(b=>`<button type="button" class="blockItem${mapSelectedBlock===b.n?' on':''}" data-sb-b="${b.n}"><b>${T('block')} ${b.n} · ${b.v}</b><span class="mut">${T('sbItem',{n:b.per,ha:fmt(b.ha,1),d:yr})}</span></button>`).join('');
  $$('#sbBlockList [data-sb-b]').forEach(btn=>btn.onclick=()=>{go('map');selectMapBlock(+btn.dataset.sbB)});
  const sc=$('#sbBlockCount');if(sc)sc.textContent=String(BL.length)}
 function updateMapChrome(){const bar=$('#mapTopBar');if(!bar)return;
- bar.innerHTML=`<p class="meta"><b>Quba Orchard</b> · ${BL.length} blocks · ${fmt(totalTrees)} trees · ${totalHa.toFixed(1)} ha</p><p class="hint">${T('mapHint')}</p>`;
+ bar.innerHTML=`<p class="meta"><b>Quba Orchard</b> · ${T('mapMeta',{n:BL.length,t:fmt(totalTrees),ha:fmt(totalHa,1)})}</p><p class="hint">${T('mapHint')}</p>`;
  const coach=$('#mapCoach');if(coach){let hide=0;try{hide=localStorage.getItem('trsee-map-coach')}catch(e){}coach.classList.toggle('off',!!hide||page!=='map')}}
 function positionMapBlockHud(){const hud=$('#mapBlockHud');if(!hud||page!=='map'||!mapSelectedBlock){hud?.classList.remove('on');return}
  const b=BL[mapSelectedBlock-1];let cx,cy;if(b.poly&&b.poly.length){cx=b.poly.reduce((s,p)=>s+p.x,0)/b.poly.length;cy=b.poly.reduce((s,p)=>s+p.y,0)/b.poly.length}else{cx=b.x+b.w/2;cy=b.y+b.len/2}
- hud.style.left=(TX+cx*S)+'px';hud.style.top=(TY+cy*S)+'px';$('#mapBlockLbl').textContent=`Block ${b.n} · ${b.v}`;hud.classList.toggle('on',S<14&&!pageMap.classList.contains('tp'))}
+ hud.style.left=(TX+cx*S)+'px';hud.style.top=(TY+cy*S)+'px';$('#mapBlockLbl').textContent=`${T('block')} ${b.n} · ${b.v}`;hud.classList.toggle('on',S<14&&!pageMap.classList.contains('tp'))}
 function selectMapBlock(n){mapSelectedBlock=n;curBlock=n;renderSidebarBlocks();const b=BL[n-1];if(page==='map'){focusBlock(b);positionMapBlockHud()}else draw()}
 function hideMapCoach(){try{localStorage.setItem('trsee-map-coach','1')}catch(e){}$('#mapCoach')?.classList.add('off')}
 const exportBtnHtml=()=>`<button class="btn sec" data-go="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="export">${T('export')}</span></button>`;
@@ -913,8 +915,8 @@ function renderOverview(){
  $$('#heroBand [data-qa]').forEach(b=>b.onclick=()=>{const q=b.dataset.qa;if(q==='map')go('map');else if(q==='reports')go('reports');else $('#attCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
  $('#kpis').innerHTML=`
  <div class="card kpi accent"><div class="l">${T(jul?'kFruitlets':'kFruit')}</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?T('kAfterDrop'):T('kSince',{p:'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span>'})}</div></div>
- <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">Counted across ${BL.length} blocks</div></div>
- <div class="card kpi warn"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${(totalMiss/totalTrees*100).toFixed(1)}% of tree spots · replant ready</div></div>`;
+ <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">${T('kTreesS',{n:BL.length})}</div></div>
+ <div class="card kpi warn"><div class="l">${T('kMiss')}</div><div class="v">${totalMiss}</div><div class="s">${T('kMissS',{p:fmt(totalMiss/totalTrees*100,1)})}</div></div>`;
  $('#att').innerHTML=`
  <button data-a="4"><span class="ic">${ICON.warn}</span><span><b>${T('att1')}</b><span>${T('attLess',{p:rowGap(BL[3],BL[3].weak)})}</span></span></button>
  <button data-a="3"><span class="ic">${ICON.warn}</span><span><b>${T('att2')}</b><span>${T('attLess',{p:rowGap(BL[2],BL[2].weak)})}</span></span></button>
@@ -957,10 +959,10 @@ function blockTable(compact){
 function bindBlockRows(sel){$$(sel+' [data-b]').forEach(r=>{r.tabIndex=0;r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});$$(sel+' [data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]))}
 function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
  b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1,(t.y-b.y)*ky-1,2,2)})}
-function blockCard(b){const p=pct(b.per),ton=tonsOf(b).toFixed(1),flag=b.weak.length?'warn':'';
- return`<button type="button" class="card blockCard ${flag}" data-b="${b.n}"><div class="bh"><div><b>Block ${b.n}</b><div class="mut" style="font-size:12px;margin-top:2px">${b.v}</div></div><canvas class="thumbC" width="80" height="80" data-th="${b.n}" style="width:48px;height:48px;border-radius:8px"></canvas></div>
- <div class="row" style="justify-content:space-between;align-items:baseline"><span class="num" style="font-size:26px">${ton}<small style="font-size:14px;color:var(--mut);font-weight:600"> t</small></span><span class="${p<=-5?'down':'mut'}" style="font-weight:600;font-size:13px">${sgn(p)}% vs farm</span></div>
- <div class="meta"><span>${b.per} fruit/tree</span><span>${b.miss} missing</span>${b.weak.length?`<span class="chip warn" style="height:22px;padding:0 8px">Low rows</span>`:'<span class="chip" style="height:22px;padding:0 8px">OK</span>'}</div></button>`}
+function blockCard(b){const p=pct(b.per),ton=fmt(tonsOf(b),1),flag=b.weak.length?'warn':'';
+ return`<button type="button" class="card blockCard ${flag}" data-b="${b.n}"><div class="bh"><div><b>${T('block')} ${b.n}</b><div class="mut" style="font-size:12px;margin-top:2px">${b.v}</div></div><canvas class="thumbC" width="80" height="80" data-th="${b.n}" style="width:48px;height:48px;border-radius:8px"></canvas></div>
+ <div class="row" style="justify-content:space-between;align-items:baseline"><span class="num" style="font-size:26px">${ton}<small style="font-size:14px;color:var(--mut);font-weight:600"> ${T('tU')}</small></span><span class="${p<=-5?'down':'mut'}" style="font-weight:600;font-size:13px">${T('cardVs',{p:sgn(p)})}</span></div>
+ <div class="meta"><span>${T('hFpt',{n:b.per})}</span><span>${T('cardMiss',{n:b.miss})}</span>${b.weak.length?`<span class="chip warn" style="height:22px;padding:0 8px">${T('lowRows')}</span>`:`<span class="chip" style="height:22px;padding:0 8px">${T('ok')}</span>`}</div></button>`}
 let blkTableOpen=false;
 function renderBlocks(){
  $('#blockGrid').innerHTML=BL.map(blockCard).join('');
@@ -979,9 +981,9 @@ function renderBlock(n){curBlock=n;const b=BL[n-1],p=pct(b.per),TB=tonsOf(b);
  $('#p-block').innerHTML=`
  <div class="crumb"><button data-go="blocks">${T('nBlocks')}</button> / ${T('block')} ${n}</div>
  <div class="kpis">
-  <div class="card kpi accent"><div class="l">${T('kExp')}</div><div class="v">${TB.toFixed(1)}<small>${T('tU')}</small></div><div class="s">${T('tPerHa',{n:(TB/b.ha).toFixed(1)})}</div></div>
+  <div class="card kpi accent"><div class="l">${T('kExp')}</div><div class="v">${fmt(TB,1)}<small>${T('tU')}</small></div><div class="s">${T('tPerHa',{n:(TB/b.ha).toFixed(1)})}</div></div>
   <div class="card kpi"><div class="l">${T('kFruit')}</div><div class="v">${b.per}</div><div class="s">${T('vsFarmAvg',{p:`<span class="${p<0?'down':'up'}" style="font-weight:600">${sgn(p)}%</span>`})}</div></div>
-  <div class="card kpi ${b.miss?'warn':''}"><div class="l">Trees & gaps</div><div class="v">${fmt(b.live)}</div><div class="s">${b.rows} rows · ${b.miss} missing (${(b.miss/b.count*100).toFixed(1)}%)</div></div></div>
+  <div class="card kpi ${b.miss?'warn':''}"><div class="l">${T('kGaps')}</div><div class="v">${fmt(b.live)}</div><div class="s">${T('kGapsS',{r:b.rows,m:b.miss,p:fmt(b.miss/b.count*100,1)})}</div></div></div>
  <div class="bhead" style="grid-template-columns:1.5fr 1fr">
   <div class="card"><div class="ch"><h3>${T('byRow')}</h3><span class="mut" style="font-size:13px">${T('clickRow')}</span></div><svg id="rowChart" viewBox="0 0 760 250" style="width:100%;display:block;padding:8px 12px 12px"></svg>
    <div class="mut" style="font-size:13px;padding:0 20px 16px">${lowRows.length?`<span class="chip warn" style="margin-right:6px">${lowRows.length>1?T('nLow',{n:lowRows.length}):T('nLow1')}</span> ${T(lowRows.length>1?'lowTxt':'lowTxt1',{r:lowRows.join(', ')})}`:T('noLow')}</div></div>
@@ -1110,10 +1112,10 @@ function bindScanSeg(){$$('#scanSeg [data-f]').forEach(b=>{b.classList.toggle('o
 function renderScans(){const list=SCANS.map((s,i)=>[s,i]).filter(([s])=>scanF==='all'||s.date==='Today');
  const live=SCANS.filter(s=>s.st==='up').length,trees=list.reduce((a,[s])=>a+s.trees,0),area=list.reduce((a,[s])=>a+s.ha,0);
  $('#scanKpis').innerHTML=`
- <div class="card kpi accent"><div class="l">Runs shown</div><div class="v">${list.length}</div><div class="s">${scanF==='month'?'This month':'All tractor passes'}</div></div>
- <div class="card kpi"><div class="l">Trees covered</div><div class="v">${fmt(trees)}</div><div class="s">${area.toFixed(1)} ha in this list</div></div>
- <div class="card kpi" style="${live?'border-left:3px solid var(--blue)':''}"><div class="l">In progress</div><div class="v">${live}</div><div class="s">${live?'Uploading scan to the cloud':'All listed scans processed'}</div></div>`;
- $('#scanTbl').innerHTML=`<thead><tr><th>${T('thDate')}</th><th>${T('nBlocks')}</th><th>${T('thDriver')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thArea')}</th><th class="r">${T('thTime')}</th><th class="r">${T('thStatus')}</th></tr></thead><tbody>${list.map(([s,i])=>`<tr class="click" data-s="${i}" tabindex="0"><td><b style="font-weight:600">${dt(s.date)}</b><div class="mut" style="font-size:12px">${s.time} · TR-A01</div></td><td>${s.bl.map(n=>T('block')+' '+n).join(', ')}</td><td>${s.drv}</td><td class="r num" style="font-size:15px">${fmt(s.trees)}</td><td class="r">${s.ha.toFixed(1)} ${T('haU')}</td><td class="r mut">${durT(s.min)}</td><td class="r">${stChip(s)}</td></tr>`).join('')}</tbody>`;
+ <div class="card kpi accent"><div class="l">${T('runsShown')}</div><div class="v">${list.length}</div><div class="s">${scanF==='month'?T('month'):T('allPasses')}</div></div>
+ <div class="card kpi"><div class="l">${T('treesCov')}</div><div class="v">${fmt(trees)}</div><div class="s">${T('haList',{ha:fmt(area,1)})}</div></div>
+ <div class="card kpi" style="${live?'border-left:3px solid var(--blue)':''}"><div class="l">${T('inProg')}</div><div class="v">${live}</div><div class="s">${live?T('upCloud'):T('allProc')}</div></div>`;
+ $('#scanTbl').innerHTML=`<thead><tr><th>${T('thDate')}</th><th>${T('nBlocks')}</th><th>${T('thDriver')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thArea')}</th><th class="r">${T('thTime')}</th><th class="r">${T('thStatus')}</th></tr></thead><tbody>${list.map(([s,i])=>`<tr class="click" data-s="${i}" tabindex="0"><td><b style="font-weight:600">${dt(s.date)}</b><div class="mut" style="font-size:12px">${s.time} · TR-A01</div></td><td>${s.bl.map(n=>T('block')+' '+n).join(', ')}</td><td>${s.drv}</td><td class="r num" style="font-size:15px">${fmt(s.trees)}</td><td class="r">${fmt(s.ha,1)} ${T('haU')}</td><td class="r mut">${durT(s.min)}</td><td class="r">${stChip(s)}</td></tr>`).join('')}</tbody>`;
  $$('#scanTbl [data-s]').forEach(r=>{r.onclick=()=>openScan(SCANS[r.dataset.s]);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}})}
 function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
 $('#scrim').onclick=closeDrawer;
@@ -1121,7 +1123,7 @@ function openScan(s){const d=$('#drawer');
  d.innerHTML=`<div class="tpH" style="padding:20px"><div style="flex:1"><div class="mut" style="font-size:13px">${s.id}</div><h2 style="font:700 22px 'Inter Tight'">${dt(s.date)}, ${s.time}</h2></div><button class="ib" id="dX" aria-label="${T('close')}">${ICON.x}</button></div>
  <div class="tpB" style="padding:20px"><canvas id="dMap" style="width:100%;height:280px;border-radius:12px;display:block"></canvas>
  <div class="row" style="gap:14px;margin:10px 0 0;font-size:12px" ><span class="row" style="gap:6px"><span class="dot" style="background:#7CF0B0"></span>${T('scannedLeg')}</span><span class="row" style="gap:6px"><span class="dot" style="background:rgba(255,255,255,.7);border:1px solid #ccc"></span>${T('notInScan')}</span></div>
- <div class="kv" style="margin-top:16px"><div><b>${fmt(s.trees)}</b><span>${T('treesW')}</span></div><div><b>${s.ha.toFixed(1)}</b><span>${T('hectares')}</span></div><div><b>${durT(s.min)}</b><span>${T('driving')}</span></div></div>
+ <div class="kv" style="margin-top:16px"><div><b>${fmt(s.trees)}</b><span>${T('treesW')}</span></div><div><b>${fmt(s.ha,1)}</b><span>${T('hectares')}</span></div><div><b>${durT(s.min)}</b><span>${T('driving')}</span></div></div>
  <div class="lbl">${T('details')}</div>
  <table class="tbl" style="font-size:13px"><tbody>
   <tr><td style="padding:0;height:40px" class="mut">${T('thDriver')}</td><td class="r" style="padding:0">${s.drv}</td></tr>
@@ -1155,10 +1157,10 @@ function renderPaper(){const bs=rep.blocks.map(n=>BL[n-1]),TP=bs.reduce((s,b)=>s
  let body='';
  if(rep.t==='harvest')body=`<h2>${T('tplHarvest')}</h2><div class="mut">${T('preSub',{s:scopeL(rep.blocks)})}</div>
   <div class="row" style="gap:28px;margin-top:22px"><div><div class="num" style="font-size:34px">${Math.round(TP)} ${T('tU')}</div><div class="mut">${T('expRange',{lo:Math.round(TP*.92),hi:Math.round(TP*1.08)})}</div></div><div><div class="num" style="font-size:34px">${fmt(bs.reduce((s,b)=>s+b.fruit,0))}</div><div class="mut">${T('visCounted')}</div></div></div>
-  <table><thead><tr><th>${T('block')}</th><th>${T('thVariety')}</th><th class="r">${T('haU')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thFptS')}</th><th class="r">${T('thTonnes')}</th><th class="r">${T('thTha')}</th></tr></thead><tbody>${bs.map(b=>`<tr><td>${T('block')} ${b.n}</td><td>${b.v}</td><td class="r">${b.ha}</td><td class="r">${fmt(b.live)}</td><td class="r">${b.per}</td><td class="r"><b>${tonsOf(b).toFixed(1)}</b></td><td class="r">${(tonsOf(b)/b.ha).toFixed(1)}</td></tr>`).join('')}</tbody></table>
+  <table><thead><tr><th>${T('block')}</th><th>${T('thVariety')}</th><th class="r">${T('haU')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thFptS')}</th><th class="r">${T('thTonnes')}</th><th class="r">${T('thTha')}</th></tr></thead><tbody>${bs.map(b=>`<tr><td>${T('block')} ${b.n}</td><td>${b.v}</td><td class="r">${fmt(b.ha,1)}</td><td class="r">${fmt(b.live)}</td><td class="r">${b.per}</td><td class="r"><b>${fmt(tonsOf(b),1)}</b></td><td class="r">${fmt(tonsOf(b)/b.ha,1)}</td></tr>`).join('')}</tbody></table>
   <p class="mut" style="margin-top:18px">${T('footnote',{g:fw})}</p>`;
  if(rep.t==='block'){const b=bs[0],mx=Math.max(...b.rowsAvg);body=`<h2>${T('blkReport',{n:b.n})}</h2><div class="mut">${T('scannedOn',{v:b.v,ha:b.ha,d:dt(SCAN_OF[b.n]+' 2026')})}</div>
-  <div class="row" style="gap:28px;margin-top:22px"><div><div class="num" style="font-size:30px">${tonsOf(b).toFixed(1)} ${T('tU')}</div><div class="mut">${T('expected')}</div></div><div><div class="num" style="font-size:30px">${b.per}</div><div class="mut">${T('fptL')}</div></div><div><div class="num" style="font-size:30px">${b.miss}</div><div class="mut">${T('missTrees')}</div></div></div>
+  <div class="row" style="gap:28px;margin-top:22px"><div><div class="num" style="font-size:30px">${fmt(tonsOf(b),1)} ${T('tU')}</div><div class="mut">${T('expected')}</div></div><div><div class="num" style="font-size:30px">${b.per}</div><div class="mut">${T('fptL')}</div></div><div><div class="num" style="font-size:30px">${b.miss}</div><div class="mut">${T('missTrees')}</div></div></div>
   <div style="margin-top:22px;font-weight:600">${T('byRow')}</div><div style="display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:10px;border-bottom:1px solid var(--line)">${b.rowsAvg.map(v=>`<div style="flex:1;height:${v/mx*100}%;background:${v<b.per*.85?'#E36F1E':'#2E7D4F'};border-radius:2px 2px 0 0"></div>`).join('')}</div>
   <div class="row" style="justify-content:space-between;margin-top:4px" ><span class="mut">${T('rowN',{r:1})}</span><span class="mut">${T('rowN',{r:b.rows})}</span></div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px">${TILES.slice(0,6).map(([i])=>`<img src="img/t${i}.jpg" alt="" style="width:100%;border-radius:4px;display:block">`).join('')}</div>`}
