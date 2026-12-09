@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trsee web app: current vs simple, design evaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--leaf2:#F3F8F2;--p:#E36F1E;--pTxt:#9A4209;--pt:#FBE7D7;--ink:#14201A;--mut:#5D6660;--line:#E6E3DA;--bg:#F6F4EE;--card:#fff;--blue:#2F6FB0;--blueT:#E3EDF7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 32px 64px}
+h1{font:800 34px/1.1 'Inter Tight';letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 22px/1.2 'Inter Tight';margin:48px 0 16px}
+h3{font:600 16px Inter;margin:0 0 6px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.eyebrow{font-size:12px;font-weight:700;color:var(--g);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(20,32,26,.06),0 0 0 1px rgba(20,32,26,.04);padding:24px}
+.scores{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:16px;margin-top:24px}
+.score .big{font:800 56px/1 'Inter Tight';letter-spacing:-.03em}
+.score .big small{font-size:20px;color:var(--mut)}
+.band{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:8px}
+.band.ok{background:var(--blueT);color:var(--blue)}.band.good{background:var(--leaf);color:var(--g)}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+tr:last-child td{border-bottom:0}
+td.n{font:700 18px 'Inter Tight';white-space:nowrap;text-align:right;width:72px}
+.bar{height:6px;border-radius:3px;background:#EFECE4;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0}
+figure img{display:block;width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.sev{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:6px;margin-right:8px;vertical-align:1px}
+.sev.h{background:#F8D7D4;color:#8C1D18}.sev.m{background:var(--pt);color:var(--pTxt)}.sev.l{background:#EFECE4;color:var(--mut)}.sev.s{background:var(--leaf);color:var(--g)}
+.issue{padding:16px 0;border-bottom:1px solid var(--line)}
+.issue:last-child{border-bottom:0}
+.issue p{font-size:14px;margin:4px 0 0}
+.issue b.k{font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q td:first-child{font-weight:600;width:26%}
+code,.mono{font-family:'IBM Plex Mono',monospace;font-size:13px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+@media(max-width:860px){.scores,.shots,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="eyebrow">Trsee · dashboard design evaluation · 9 Dec 2026</div>
+<h1>Web app: current dashboard vs simple version</h1>
+<p class="mut">Compares <code>prototypes/web-dashboard/</code> (current) with <code>prototypes/web-simple/</code> (new). Both show the same sample farm (Quba Orchard, 5.1 ha, 6 blocks) and the same numbers: 239 t expected in October and a 254 t July forecast.</p>
+
+<div class="scores">
+ <div class="card score"><div class="mut" style="font-weight:600">Current dashboard</div><div class="big">72<small> / 100</small></div><span class="band ok">Adequate (50–74)</span></div>
+ <div class="card score"><div class="mut" style="font-weight:600">Simple version</div><div class="big" style="color:var(--g)">83<small> / 100</small></div><span class="band good">Strong (75–89)</span></div>
+ <div class="card"><h3>Summary</h3><p style="font-size:14px">The current dashboard answers every question, but it answers most of them in three places at once, and the owner has to work out which panel matters. The simple version puts the map first, shows one number, and opens details only when asked. It loses some comparisons on the way (no block table with hectares and gaps, the July forecast moves behind a disclosure), and the map itself is still hard to use from a keyboard.</p></div>
+</div>
+
+<h2>Who it is for and what they ask</h2>
+<div class="card" style="padding:8px 12px">
+<table class="q">
+ <thead><tr><th>Question (owner or agronomist)</th><th>Current dashboard</th><th>Simple version</th></tr></thead>
+ <tbody>
+  <tr><td>How much harvest should I expect?</td><td>Green hero card on Overview (239 t), repeated in the block table and the report preview.</td><td>The one large number in the side panel (239 t, range 220–258 t). The July forecast (254 t) and the 1.22 factor sit under “How it is calculated”.</td></tr>
+  <tr><td>Where are the problems?</td><td>“Needs a look” card on Overview, the “3 alerts” button in the hero, the block cards and the sidebar.</td><td>“Needs a look” list straight under the number, plus orange dots on the map block labels. Each item opens the block with the weak row already selected.</td></tr>
+  <tr><td>Which trees are missing?</td><td>KPI card, alert item, the Missing map layer and a table on each block page.</td><td>Third item in “Needs a look” opens a missing-trees view: one count, a bar per block, map switched to the missing layer, and a replant list button.</td></tr>
+  <tr><td>Share a report</td><td>Export button in the header, “Share a report” in the hero, the Reports page in the nav.</td><td>One primary button at the bottom of the panel, and the Reports tab: pick a type, pick blocks, download or copy a link.</td></tr>
+ </tbody>
+</table>
+</div>
+
+<h2>Screens compared (1440 × 900, English)</h2>
+<div class="shots">
+ <figure><img src="trsee-web-simple-eval/current-overview.jpg" alt="Current dashboard overview"><figcaption>Current: Overview. Sidebar with block list, page header, status ribbon, hero, three KPIs, map card, alerts, and the field chat bar.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/simple-orchard.jpg" alt="Simple version orchard view"><figcaption>Simple: Orchard. Map fills the page; the panel holds the number, three problems and six blocks.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/current-block.jpg" alt="Current dashboard block 4 page"><figcaption>Current: Block 4 page. Three KPIs, row chart, small tree map, row photos below the fold.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/simple-block.jpg" alt="Simple version block 4 panel"><figcaption>Simple: Block 4. Map zooms to the block and outlines row 18; the panel shows tonnes, the weak-row note, row chart, then photos.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/current-map-zoomed.jpg" alt="Current dashboard map, zoomed"><figcaption>Current: Map after one click. The farm summary card covers the block label; attribution text runs into the zoom toast.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/simple-tree.jpg" alt="Simple version tree panel"><figcaption>Simple: Tree <span class="mono">B04-R20-T014</span>. Photo, visible fruit, kg estimate, July vs October, previous and next tree.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/current-reports.jpg" alt="Current dashboard reports"><figcaption>Current: Reports, four templates.</figcaption></figure>
+ <figure><img src="trsee-web-simple-eval/simple-reports.jpg" alt="Simple version reports"><figcaption>Simple: Reports, three templates as radio cards, one download button and a copy-link button.</figcaption></figure>
+</div>
+<figure style="margin-top:16px;max-width:560px"><img src="trsee-web-simple-eval/simple-orchard-az.jpg" alt="Simple version in Azerbaijani"><figcaption>Simple, Azerbaijani (the default language). Numbers use Azerbaijani separators (5,1 ha; 1.177 trees).</figcaption></figure>
+
+<h2>Category scores</h2>
+<div class="card" style="padding:8px 12px">
+<table>
+ <thead><tr><th>Category (equal weight, 12.5 each)</th><th style="text-align:right">Current</th><th style="text-align:right">Simple</th><th>Why</th></tr></thead>
+ <tbody>
+  <tr><td><b>Purpose and orientation</b></td><td class="n">74</td><td class="n" style="color:var(--g)">86</td><td>Simple: three tabs and a back link that always says where you are (Whole orchard › Block 4 › tree). Current: five nav icons, a sidebar block list and a page header compete for the first glance.</td></tr>
+  <tr><td><b>Visual hierarchy and layout</b></td><td class="n">70</td><td class="n" style="color:var(--g)">88</td><td>Simple: one 64 px number per panel, everything else 13–15 px. Current: the hero is strong, but the three KPI cards, map card and alerts card all sit at similar weight below it.</td></tr>
+  <tr><td><b>Information density and cognitive load</b></td><td class="n">58</td><td class="n" style="color:var(--g)">85</td><td>Current Overview shows about 11 separate regions and three different “Open orchard map” entry points on one screen. Simple shows 3 regions; row charts and photos only appear after a block is picked.</td></tr>
+  <tr><td><b>Chart and visualization fit</b></td><td class="n">80</td><td class="n" style="color:var(--g)">82</td><td>Both use the same diverging colour ramp against the farm average and the same row bar chart. Simple adds tonnes labels on each block in the map, so the map can be read without the panel.</td></tr>
+  <tr><td><b>Clarity and labelling</b></td><td class="n">76</td><td class="n" style="color:var(--g)">84</td><td>Simple puts the weak-row finding in a sentence (“Rows 18–24 carry 37% less fruit than the rest of the block”) next to what to do. Current uses uppercase KPI labels and truncated sidebar lines (“…0.9 ha · 3”).</td></tr>
+  <tr><td><b>Consistency</b></td><td class="n">72</td><td class="n" style="color:var(--g)">84</td><td>Simple: one panel pattern for every level, one primary button per panel. Current: block detail lives on a separate page, tree detail in a map drawer, scan detail in a side drawer.</td></tr>
+  <tr><td><b>Colour and accessibility</b></td><td class="n">68</td><td class="n" style="color:var(--g)">80</td><td>Automated check found no text under 4.5:1 in the simple version. Current: sidebar avatar initials are grey on green (1.3:1). Neither prototype lets keyboard users reach individual trees on the map canvas; simple offers search, block buttons and previous/next instead.</td></tr>
+  <tr><td><b>Comparisons and context</b></td><td class="n" style="color:var(--g)">80</td><td class="n">72</td><td>Current is better here: season toggle in the header, a full block table (hectares, trees, gaps, status) and a “since July” change on the KPI. Simple keeps “vs orchard” per block and the July layer, but hides the 254 t forecast behind a disclosure.</td></tr>
+ </tbody>
+</table>
+</div>
+
+<h2>Issues in the simple version</h2>
+<div class="card">
+ <div class="issue"><span class="sev m">MEDIUM</span><b class="k">Map trees are not reachable from the keyboard</b><p>The canvas pans and zooms with arrow and +/− keys, but a keyboard user cannot move focus from tree to tree. They can get there through search, the block list and the previous/next buttons. <b>Fix:</b> when a block is open, let arrow keys move a visible cursor tree by tree and Enter open it, and announce the tree in the panel.</p></div>
+ <div class="issue"><span class="sev m">MEDIUM</span><b class="k">Block comparison is thinner than before</b><p>The panel lists tonnes and “vs orchard” per block, but not hectares, tree counts or missing trees side by side. An agronomist comparing blocks has to open each one. <b>Fix:</b> add a “Compare blocks” link under the list that opens a full-width table, kept off the first screen.</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">July forecast is one click away</b><p>254 t only shows in the summary line of the “How it is calculated” disclosure. Fine after harvest; in July and August the forecast is the main number. <b>Fix:</b> switch the large number to the forecast automatically when the latest scan is a fruitlet scan, and keep the disclosure for the method.</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">Panel content below the fold on 1280 × 800</b><p>On a 13-inch laptop the block list starts below the fold on the orchard view, and the height and canopy figures on the tree view need a scroll. The share button stays pinned. <b>Fix:</b> acceptable for now; if the list matters more than the method note, collapse “How it is calculated” by default (it already is) and tighten the issue cards to one line.</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">Things the simple version leaves out</b><p>No sign-in screen, product tour, field chat assistant or scan detail drawer. These were left out on purpose to test the layout. Field chat in particular would need a home if this version goes forward; a button in the panel footer would keep it off the map.</p></div>
+</div>
+
+<h2>Issues in the current dashboard (for reference)</h2>
+<div class="card">
+ <div class="issue"><span class="sev m">MEDIUM</span><b class="k">The same action appears three times on Overview</b><p>“Open orchard map” sits in the status ribbon, the hero toolbar and the map card header. Problems are reachable from the hero “3 alerts” button and the “Needs a look” card. Repeats like these make the page longer without adding answers.</p></div>
+ <div class="issue"><span class="sev m">MEDIUM</span><b class="k">Map overlays collide</b><p>After zooming, the farm summary card overlaps the block label and its “Open block” button, and the attribution line runs under the zoom toast (see screenshot above).</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">Sidebar block list repeats block cards with truncated text</b><p>Each item wraps to three lines and cuts off the date at 1440 px; the same data is on the Blocks page and in the Overview table.</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">Avatar initials fail contrast</b><p><code>.me span{color:var(--mut)!important}</code> also hits the initials inside the avatar, giving grey on green (1.3:1).</p></div>
+ <div class="issue"><span class="sev l">LOW</span><b class="k">Field chat bar takes permanent space</b><p>The bottom bar is always visible on every page and covers the lower part of the map.</p></div>
+</div>
+
+<h2>Strengths</h2>
+<div class="grid2">
+ <div class="card"><h3>Simple version</h3><ul>
+  <li><span class="sev s">MAP</span>The map is the page. Block labels carry tonnes, and an orange dot marks blocks with weak rows, so the map answers “where” on its own.</li>
+  <li><span class="sev s">FLOW</span>One panel drills farm › block › tree with a back link. Picking a problem opens the block with the weak row already outlined on the map and its photos loaded.</li>
+  <li><span class="sev s">FOCUS</span>One large number per level (239 t, 30.2 t, 80 fruit) and one primary button per panel.</li>
+  <li><span class="sev s">TRUST</span>The 1.22 factor, fruit weight and July drop rate are explained in plain words one click from the number.</li>
+ </ul></div>
+ <div class="card"><h3>Current dashboard</h3><ul>
+  <li><span class="sev s">DEPTH</span>Full block comparison table and a season toggle that changes every number on the page.</li>
+  <li><span class="sev s">HELP</span>Field chat gives answers in words for users who don’t read charts.</li>
+  <li><span class="sev s">ONBOARD</span>Sign-in and a six-step tour introduce the product on first visit.</li>
+ </ul></div>
+</div>
+
+<h2>Method and limits</h2>
+<div class="card"><ul>
+ <li>Screenshots at 1440 × 900 in English for both, plus Azerbaijani, Russian and 1280 × 800 / 1024 × 720 / 900 px checks for the simple version. Current dashboard captured after sign-in with the tour turned off.</li>
+ <li>The map, block page and reports were clicked through in both versions, which is why the current score is lower than the 80 in <code>trsee-dashboard-eval-post-redesign.html</code>: that pass only looked at static overview screens.</li>
+ <li>Contrast was measured on rendered text against solid backgrounds. Text on gradients and canvas labels was checked by eye.</li>
+ <li>The same agent built the simple version and wrote this evaluation, so read the simple scores with that in mind. A five-minute test with Leyla or Nigar on both versions would settle the close calls.</li>
+ <li>The dashboard-design and dashboard-design-evaluator skill files were not on this machine. The report follows the category set and format of the earlier Trsee eval reports in <code>docs/</code>.</li>
+</ul></div>
+
+</div></body>
+</html>
