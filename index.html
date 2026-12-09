@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trsee: prototypes and documents</title>
+<style>
+  :root {
+    --orchard: #1F5D3A;
+    --persimmon: #E36F1E;
+    --ink: #14201A;
+    --muted: #55625A;
+    --leaf: #DDEBD9;
+    --chalk: #F6F4EE;
+    --card: #FFFFFF;
+    --line: #E2DED3;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--chalk);
+    color: var(--ink);
+    font: 16px/1.5 var(--sans);
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .word { font-weight: 800; font-size: 28px; letter-spacing: -0.5px; color: var(--orchard); }
+  h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.5px; margin: 24px 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+  .notice {
+    display: none;
+    background: #FFF4EA; border: 1px solid #F3C9A5; color: var(--ink);
+    border-radius: 8px; padding: 12px 16px; margin: 0 0 32px; font-size: 14px;
+  }
+  .notice.show { display: block; }
+  section { margin-bottom: 40px; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--orchard); margin: 0 0 12px; font-weight: 700;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .item {
+    position: relative;
+    display: flex; flex-direction: column; gap: 4px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px 18px;
+    color: inherit; text-decoration: none;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  a.item:hover, a.item:focus-visible {
+    border-color: var(--orchard);
+    box-shadow: 0 4px 16px rgba(20, 32, 26, .08);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .item h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+  a.item h3::after { content: " \2192"; color: var(--persimmon); }
+  .item p { margin: 0; color: var(--muted); font-size: 14px; }
+  .path { font: 12px/1.4 var(--mono); color: #7A857E; margin-top: 6px; word-break: break-all; }
+  .tag {
+    align-self: flex-start;
+    font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; margin-top: 8px;
+    background: var(--leaf); color: var(--orchard);
+  }
+  .item.missing { background: transparent; border-style: dashed; }
+  .item.missing h3, .item.missing p, .item.missing .path { color: #9AA39D; }
+  .item.missing .tag { background: #ECE9E1; color: #6B746E; }
+  .item.missing .tag a { color: inherit; }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer code { font-family: var(--mono); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1F5D3A"/><circle cx="20" cy="16" r="8" fill="none" stroke="#F6F4EE" stroke-width="3"/><line x1="20" y1="24" x2="20" y2="33" stroke="#F6F4EE" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="13" r="3" fill="#E36F1E"/></svg>
+    <span class="word">trsee</span>
+  </header>
+
+  <h1>Prototypes and documents</h1>
+  <p class="lede">Everything in this folder, in one place. Click a card to open it. The prototypes are clickable mockups with sample data from Quba Orchard.</p>
+
+  <div class="notice" id="file-notice">
+    This page was opened straight from disk, so some maps and photos may not load.
+    Close it and double-click <b>Open Trsee (Windows)</b> or <b>Open Trsee (Mac)</b> instead.
+  </div>
+
+  <div id="groups"></div>
+
+  <footer>
+    Running on your computer only. Nothing here is published online.
+    To stop, close the black terminal window that opened with this page (or press Ctrl+C in it).
+  </footer>
+</div>
+
+<script>
+var REPO = "https://github.com/miriakbar/Trsee/pull/";
+
+var GROUPS = [
+  { title: "Prototypes", items: [
+    { name: "Web dashboard", path: "prototypes/web-dashboard/index.html",
+      desc: "The farm owner's dashboard: overview, map with every tree, blocks, scans, reports, settings." },
+    { name: "Simple web app", path: "prototypes/web-simple/index.html", pr: 19,
+      desc: "A calmer take on the dashboard: one big map, three tabs, and a side panel that goes farm, block, tree." },
+    { name: "Phone app", path: "prototypes/phone-app/index.html",
+      desc: "The owner's phone app: home, map (tap any tree), blocks, and starting a scan." },
+    { name: "Driver tablet", path: "prototypes/tablet-driver/index.html", pr: 20,
+      desc: "The tablet in the tractor cab. The driver picks their name, presses Start, then End." }
+  ]},
+  { title: "Strategy and planning", items: [
+    { name: "Product vision and MVP plan", path: "docs/product-vision-mvp-architecture.pdf", kind: "PDF",
+      desc: "What Trsee is, what ships for the Feb\u2013Mar 2027 pilot, the roadmap and the main risks." },
+    { name: "Product journey", path: "docs/trsee-product-journey.html",
+      desc: "Every step a farm owner and driver go through, with screenshots and the gaps still open." },
+    { name: "System architecture", path: "docs/architecture.md", pr: 21, viewer: "docs/markdown-viewer.html?doc=",
+      desc: "How a scan travels from the tractor to the dashboard, who builds what, and the costs." },
+    { name: "Greenhouses or orchards", path: "docs/market-focus-greenhouse-vs-orchard.html", pr: 18,
+      desc: "Where Trsee should start, and a cheap test to settle the greenhouse question." },
+    { name: "Cameras on the tractor", path: "docs/field-implementation.html", pr: 22,
+      desc: "Where the cameras, GPS antenna and computer go on the tractor, with drawings." }
+  ]},
+  { title: "Design", items: [
+    { name: "Brand board: name and positioning", path: "design/brand-board/Main.dc.html",
+      desc: "The working name, the tagline, and who Trsee is for." },
+    { name: "Brand board: logo", path: "design/brand-board/Logo.dc.html",
+      desc: "Three logo directions, with the recommended one and app icon sizes." },
+    { name: "Brand board: colour and type", path: "design/brand-board/Colour.dc.html",
+      desc: "Orchard green, persimmon, status colours and fonts, checked for tablets in sun." },
+    { name: "Brand board: voice", path: "design/brand-board/Voice.dc.html",
+      desc: "How Trsee talks to farmers, with do and don't examples." },
+    { name: "Dashboard review, before redesign", path: "docs/trsee-dashboard-eval-pre-redesign.html",
+      desc: "Design review of the first web dashboard. Scored 73 out of 100." },
+    { name: "Dashboard review, after redesign", path: "docs/trsee-dashboard-eval-post-redesign.html",
+      desc: "The same review after the fixes. Scored 80 out of 100." },
+    { name: "Current vs simple web app", path: "docs/trsee-web-simple-eval.html", pr: 19,
+      desc: "The current dashboard and the simple version side by side, with screenshots." }
+  ]}
+];
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function card(item) {
+  var a = el("a", "item");
+  a.href = (item.viewer || "") + item.path;
+  a.appendChild(el("h3", null, item.name));
+  a.appendChild(el("p", null, item.desc));
+  a.appendChild(el("div", "path", item.path));
+  if (item.kind) a.appendChild(el("span", "tag", item.kind));
+  return a;
+}
+
+function markMissing(node, item) {
+  var div = el("div", "item missing");
+  div.setAttribute("aria-disabled", "true");
+  div.appendChild(el("h3", null, item.name));
+  div.appendChild(el("p", null, item.desc));
+  div.appendChild(el("div", "path", item.path));
+  var tag = el("span", "tag");
+  tag.appendChild(document.createTextNode("Not on this branch yet "));
+  if (item.pr) {
+    var link = el("a", null, "(PR #" + item.pr + ")");
+    link.href = REPO + item.pr;
+    link.target = "_blank";
+    link.rel = "noopener";
+    tag.appendChild(link);
+  }
+  div.appendChild(tag);
+  node.replaceWith(div);
+}
+
+var fromDisk = location.protocol === "file:";
+if (fromDisk) document.getElementById("file-notice").className = "notice show";
+
+var root = document.getElementById("groups");
+GROUPS.forEach(function (group) {
+  var sec = el("section");
+  sec.appendChild(el("h2", null, group.title));
+  var grid = el("div", "grid");
+  group.items.forEach(function (item) {
+    var node = card(item);
+    grid.appendChild(node);
+    if (fromDisk) return;
+    fetch(item.path, { method: "HEAD", cache: "no-store" })
+      .then(function (r) { if (!r.ok) markMissing(node, item); })
+      .catch(function () { markMissing(node, item); });
+  });
+  sec.appendChild(grid);
+  root.appendChild(sec);
+});
+</script>
+</body>
+</html>
