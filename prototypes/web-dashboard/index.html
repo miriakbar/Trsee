@@ -376,7 +376,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   <div class="fld"><label for="pw" data-t="pw">Password</label><input id="pw" type="password" value="demo-demo" autocomplete="off"></div>
   <button class="btn" id="siGo" type="submit" data-t="signIn">Sign in</button>
   <div class="mut" style="font-size:13px;text-align:center" data-t="demo">Demo account. Just press Sign in.</div>
-  <div class="seg" id="siLang" style="align-self:center;margin-top:8px" role="group" aria-label="Language"><button type="button" data-lang="az">Azərbaycan</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en" class="on">English</button></div>
+  <div class="seg" id="siLang" style="align-self:center;margin-top:8px" role="group" aria-label="Language"><button type="button" data-lang="az">Azərbaycanca</button><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en" class="on">English</button></div>
  </form>
 </section>
 
@@ -503,7 +503,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
      <h3 style="font:600 15px Inter;margin-bottom:14px" data-t="unitsLang">Units and language</h3>
      <div class="lbl" style="margin-top:0"><span data-t="avgFw">Average fruit weight</span> <span class="mut" style="font-weight:500" data-t="usedT">used for tonnes</span></div>
      <div class="row"><input id="fw" type="range" min="140" max="280" step="5" value="200" style="flex:1;accent-color:#1F5D3A" aria-label="Average fruit weight in grams"><b class="num" id="fwV" style="width:64px;text-align:right">200 g</b></div>
-     <div class="lbl" data-t="langL">Language</div><div class="seg" id="lang"><button data-lang="az">Azərbaycan</button><button data-lang="ru">Русский</button><button data-lang="en" class="on">English</button></div>
+     <div class="lbl" data-t="langL">Language</div><div class="seg" id="lang"><button data-lang="az">Azərbaycanca</button><button data-lang="ru">Русский</button><button data-lang="en" class="on">English</button></div>
      <div class="lbl" data-t="tourL">Tour</div><button class="btn sec" id="replay" data-t="replay">Show the tour again</button>
      <div class="lbl" data-t="account">Account</div><button class="btn sec" id="signOut" data-t="signOut">Sign out</button>
     </div>
@@ -678,54 +678,54 @@ function sizeC(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio|
 
 
 /* ---------- language (localization-design): AZ first, RU, EN ---------- */
-const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Skanlar',nReports:'Hesabatlar',nSettings:'Ayarlar',setSub:'Təsərrüfat, komanda, vahidlər',
+const I18N={az:{nOverview:'İcmal',nMap:'Xəritə',nBlocks:'Bloklar',nScans:'Skanlar',nReports:'Hesabatlar',nSettings:'Ayarlar',setSub:'Bağ, komanda, vahidlər',
  hOverview:'İcmal',hBlocks:'Bloklar',hScans:'Skanlar',hReports:'Hesabatlar',hSettings:'Ayarlar',sBlocks:'Hər blokun son skanı',sScans:'Bütün traktor gedişləri, ən yenisi əvvəldə',sReports:'Hesabatı seçin, baxın, yükləyin',
- signIn:'Daxil ol',siSub:'Bağınız, ağac-ağac.',email:'E-poçt',pw:'Şifrə',demo:'Demo hesab. Sadəcə Daxil ol düyməsini basın.',signing:'Daxil olunur…',
+ signIn:'Daxil ol',siSub:'Bağınız, ağac-ağac.',email:'E-poçt',pw:'Şifrə',demo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',signing:'Daxil olunur…',
  kExp:'Gözlənilən məhsul',kRange:'ehtimal olunan aralıq',kTrees:'Sayılmış ağaclar',kMiss:'İtkin və ya quru',needs:'Diqqət tələb edir',oMap:'Bağ xəritəsi',mapOpen:'Bağ xəritəsini aç',blkTableShow:'Tam müqayisə cədvəlini göstər',blkTableHide:'Cədvəli gizlət',
  lChange:'İyuldan bəri qalan meyvə',all:'Hamısı',month:'Bu ay',sLow:'Ən az meyvəli ağaclar',sNone:'“{q}” tapılmadı. Format: B03-R04-T012',
  next:'Növbəti',skip:'Keç',done:'Hazır',of:'{i} / {n}',
- t1:'Mövsüm dörd rəqəmdə',p1:'Hər skan bütün təsərrüfat üçün gözlənilən məhsulu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələr və itkin ağaclar sizin üçün tapılır. Birinə klikləyin, birbaşa ora gedin.',
- t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni təsərrüfat ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca klikləyin.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
- t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açaraq cərgə üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya əkin siyahısını PDF və ya Excel kimi yükləyin.',
+ t1:'Mövsüm dörd rəqəmdə',p1:'Hər skan bütün bağ üzrə gözlənilən məhsulu yeniləyir.',t2:'Nəyə baxmaq lazımdır',p2:'Zəif cərgələri və itkin ağacları sistem özü tapır. Birinə basın, birbaşa ora keçin.',
+ t3:'Hər ağac xəritədə',p3:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Yaxınlaşdırın və istənilən ağaca basın.',t4:'Hər ağacın fotosu var',p4:'Hər meyvəsi işarələnmiş skan fotosunu, ağacın hər iki tərəfini və iyuldan bəri dəyişikliyi görün.',
+ t5:'Bloklar və cərgələr',p5:'Blokları müqayisə edin, sonra birini açıb cərgələr üzrə meyvəni və fotoları görün.',t6:'Hesabat paylaşın',p6:'Məhsul proqnozunu və ya yenidən əkin siyahısını PDF və ya Excel kimi yükləyin.',
  tU:'t',haU:'ha',mU:'m',gU:'q',kgU:'kq',block:'Blok',today:'Bu gün',export:'İxrac',allBlocks:'Bütün bloklar',ovSubJ:'Meyvəcik sayı, 14–15 iyul',
- ovSubO:'Yığımdan əvvəlki say, 1–3 oktyabr skanı',ovCapJ:'İyulda ağac başına meyvəcik, təsərrüfat ortalaması ilə müqayisədə',
- ovCapO:'Ağac başına meyvə, təsərrüfat ortalaması ilə müqayisədə',farmSub:'{ha} ha · {n} blok',kFruitlets:'Ağac başına meyvəcik',kFruit:'Ağac başına meyvə',
+ ovSubO:'Yığımdan əvvəlki say, 1–3 oktyabr skanı',ovCapJ:'İyulda ağac başına meyvəcik, bağ ortalaması ilə müqayisədə',
+ ovCapO:'Ağac başına meyvə, bağ ortalaması ilə müqayisədə',farmSub:'{ha} ha · {n} blok',kFruitlets:'Ağac başına meyvəcik',kFruit:'Ağac başına meyvə',
  kAfterDrop:'İyun tökülməsindən sonra sayılıb',kSince:'iyuldan bəri {p}',kHaIn:'{n} blokda {ha} ha',kSpots:'ağac yerlərinin {p}%-i',att1:'Blok 4, cərgə 18–24',
  att2:'Blok 3, cərgə 4 və 17',attLess:'Blokun qalan hissəsindən {p}% az meyvə',attMiss:'{n} itkin ağac',attMissP:'Yenidən əkin siyahısı hazırdır',thHa:'Hektar',
- thTrees:'Ağaclar',thMiss:'İtkin',thVs:'təsərrüfata görə',thExp:'Gözlənilir',thScanned:'Skan',thStatus:'Status',lowRows:'Zəif cərgələr',ok:'Qaydasında',
- scannedOn:'{v} · {ha} ha · skan: {d}',openMap2:'Xəritədə aç',tPerHa:'hektara {n} t',vsFarmAvg:'təsərrüfat ortalamasına görə {p}',rowsSpots:'{r} cərgə · {n} ağac yeri',
- spots:'yerlərin {p}%-i',byRow:'Cərgələr üzrə ağac başına meyvə',clickRow:'Cərgəyə klikləyin',nLow:'{n} zəif cərgə',nLow1:'1 zəif cərgə',
- lowTxt:'Cərgə {r} blok ortalamasından 15%-dən çox aşağıdır.',lowTxt1:'Cərgə {r} blok ortalamasından 15%-dən çox aşağıdır.',
- noLow:'Blok ortalamasından xeyli aşağı cərgə yoxdur.',treeMap:'Ağac xəritəsi',clickTree:'Ağaca klikləyin',missTitle:'İtkin və ya quru ağaclar',
+ thTrees:'Ağaclar',thMiss:'İtkin',thVs:'bağa nisbətən',thExp:'Gözlənilir',thScanned:'Skan',thStatus:'Status',lowRows:'Zəif cərgələr',ok:'Qaydasında',
+ scannedOn:'{v} · {ha} ha · skan: {d}',openMap2:'Xəritədə aç',tPerHa:'hektara {n} t',vsFarmAvg:'bağ ortalamasına nisbətən {p}',rowsSpots:'{r} cərgə · {n} ağac yeri',
+ spots:'yerlərin {p}%-i',byRow:'Cərgələr üzrə ağac başına meyvə',clickRow:'Cərgəyə basın',nLow:'{n} zəif cərgə',nLow1:'1 zəif cərgə',
+ lowTxt:'{r} saylı cərgələr blok ortalamasından 15%-dən çox aşağıdır.',lowTxt1:'{r} saylı cərgə blok ortalamasından 15%-dən çox aşağıdır.',
+ noLow:'Blok ortalamasından xeyli aşağı cərgə yoxdur.',treeMap:'Ağac xəritəsi',clickTree:'Ağaca basın',missTitle:'İtkin və ya quru ağaclar',
  dlReplant:'Yenidən əkin siyahısını yüklə',thTree:'Ağac',thRow:'Cərgə',thSeen:'Son görülmə',rowTreeL:'Cərgə {r}, ağac {k}',notFound2:'Son 2 skanda tapılmayıb',
- showMap:'Xəritədə göstər',showing:'{n} ağacdan 8-i göstərilir. Hamısı yenidən əkin siyahısındadır.',blockAvg:'blok ortası {n}',low:'az',rowN:'Cərgə {r}',
- rowAria:'Cərgə {r}: ağac başına {v} meyvə',rowPhotos:'Cərgə {r} skan fotoları',rowStat:'{n} ağac · ağac başına {v} meyvə · bloka görə {d}',fruitN:'{n} meyvə',
- lFruit:'Meyvə',lMiss:'İtkin',lSat:'Peyk',qPh:'Ağac tapın, məs. B03-R04-T012',legVsAvg:'təsərrüfat ortalaması ({n}) ilə',legVs:'təsərrüfat ortalaması ilə',
- legLo:'−15% və az',legHi:'+15% və çox',legDrop:'çox töküb',legKept:'çox saxlayıb',legMiss:'{n} itkin və ya quru ağac',legSat:'Yalnız peyk. İstənilən ağaca klikləyin.',
- zoomed:'Yaxınlaşdırıldı. İndi ağaca klikləyin.',missingT:'İtkin',rowTreeDot:'Cərgə {r} · Ağac {k}',prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',
+ showMap:'Xəritədə göstər',showing:'{n} ağacdan 8-i göstərilir. Hamısı yenidən əkin siyahısındadır.',blockAvg:'blok ortalaması {n}',low:'az',rowN:'Cərgə {r}',
+ rowAria:'Cərgə {r}: ağac başına {v} meyvə',rowPhotos:'Cərgə {r} skan fotoları',rowStat:'{n} ağac · ağac başına {v} meyvə · bloka nisbətən {d}',fruitN:'{n} meyvə',
+ lFruit:'Meyvə',lMiss:'İtkin',lSat:'Peyk',qPh:'Ağac tapın, məs. B03-R04-T012',legVsAvg:'bağ ortalaması ({n}) ilə müqayisədə',legVs:'bağ ortalaması ilə müqayisədə',
+ legLo:'−15% və daha az',legHi:'+15% və daha çox',legDrop:'çox töküb',legKept:'çox saxlayıb',legMiss:'{n} itkin və ya quru ağac',legSat:'Yalnız peyk. İstənilən ağaca basın.',
+ zoomed:'Yaxınlaşdırıldı. İndi ağaca basın.',missingT:'İtkin',rowTreeDot:'Cərgə {r} · Ağac {k}',prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',
  close:'Bağla',stripL:'{n} ağac · bu ağac qara rəngdədir',treeK:'Ağac {k}',openBlk:'Blok {n} səhifəsi',copyId:'ID-ni kopyala',noTreeH:'Bu yerdə ağac yoxdur',
- noTreeP:'İyul və oktyabr skanlarında tapılmayıb. Yenidən əkin siyahısına əlavə edildi.',openPhoto:'Fotonu aç',visible:'görünən meyvə',vsRow:'cərgəyə görə {d}',
- west:'qərb tərəfi',east:'şərq tərəfi',expected:'gözlənilir',season:'Bu mövsüm',harvest:'Yığım',height:'hündürlük',canopy:'çətir',rowAvg:'cərgə ortası',
- copied:'{id} kopyalandı',closeUp:'Yaxın plan',full:'Tam kadr',vCapTile:'Pilot skandan kadr. Çərçivələr Trsee modelinin tapdığı meyvələrdir.',
- vCapTree:'Çərçivələr Trsee modelinin tapdığı meyvələrdir · bu ağacda {n} meyvə sayılıb',thDate:'Tarix',thDriver:'Sürücü',thArea:'Sahə',thTime:'Müddət',
+ noTreeP:'İyul və oktyabr skanlarında tapılmayıb. Yenidən əkin siyahısına əlavə edildi.',openPhoto:'Fotonu aç',visible:'görünən meyvə',vsRow:'cərgəyə nisbətən {d}',
+ west:'qərb tərəfi',east:'şərq tərəfi',expected:'gözlənilir',season:'Bu mövsüm',harvest:'Yığım',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortalaması',
+ copied:'{id} kopyalandı',closeUp:'Yaxın plan',full:'Tam kadr',vCapTile:'Pilot skandan kadr. Çərçivələr Trsee modelinin tapdığı meyvələri göstərir.',
+ vCapTree:'Çərçivələr Trsee modelinin tapdığı meyvələri göstərir · bu ağacda {n} meyvə sayılıb',thDate:'Tarix',thDriver:'Sürücü',thArea:'Sahə',thTime:'Müddət',
  dur:'{h} saat {m} dəq',durM:'{m} dəq',uploading:'Yüklənir {p}%',processed:'Emal edilib',scannedLeg:'Skan edilib',notInScan:'Bu skanda yoxdur',treesW:'ağac',
- hectares:'hektar',driving:'sürüş',details:'Təfərrüat',unitL:'Traktor və cihaz',unitV:'TR-A01 · Trsee cihazı 0007',crop:'Bitki',apple:'Alma',speed:'Orta sürət',
- speedV:'4.1 km/saat',gps:'GPS dəqiqliyi',readySoon:'Nəticələr təxminən 10 dəqiqəyə hazır olacaq',seeResults:'Nəticələrə xəritədə bax',tplHarvest:'Məhsul proqnozu',
+ hectares:'hektar',driving:'sürüş',details:'Təfərrüatlar',unitL:'Traktor və cihaz',unitV:'TR-A01 · Trsee cihazı 0007',crop:'Bitki',apple:'Alma',speed:'Orta sürət',
+ speedV:'4,1 km/saat',gps:'GPS dəqiqliyi',readySoon:'Nəticələr təxminən 10 dəqiqəyə hazır olacaq',seeResults:'Nəticələrə xəritədə bax',tplHarvest:'Məhsul proqnozu',
  tplHarvestD:'Bloklar üzrə ton, alıcılar və anbar üçün',tplBlock:'Blok hesabatı',tplBlockD:'Bir blok üçün cərgələr, zəif yerlər və fotolar',
  tplReplant:'Yenidən əkin siyahısı',tplReplantD:'Hər itkin ağac və onun yeri',tplData:'Ağac məlumatları',tplDataD:'Hər ağac və onun sayları, öz təhliliniz üçün',
  tplFruitlet:'Meyvəcik sayı',scanL:'Skan',formatL:'Format',recent:'Son hesabatlar',dlBtn:'Yüklə: {n} ({f})',allBlocksL:'bütün bloklar',blocksL:'bloklar {b}',
  blockL:'blok {b}',preSub:'Yığımdan əvvəlki skan, 1–3 oktyabr 2026 · {s}',expRange:'gözlənilir ({lo}–{hi} t)',visCounted:'görünən meyvə sayılıb',thVariety:'Sort',
  thFptS:'Meyvə/ağac',thTonnes:'Ton',thTha:'t/ha',
- footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1.22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla kalibrlənib.',
+ footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1,22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  blkReport:'Blok {n} hesabatı',fptL:'ağac başına meyvə',missTrees:'itkin ağac',replantSub:'{n} ağac · {s}',thTreeId:'Ağac ID',andMore:'və daha {n}',
  dataSub:'{n} sətir · hər ağaca bir',preview26:'İlk 26 sətrin önizləməsi',downloading:'Yüklənir…',printPdf:'PDF kimi saxlamaq üçün çap pəncərəsi açılır',
  csvXl:'CSV kimi yükləndi, Excel-də açılır',dlDone:'Hesabat yükləndi',saved:'Hesabat saxlanıldı',cancelled:'Yükləmə ləğv edildi',team:'Komanda',invite:'Dəvət et',
  unitsLang:'Vahidlər və dil',avgFw:'Orta meyvə çəkisi',usedT:'ton hesabı üçün',langL:'Dil',tourL:'Tur',replay:'Turu yenidən göstər',account:'Hesab',signOut:'Çıxış',
- thName:'Ad',thRole:'Rol',thUses:'İstifadə edir',rOwner:'Sahibkar',rAgro:'Aqronom',rDriver:'Sürücü',uWeb:'Veb',uPhone:'Telefon tətbiqi',uBoth:'Veb, telefon tətbiqi',
+ thName:'Ad',thRole:'Rol',thUses:'İstifadə edir',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',uWeb:'Veb',uPhone:'Telefon tətbiqi',uBoth:'Veb, telefon tətbiqi',
  fwToast:'Gözlənilən məhsul indi {n} t',inviteToast:'Dəvət linki kopyalandı',
- qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca toxunun',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
- pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər gediş bir traktor skanıdır — xəritədə əhatəni görmək üçün sətirə toxunun.',pReports:'Şablon seçin, parametrləri düzəldin, yükləyin və ya PDF çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
- sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaçlar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'İyul meyvəciklərindən ton: 0.74 hissəsi yığıma çatır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, defisit və zəif cərgələr skanlarla izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB + dərinlik kameraları kabin üstü kronşteyndə — sürücü yalnız Başlat və Bitir basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Yolda',actPub:'Blok {n} dərc edildi',actPubS:'3 okt yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul hesablaması paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',hBlocks:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
+ qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca basın',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və yenidən əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
+ pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər sətir traktorun bir gedişidir. Xəritədə əhatəni görmək üçün sətrə basın.',pReports:'Şablon seçin, parametrləri tənzimləyin, yükləyin və ya PDF kimi çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
+ sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaclar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'Ton iyul meyvəciklərindən hesablanır: onların 74%-i yığıma qədər ağacda qalır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, qida çatışmazlığı və zəif cərgələr skan şəkillərindən izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB və dərinlik kameraları kabinin üstündəki kronşteyndədir — sürücü yalnız “Başlat” və “Bitir” düymələrini basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Davam edir',actPub:'Blok {n} dərc edildi',actPubS:'3 okt · yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul proqnozu paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',hBlocks:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
  ru:{nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',

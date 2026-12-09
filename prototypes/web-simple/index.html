@@ -303,7 +303,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  <div class="inArt"><canvas id="inC" aria-hidden="true"></canvas><div class="cap"><b><span data-t="inCap1">Hər ağacı tanı.</span><span data-t="inCap2">Hər meyvəni say.</span></b><span id="inMeta"></span></div></div>
  <form class="inForm" id="inForm">
   <div class="logo"><svg width="32" height="32" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
-  <div class="inHead"><h1 id="inTitle" data-t="inTitle">Xoş gördük, Leyla</h1><p data-t="inSub">Bağınız, ağac-ağac.</p></div>
+  <div class="inHead"><h1 id="inTitle" data-t="inTitle">Xoş gəlmisiniz, Leyla</h1><p data-t="inSub">Bağınız, ağac-ağac.</p></div>
   <div class="fld"><label for="inEm" data-t="inEmail">E-poçt</label><input id="inEm" type="email" value="leyla@qubaorchard.az" autocomplete="off"></div>
   <div class="fld"><label for="inPw" data-t="inPw">Şifrə</label><input id="inPw" type="password" value="demo-demo" autocomplete="off"></div>
   <button class="btn block" id="inGo" type="submit" data-t="signIn">Daxil ol</button>
@@ -321,7 +321,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
   <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
   <span class="farmName">Quba Orchard</span>
  </div>
- <nav class="tabs" aria-label="Main">
+ <nav class="tabs" data-t-aria="navAria" aria-label="Əsas bölmələr">
   <button data-go="orchard" aria-current="page" data-t="nOrchard">Bağ</button>
   <button data-go="scans"><span data-t="nScans">Skanlar</span><span class="live" id="liveDot" role="img"></span></button>
   <button data-go="reports" data-t="nReports">Hesabatlar</button>
@@ -473,27 +473,27 @@ const TEAM=[['LH','Leyla Həsənova','rOwner'],['NQ','Nigar Quliyeva','rAgro'],[
 
 /* ---------- language: AZ first, RU, EN ---------- */
 const I18N={
-az:{skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
+az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sahə, Quba',attribProc:'Çəkilmiş fon (oflayn)',skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
  inCap1:'Hər ağacı tanı.',inCap2:'Hər meyvəni say.',inTitle:'Xoş gəlmisiniz, Leyla',inSub:'Bağınız, ağac-ağac.',inEmail:'E-poçt',inPw:'Şifrə',signIn:'Daxil ol',signing:'Daxil olunur…',inDemo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',
  c1T:'Hər ağac xəritədə',c1P:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Bloka, sonra istənilən ağaca basın.',c2T:'Mövsüm bir rəqəmdə',c2P:'Bütün bağ üzrə gözlənilən məhsul hər skandan sonra yenilənir. Aşağıda baxılmalı yerlər var.',c3T:'Skanlar və hesabatlar',c3P:'Skanlarda traktorun hər gedişi görünür. Hesabatlarda məhsul proqnozunu alıcı üçün PDF və ya Excel kimi yükləyə bilərsiniz.',
  tOf:'Addım {i} / {n}',tNext:'Növbəti',tSkip:'Keç',tDone:'Başla',introL:'Tanışlıq',replay:'Turu yenidən göstər',signOut:'Çıxış',
  farmMeta:'{ha} ha · {n} blok · 1–3 oktyabr skanı',expH:'Gözlənilən məhsul',range:'Ehtimal olunan aralıq: {lo}–{hi} t',julyWas:'İyul proqnozu {t} t idi',howT:'Necə hesablanır',
- howP1:'Kamera hər ağacda görünən meyvələri sayır. Yarpaq arxasında qalan meyvələr üçün say 1,22-yə vurulur. Bu əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
+ howP1:'Kamera hər ağacda görünən meyvələri sayır. Yarpaq arxasında qalan meyvələri də nəzərə almaq üçün bu say 1,22-yə vurulur. Bu əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  howP2:'Ton = meyvə sayı × orta meyvə çəkisi ({g} q). Çəkini Ayarlarda dəyişə bilərsiniz.',
- howP3:'İyul proqnozu meyvəcik sayından hesablanıb. Əvvəlki illərə görə iyul meyvəciklərinin 74%-i yığıma qədər ağacda qalır.',
+ howP3:'İyul proqnozu meyvəcik sayından hesablanır. Əvvəlki illərə görə iyul meyvəciklərinin 74%-i yığıma qədər ağacda qalır.',
  issuesH:'Baxılmalı yerlər',issLess:'Blokun qalan hissəsindən {p}% az meyvə',issMissT:'{n} itkin və ya quru ağac',issMissS:'Yenidən əkin siyahısı hazırdır',
- blocksH:'Bloklar',colVs:'bağa görə',colT:'ton',share:'Hesabat paylaş',mapHint:'Bloka basın, sonra istənilən ağaca',
+ blocksH:'Bloklar',colVs:'bağa nisbətən',colT:'ton',share:'Hesabat paylaş',mapHint:'Bloka basın, sonra istənilən ağaca',
  backFarm:'Bütün bağ',blockMeta:'{v} · {ha} ha · skan: {d}',blkSub:'Ağac başına {n} meyvə · bağ ortalaması ilə fərq {p}',tPerHa:'hektara {n} t',
  weakNote:'{rows} blokun qalan hissəsindən {p}% az meyvə verir. Fotolara baxın, sonra sahədə yoxlayın.',rowsH:'Cərgələr üzrə meyvə',rowsHint:'Cərgəyə basın',
  rowPhotos:'Cərgə {r}: skan fotoları',rowStat:'Ağac başına {v} meyvə · blok ortalaması ilə fərq {d}',treesL:'canlı ağac',missL:'itkin',perHa:'t/ha',
  showMissing:'İtkin ağacları göstər',hideMissing:'İtkin ağacları gizlət',rowsL:'cərgə',blkReport:'Blok hesabatı',rowsWord:'Cərgə {r}',and:' və ',
- visible:'görünən meyvə',vsRow:'cərgəyə görə {d}',kgExp:'gözlənilən çəki',west:'qərb tərəfi',east:'şərq tərəfi',seasonL:'Mövsüm ərzində',julFr:'meyvəcik',octFr:'meyvə',
+ visible:'görünən meyvə',vsRow:'cərgəyə nisbətən {d}',kgExp:'gözlənilən çəki',west:'qərb tərəfi',east:'şərq tərəfi',seasonL:'Mövsüm ərzində',julFr:'meyvəcik',octFr:'meyvə',
  prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',copyId:'ID-ni kopyala',copied:'{id} kopyalandı',openPhoto:'Fotonu böyüt',
- noTreeH:'Bu yerdə ağac yoxdur',noTreeP:'İyul və oktyabr skanlarında burada ağac tapılmayıb. Yenidən əkin siyahısına düşüb.',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortası',
+ noTreeH:'Bu yerdə ağac yoxdur',noTreeP:'İyul və oktyabr skanlarında burada ağac tapılmayıb. Yenidən əkin siyahısına əlavə edilib.',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortalaması',
  missH:'İtkin və ya quru ağaclar',missSub:'Ağac yerlərinin {p}%-i · iki skanda tapılmayıb',missPer:'Bloklar üzrə',dlReplant:'Yenidən əkin siyahısı',
  lFruit:'Meyvə',lJuly:'İyul',lMiss:'İtkin ağaclar',layersAria:'Xəritə qatı',legFruit:'Ağac başına meyvə, bağ ortalaması ({n}) ilə müqayisədə',legJuly:'İyulda meyvəcik, bağ ortalaması ({n}) ilə müqayisədə',legLo:'15%+ az',legHi:'15%+ çox',legMiss:'{n} itkin və ya quru ağac',
  zin:'Yaxınlaşdır',zout:'Uzaqlaşdır',zfit:'Bütün bağı göstər',mapAria:'Bağın peyk xəritəsi. Hər nöqtə bir ağacdır. Blok və ağaclar sağdakı paneldə də var; + və − düymələri ilə yaxınlaşdırın.',zoomed:'Yaxınlaşdırıldı. İndi ağaca basın.',
- scansH:'Skanlar',scansSub:'Traktorun hər gedişi, ən yenisi yuxarıda. Sətirə basın, nəticəni xəritədə görün.',thDate:'Tarix',thBlocks:'Bloklar',thDriver:'Sürücü',thTrees:'Ağac',thArea:'Sahə',thTime:'Müddət',thStatus:'Status',
+ scansH:'Skanlar',scansSub:'Traktorun hər gedişi, ən yenisi yuxarıda. Nəticəni xəritədə görmək üçün sətrə basın.',thDate:'Tarix',thBlocks:'Bloklar',thDriver:'Sürücü',thTrees:'Ağac',thArea:'Sahə',thTime:'Müddət',thStatus:'Status',
  uploading:'Yüklənir · {p}%',processed:'Hazırdır',today:'Bu gün',dur:'{h} saat {m} dəq',durM:'{m} dəq',readySoon:'Nəticə təxminən 10 dəqiqəyə hazır olacaq',
  repH:'Hesabatlar',repSub:'Hesabatı seçin, baxın, sonra yükləyin və ya link göndərin.',step1:'Nə paylaşırsınız?',step2:'Bloklar',step3:'Format',
  tplHarvest:'Məhsul proqnozu',tplHarvestD:'Bloklar üzrə ton, alıcı və anbar üçün',tplReplant:'Yenidən əkin siyahısı',tplReplantD:'Hər itkin ağac və onun yeri',tplData:'Ağac məlumatları',tplDataD:'Hər ağacın sayları, öz təhliliniz üçün',
@@ -501,9 +501,9 @@ az:{skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesaba
  preSub:'Yığımdan əvvəlki skan, 1–3 oktyabr 2026 · {s}',expRange:'gözlənilir ({lo}–{hi} t)',visCounted:'görünən meyvə sayılıb',thVariety:'Sort',thFpt:'Meyvə/ağac',thTonnes:'Ton',thTha:'t/ha',
  footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1,22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  replantSub:'{n} ağac · {s}',andMore:'və daha {n} ağac',dataSub:'{n} sətir, hər ağaca bir',preview:'İlk 20 sətir',allBlocksL:'bütün bloklar',blocksL:'bloklar: {b}',blockL:'blok {b}',thTreeId:'Ağac ID',thRow:'Cərgə',thTree:'Ağac',
- fwL:'Orta meyvə çəkisi',fwHint:'Ton hesabı bu çəki ilə aparılır.',fwToast:'Gözlənilən məhsul indi {n} t',team:'Komanda',rOwner:'Sahibkar',rAgro:'Aqronom',rDriver:'Sürücü',
- tU:'t',haU:'ha',gU:'q',kgU:'kq',block:'Blok',rowN:'Cərgə {r}',rowTree:'Cərgə {r} · Ağac {k}',photoCap:'Çərçivələr Trsee modelinin tapdığı meyvələrdir.',photoAlt:'{id} ağacının skan fotosu, tapılan meyvələr çərçivədə'},
-ru:{skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
+ fwL:'Orta meyvə çəkisi',fwHint:'Ton hesabı bu çəki ilə aparılır.',fwToast:'Gözlənilən məhsul indi {n} t',team:'Komanda',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',
+ tU:'t',haU:'ha',gU:'q',kgU:'kq',block:'Blok',rowN:'Cərgə {r}',rowTree:'Cərgə {r} · Ağac {k}',photoCap:'Çərçivələr Trsee modelinin tapdığı meyvələri göstərir.',photoAlt:'{id} ağacının skan fotosu, tapılan meyvələr çərçivədə'},
+ru:{navAria:'Основные разделы',attribPilot:'Эталонный спутниковый снимок · пилотный участок, Губа',attribProc:'Нарисованный фон (офлайн)',skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
  inCap1:'Знайте каждое дерево.',inCap2:'Считайте каждый плод.',inTitle:'С возвращением, Лейла',inSub:'Ваш сад, дерево за деревом.',inEmail:'Эл. почта',inPw:'Пароль',signIn:'Войти',signing:'Вход…',inDemo:'Демо-аккаунт. Просто нажмите «Войти».',
  c1T:'Каждое дерево на карте',c1P:'Цвет сравнивает число плодов на дереве со средним по саду. Нажмите на блок, затем на любое дерево.',c2T:'Сезон в одной цифре',c2P:'Ожидаемый урожай по всему саду обновляется после каждого скана. Ниже — то, что требует внимания.',c3T:'Сканы и отчёты',c3P:'В «Сканах» — каждый проезд трактора. В «Отчётах» прогноз урожая можно скачать в PDF или Excel для покупателя.',
  tOf:'Шаг {i} из {n}',tNext:'Далее',tSkip:'Пропустить',tDone:'Начать',introL:'Знакомство',replay:'Показать тур снова',signOut:'Выйти',
@@ -533,7 +533,7 @@ ru:{skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Ск
  replantSub:'{n} деревьев · {s}',andMore:'и ещё {n}',dataSub:'{n} строк, по одной на дерево',preview:'Первые 20 строк',allBlocksL:'все блоки',blocksL:'блоки {b}',blockL:'блок {b}',thTreeId:'ID дерева',thRow:'Ряд',thTree:'Дерево',
  fwL:'Средний вес плода',fwHint:'По этому весу считаются тонны.',fwToast:'Ожидаемый урожай теперь {n} т',team:'Команда',rOwner:'Владелец',rAgro:'Агроном',rDriver:'Водитель',
  tU:'т',haU:'га',gU:'г',kgU:'кг',block:'Блок',rowN:'Ряд {r}',rowTree:'Ряд {r} · Дерево {k}',photoCap:'Рамками отмечены плоды, найденные моделью Trsee.',photoAlt:'Фото скана дерева {id}, найденные плоды в рамках'},
-en:{skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
+en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba',attribProc:'Procedural backdrop (offline)',skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
  inCap1:'Know every tree.',inCap2:'Count every fruit.',inTitle:'Welcome back, Leyla',inSub:'Your orchard, tree by tree.',inEmail:'Email',inPw:'Password',signIn:'Sign in',signing:'Signing in…',inDemo:'Demo account. Just press Sign in.',
  c1T:'Every tree on the map',c1P:'Colour compares fruit per tree with the orchard average. Click a block, then any tree.',c2T:'The season in one number',c2P:'Expected harvest for the whole orchard, updated after every scan. Below it: places that need a look.',c3T:'Scans and reports',c3P:'Scans lists every tractor run. In Reports you download the harvest forecast as PDF or Excel for buyers.',
  tOf:'Step {i} of {n}',tNext:'Next',tSkip:'Skip',tDone:'Start',introL:'Intro',replay:'Show the tour again',signOut:'Sign out',
@@ -597,7 +597,7 @@ function loadImg(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()
 async function initImagery(){
  let res=null;try{res=await TrseeFields.loadFieldPolygons(BL,trees,W,H);fieldSource=res.source}catch(e){console.warn('Field polygons unavailable',e)}
  if(res&&res.pilotSatellite){try{const im=await loadImg(res.pilotSatellite);const c=sat.getContext('2d');c.drawImage(im,0,0,sat.width,sat.height);satSource='pilot'}catch(e){console.warn('Pilot satellite photo failed',e)}}
- $('#attrib').textContent=satSource==='pilot'?'Reference satellite · pilot site, Quba':'Procedural backdrop (offline)';
+ $('#attrib').textContent=T(satSource==='pilot'?'attribPilot':'attribProc');
  fit();renderRail();drawIntro()}
 
 /* ---------- map ---------- */
@@ -827,6 +827,7 @@ function setLang(l){lang=l;try{localStorage.setItem('trsee-simple-lang',l)}catch
  $$('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
  $$('[data-t-ph]').forEach(e=>e.placeholder=T(e.dataset.tPh));
  $$('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.tAria)));
+ $('#attrib').textContent=T(satSource==='pilot'?'attribPilot':'attribProc');
  $('#liveDot').setAttribute('aria-label',T('liveDot'));$('#liveDot').title=T('liveDot');
  $$('#langSeg [data-lang],#inLang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
  $('#inMeta').textContent=`Quba Orchard · ${T('farmMeta',{ha:nf(totalHa,1),n:BL.length})}`;
