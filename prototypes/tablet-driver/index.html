@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Trsee driver tablet prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Driver tablet in the tractor cab, landscape 1280x800. One job: start and end a scan.
+   Built for gloves, a bumping cab and direct sun: 96px+ targets, 16px+ gaps, ink on white, no thin greys. */
+:root{--g:#1F5D3A;--g2:#2E7D4F;--leaf:#DDEBD9;--p:#E36F1E;--pd:#B4520F;--ink:#14201A;--mut:#3F4842;--line:#D9D4C7;--bg:#F6F4EE;--card:#fff;
+ --warn:#FBE3CF;--warnInk:#7A3407;--err:#B3261E;--errBg:#FADCD9;--blue:#2F6FB0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#2A332D;font:600 22px/1.3 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:not-allowed}
+#tab{position:absolute;left:0;top:0;width:1280px;height:800px;background:var(--bg);overflow:hidden;transform-origin:0 0;display:flex;flex-direction:column}
+#tab.bezel{border-radius:28px;box-shadow:0 0 0 14px #0d120f,0 30px 90px rgba(0,0,0,.5)}
+svg{flex:none}
+.ic{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:20px;height:20px}
+/* header */
+.bar{height:88px;flex:none;display:flex;align-items:center;gap:20px;padding:0 24px;background:#fff;border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 30px 'Inter Tight';letter-spacing:-.03em;color:var(--g)}
+.unitb{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:14px;background:var(--bg);font-size:20px}
+.unitb .mono{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.dot{width:14px;height:14px;border-radius:7px;flex:none;background:var(--g2)}
+.dot.bad{background:var(--err)}
+.sp{flex:1}
+.who[hidden]{display:none}
+.who{display:flex;align-items:center;gap:12px;height:64px;padding:0 20px 0 8px;border-radius:32px;background:var(--bg);font-size:21px}
+.av{width:48px;height:48px;border-radius:24px;background:var(--leaf);color:var(--g);font:700 19px Inter;display:flex;align-items:center;justify-content:center;flex:none}
+.seg{display:flex;background:var(--bg);border-radius:16px;padding:4px;gap:4px}
+.seg button{height:56px;min-width:72px;padding:0 12px;border-radius:12px;font:700 20px Inter;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+/* screens */
+main{flex:1;position:relative}
+.scr{position:absolute;inset:0;padding:24px;display:none}
+.scr.on{display:grid}
+.card{background:var(--card);border-radius:24px;box-shadow:0 1px 2px rgba(20,32,26,.08),0 6px 20px rgba(20,32,26,.06)}
+.h1{font:800 44px/1.1 'Inter Tight';letter-spacing:-.02em;margin:0}
+.lab{font-size:20px;color:var(--mut);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:24px;font:800 34px 'Inter Tight';letter-spacing:-.01em}
+.btn.go{background:var(--g);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 6px 0 #133D26}
+.btn.go:active{transform:translateY(4px);box-shadow:0 2px 0 #133D26}
+.btn.go:disabled{background:#C9CCC6;color:#4C534E;box-shadow:none}
+.btn.end{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}
+.btn.end:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+.btn.sec{background:#fff;color:var(--ink);border:3px solid var(--ink);font-size:28px}
+.btn .ic{width:44px;height:44px}
+/* driver */
+#s-driver{grid-template-rows:auto 1fr auto;justify-items:center;align-content:center;gap:32px;padding:48px}
+.drivers{display:flex;gap:32px}
+.drv{width:420px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:700 32px 'Inter Tight';border:3px solid transparent}
+.drv:active{border-color:var(--g);background:#F1F7EF}
+.drv .av{width:120px;height:120px;border-radius:60px;font:700 44px 'Inter Tight'}
+/* ready */
+#s-ready{grid-template-columns:1fr 460px;gap:24px}
+.mapcard{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.maphead{display:flex;align-items:center;gap:16px;padding:20px 24px;border-bottom:2px solid var(--line)}
+.maphead .big{font:800 38px/1.05 'Inter Tight';letter-spacing:-.02em}
+.maphead .v{font-size:20px;color:var(--mut);margin-top:2px}
+.mapwrap{flex:1;position:relative}
+canvas.map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pick{height:76px;padding:0 24px;border-radius:18px;background:var(--bg);border:3px solid var(--ink);display:flex;align-items:center;gap:12px;font:700 24px Inter;margin-left:auto;flex:none}
+.note{position:absolute;left:16px;right:16px;bottom:16px;background:var(--warn);color:var(--warnInk);border-radius:16px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:20px}
+.col{display:flex;flex-direction:column;gap:20px}
+.checks{padding:8px 24px}
+.ck{display:flex;align-items:flex-start;gap:18px;padding:16px 0;border-top:2px solid var(--line)}
+.ck:first-child{border-top:0}
+.ck .st{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--leaf);color:var(--g)}
+.ck .st .ic{width:32px;height:32px;stroke-width:3.4}
+.ck.warn .st{background:var(--warn);color:var(--pd)}
+.ck.stop .st{background:var(--errBg);color:var(--err)}
+.ck.wait .st{background:#EEECE5;color:var(--mut)}
+.ck b{display:block;font:700 26px 'Inter Tight'}
+.ck .d{font-size:20px;color:var(--mut);margin-top:2px}
+.ck.warn .d,.ck.stop .d{color:var(--ink)}
+.ck .do{font-size:19px;font-weight:500;line-height:1.35;margin-top:6px;color:var(--ink)}
+#startB{flex:1;min-height:120px;font-size:44px}
+#startB .ic{width:60px;height:60px}
+.hint{text-align:center;font-size:20px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:10px}
+/* recording */
+#s-rec{grid-template-columns:1fr 440px;gap:24px}
+.recst{padding:24px 28px}
+.recst .row{display:flex;align-items:center;gap:14px;font:800 30px 'Inter Tight';color:var(--err)}
+.recst.paused .row{color:var(--pd)}
+.pulse{width:24px;height:24px;border-radius:12px;background:var(--err);box-shadow:0 0 0 0 rgba(179,38,30,.5);animation:pl 1.6s infinite;flex:none}
+.paused .pulse{background:var(--p);animation:none}
+@keyframes pl{70%{box-shadow:0 0 0 16px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+.timer{font:800 96px/1 'Inter Tight';letter-spacing:-.03em;margin-top:14px}
+.gpsc{padding:22px 28px;display:flex;align-items:center;gap:20px;border:4px solid transparent}
+.gpsc .gi{width:72px;height:72px;border-radius:36px;display:flex;align-items:center;justify-content:center;background:var(--leaf);color:var(--g);flex:none}
+.gpsc .gi .ic{width:44px;height:44px}
+.gpsc b{display:block;font:800 32px/1.1 'Inter Tight'}
+.gpsc .d{font-size:20px;color:var(--mut);margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:44px;margin-left:auto}
+.bars i{width:12px;border-radius:3px;background:#D2D6CF}
+.bars i.on{background:var(--g2)}
+.gpsc.weak{border-color:var(--p);background:#FFF7F0}.gpsc.weak .gi{background:var(--warn);color:var(--pd)}.gpsc.weak .bars i.on{background:var(--p)}
+.gpsc.lost{border-color:var(--err);background:#FFF5F4}.gpsc.lost .gi{background:var(--errBg);color:var(--err)}
+#endB{flex:1;min-height:170px;font-size:40px;padding:0 24px}
+#endB .ic{width:56px;height:56px}
+.probs{position:absolute;left:16px;right:16px;top:16px;display:flex;flex-direction:column;gap:12px;z-index:2}
+.prob{display:flex;gap:18px;align-items:flex-start;padding:18px 22px;border-radius:18px;background:var(--warn);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.18);border-left:12px solid var(--p)}
+.prob.stop{background:#fff;border-left-color:var(--err)}
+.prob .ic{width:48px;height:48px;color:var(--pd)}
+.prob.stop .ic{color:var(--err)}
+.prob b{display:block;font:800 28px/1.15 'Inter Tight'}
+.prob span{display:block;font-size:21px;font-weight:500;line-height:1.35;margin-top:4px}
+.blkname{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.96);border-radius:16px;padding:12px 18px;font:800 28px 'Inter Tight';box-shadow:0 2px 10px rgba(0,0,0,.15);z-index:1}
+.blkname small{display:block;font:600 18px Inter;color:var(--mut)}
+/* done */
+#s-done{grid-template-columns:1fr 1fr;gap:24px}
+.okbig{width:132px;height:132px;border-radius:66px;background:var(--leaf);color:var(--g);display:flex;align-items:center;justify-content:center}
+.okbig .ic{width:80px;height:80px;stroke-width:3}
+.pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.sum{width:100%;margin-top:28px;border-top:2px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:2px solid var(--line);font-size:24px}
+.sum span{color:var(--mut);font-weight:600}
+.sum b{font:700 26px 'Inter Tight'}
+.up{padding:28px}
+.up .row{display:flex;align-items:center;gap:18px}
+.up .ui{width:72px;height:72px;border-radius:36px;display:flex;align-items:center;justify-content:center;background:#EEECE5;color:var(--ink);flex:none}
+.up .ui .ic{width:44px;height:44px}
+.up.done .ui{background:var(--leaf);color:var(--g)}
+.up b{font:800 32px/1.15 'Inter Tight'}
+.up p{margin:16px 0 0;font-size:21px;font-weight:500;line-height:1.4}
+.prog{height:16px;border-radius:8px;background:#EEECE5;overflow:hidden;margin-top:20px}
+.prog i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+/* overlays */
+.ov{position:absolute;inset:0;background:rgba(10,16,12,.6);display:none;align-items:center;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.dlg{background:#fff;border-radius:28px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#confirm .dlg{width:1000px}
+#confirm p{font-size:24px;font-weight:500;margin:12px 0 32px;color:var(--mut)}
+.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dbtns .btn{height:140px}
+#picker .dlg{width:1120px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.ptile{height:150px;border-radius:20px;background:var(--bg);border:4px solid transparent;display:flex;align-items:center;gap:20px;padding:0 24px;text-align:left}
+.ptile.cur{border-color:var(--g);background:#F1F7EF}
+.ptile .n{width:88px;height:88px;border-radius:20px;background:var(--leaf);color:var(--g);font:800 48px 'Inter Tight';display:flex;align-items:center;justify-content:center;flex:none}
+.ptile b{display:block;font:800 30px 'Inter Tight'}
+.ptile span{font-size:20px;color:var(--mut)}
+.ptile .here{display:inline-flex;align-items:center;gap:6px;margin-top:6px;height:36px;padding:0 12px;border-radius:18px;background:var(--ink);color:#fff;font-size:17px;font-weight:700}
+.dtop{display:flex;align-items:center;gap:16px}
+.close{height:76px;padding:0 24px;border-radius:18px;border:3px solid var(--ink);display:flex;align-items:center;gap:10px;font:700 24px Inter;margin-left:auto}
+.spin{width:30px;height:30px;border-radius:15px;border:4px solid rgba(20,32,26,.2);border-top-color:var(--ink);animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* demo controls: not part of the product */
+#demoBtn{position:fixed;left:12px;bottom:12px;z-index:100;height:36px;padding:0 14px;border-radius:18px;background:rgba(20,32,26,.85);color:#fff;font:600 13px Inter}
+#demo{position:fixed;left:12px;bottom:56px;z-index:100;width:300px;background:#fff;border-radius:14px;padding:12px 14px;font:500 13px/1.3 Inter;box-shadow:0 10px 40px rgba(0,0,0,.35);display:none}
+#demo.on{display:block}
+#demo h4{margin:8px 0 4px;font:700 12px Inter;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+#demo .r{display:flex;gap:4px;flex-wrap:wrap}
+#demo button{height:30px;padding:0 10px;border-radius:8px;background:#EEECE5;font:600 12px Inter}
+#demo button.on{background:var(--ink);color:#fff}
+body.clean #demoBtn,body.clean #demo{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="tab">
+ <header class="bar">
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
+  <div class="unitb" id="unitB"></div>
+  <div class="sp"></div>
+  <button class="who" id="whoB" hidden></button>
+  <div class="seg" id="langSeg" role="group" aria-label="Language"><button data-lang="az">AZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+ </header>
+ <main>
+  <section class="scr" id="s-driver"></section>
+  <section class="scr" id="s-ready"></section>
+  <section class="scr" id="s-rec"></section>
+  <section class="scr" id="s-done"></section>
+ </main>
+ <div class="ov" id="picker" role="dialog" aria-modal="true"><div class="dlg" id="pickerD"></div></div>
+ <div class="ov" id="confirm" role="dialog" aria-modal="true"><div class="dlg" id="confirmD"></div></div>
+</div>
+
+<button id="demoBtn" aria-expanded="false">Demo controls</button>
+<div id="demo" aria-label="Demo controls"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- farm: same 6-block layout as the phone and web prototypes (metres, north up) ---------- */
+const RS=4.2,W=270,H=370;
+const BL=[
+ {n:1,v:'Golden Delicious',x:20,y:20,rows:24,len:82},
+ {n:2,v:'Red Delicious',x:140,y:26,rows:23,len:80},
+ {n:3,v:'Golden Delicious',x:20,y:140,rows:24,len:80},
+ {n:4,v:'Gala',x:140,y:144,rows:24,len:79},
+ {n:5,v:'Fuji',x:20,y:258,rows:23,len:78},
+ {n:6,v:'Gala',x:140,y:262,rows:24,len:76}];
+BL.forEach(b=>b.w=(b.rows-1)*RS+6);
+const DRIVERS=[{id:'elvin',name:'Elvin Məmmədov',short:'Elvin M.',ini:'EM'},{id:'rauf',name:'Rauf Hüseynov',short:'Rauf H.',ini:'RH'}];
+
+/* ---------- copy ---------- */
+const I18N={
+az:{who:'Kim sürür?',tapName:'Adınıza toxunun',notList:'Adınız siyahıda yoxdur? Leyla xanıma deyin, sizi əlavə etsin.',
+ unit:'Qurğu',unitOk:'qoşulub',unitOff:'əlaqə yoxdur',
+ youIn:'Olduğunuz blok',picked:'Seçdiyiniz blok',other:'Başqa blok',gpsOther:'GPS sizi başqa blokda göstərir: Blok {n}.',
+ checks:'Yoxlama',checking:'Yoxlanılır…',
+ cam:'Kamera',camOk:'Qurğu 0007 qoşulub',store:'Yaddaş',storeOk:'6 saatlıq yer var',gps:'GPS',gpsOk:'Dəqiqdir · ±{a} m',
+ start:'Skanı başlat',notReady:'Hazır deyil',speed:'3–5 km/saat sürətlə sürün',
+ pickT:'Hansı bloku skan edirsiniz?',here:'Siz buradasınız',back:'Geri',block:'Blok',rowsN:'{n} cərgə',
+ rec:'Qeydə alınır',paused:'Qeyd dayanıb',
+ gGood:'GPS dəqiqdir',gWeak:'GPS zəifdir',gLost:'GPS yoxdur',gSearch:'GPS axtarılır',acc:'±{a} m',accLost:'Mövqe təxminidir',
+ end:'Skanı bitir',endQ:'Skan bitirilsin?',endP:'Bloku bitirmisinizsə, «Bəli, bitir» basın.',yes:'Bəli, bitir',no:'Xeyr, davam et',
+ saved:'Skan saxlanıldı',time:'Vaxt',driver:'Sürücü',when:'Başladı – bitdi',
+ upWait:'Siqnal gözlənilir',upWaitP:'4G və ya Wi‑Fi olanda qurğu skanı özü göndərəcək. Heç nə etməyiniz lazım deyil.',
+ upGo:'{via} ilə göndərilir',upGoP:'Qurğu skanı özü göndərir. İşinizə davam edə bilərsiniz.',
+ upDone:'Göndərildi',upDoneP:'Nəticə tezliklə Leyla xanımın xəritəsində görünəcək.',
+ again:'Yeni skan',change:'Sürücünü dəyiş',
+ unitReadyT:'Kamera qurğusu ilə əlaqə yoxdur',unitReadyD:'Qurğunun üstündəki işıq yaşıl yanmalıdır. Yanmırsa, kabeli yoxlayın. Tablet özü qoşulacaq.',
+ unitRecT:'Kamera qurğusu ilə əlaqə yoxdur',unitRecD:'Traktoru saxlayın. Qurğunun işığının yaşıl yandığını yoxlayın. Qoşulan kimi qeyd özü davam edəcək.',
+ gpsWaitT:'GPS gözlənilir',gpsWaitD:'Ağacların altından açıq yerə çıxın və bir dəqiqə gözləyin.',
+ gpsLostT:'GPS siqnalı yoxdur',gpsLostD:'Qeyd davam edir. Yavaş sürün. GPS 2 dəqiqəyə qayıtmasa, açıq yerdə dayanın.',
+ gpsWeakT:'GPS zəifdir: təxminən ±4 m',gpsWeakD:'Sürə bilərsiniz. Açıq yerdə dəqiqlik artacaq.',
+ storeLowT:'Yaddaş az qalıb: 25 dəqiqəlik yer',storeLowD:'Bu bloku bitirin, sonra traktoru Wi‑Fi olan yerə sürün ki, qurğu skanları göndərib yer açsın.',
+ storeFullT:'Yaddaş doludur',storeFullD:'Traktoru Wi‑Fi olan yerə sürün. Qurğu skanları göndərəndən sonra yenidən başlaya bilərsiniz.',
+ storeFullRecT:'Yaddaş doldu, qeyd dayandı',storeFullRecD:'Skanı bitirin və traktoru Wi‑Fi olan yerə sürün.',
+ fastT:'Çox sürətlisiniz',fastD:'3–5 km/saata endirin. Sürətli gedəndə şəkillər bulanıq çıxır.'},
+ru:{who:'Кто за рулём?',tapName:'Нажмите на своё имя',notList:'Вашего имени нет в списке? Скажите Лейле, она добавит.',
+ unit:'Устройство',unitOk:'на связи',unitOff:'не на связи',
+ youIn:'Вы в блоке',picked:'Выбранный блок',other:'Другой блок',gpsOther:'GPS показывает другой блок: Блок {n}.',
+ checks:'Проверка',checking:'Проверяем…',
+ cam:'Камера',camOk:'Устройство 0007 на связи',store:'Память',storeOk:'Места на 6 часов',gps:'GPS',gpsOk:'Точно · ±{a} м',
+ start:'Начать скан',notReady:'Не готово',speed:'Скорость 3–5 км/ч',
+ pickT:'Какой блок сканируете?',here:'Вы здесь',back:'Назад',block:'Блок',rowsN:'{n} рядов',
+ rec:'Идёт запись',paused:'Запись на паузе',
+ gGood:'GPS точный',gWeak:'GPS слабый',gLost:'Нет GPS',gSearch:'Ищем GPS',acc:'±{a} м',accLost:'Позиция примерная',
+ end:'Закончить скан',endQ:'Закончить скан?',endP:'Нажмите «Да, закончить», только если блок пройден.',yes:'Да, закончить',no:'Нет, продолжить',
+ saved:'Скан сохранён',time:'Время',driver:'Водитель',when:'Начало – конец',
+ upWait:'Ждём связь',upWaitP:'Устройство само отправит скан, когда появится 4G или Wi‑Fi. Ничего делать не нужно.',
+ upGo:'Отправляется по {via}',upGoP:'Устройство отправляет скан само. Можно работать дальше.',
+ upDone:'Отправлено',upDoneP:'Скоро результат появится на карте у Лейлы.',
+ again:'Новый скан',change:'Сменить водителя',
+ unitReadyT:'Нет связи с камерой',unitReadyD:'Лампа на устройстве должна гореть зелёным. Если не горит, проверьте кабель. Планшет подключится сам.',
+ unitRecT:'Нет связи с камерой',unitRecD:'Остановите трактор. Проверьте, что лампа на устройстве горит зелёным. Запись продолжится сама.',
+ gpsWaitT:'Ждём GPS',gpsWaitD:'Выезжайте из-под деревьев на открытое место и подождите минуту.',
+ gpsLostT:'Нет сигнала GPS',gpsLostD:'Запись идёт. Едьте медленно. Если GPS не вернётся за 2 минуты, остановитесь на открытом месте.',
+ gpsWeakT:'Слабый GPS: примерно ±4 м',gpsWeakD:'Можно ехать дальше. На открытом месте точность вырастет.',
+ storeLowT:'Память кончается: места на 25 минут',storeLowD:'Закончите этот блок, потом подъезжайте к Wi‑Fi, чтобы устройство отправило сканы и освободило место.',
+ storeFullT:'Память заполнена',storeFullD:'Подъезжайте к Wi‑Fi. Когда устройство отправит сканы, можно начинать снова.',
+ storeFullRecT:'Память заполнена, запись остановлена',storeFullRecD:'Закончите скан и подъезжайте к Wi‑Fi.',
+ fastT:'Слишком быстро',fastD:'Сбавьте до 3–5 км/ч. На скорости фото выходят размытыми.'},
+en:{who:'Who is driving?',tapName:'Tap your name',notList:'Not on the list? Ask Leyla to add you.',
+ unit:'Unit',unitOk:'connected',unitOff:'not connected',
+ youIn:'You are in',picked:'You picked',other:'Other block',gpsOther:'GPS shows you in another block: Block {n}.',
+ checks:'Checks',checking:'Checking…',
+ cam:'Camera',camOk:'Unit 0007 connected',store:'Storage',storeOk:'Room for 6 hours',gps:'GPS',gpsOk:'Good · ±{a} m',
+ start:'Start scan',notReady:'Not ready',speed:'Drive at 3–5 km/h',
+ pickT:'Which block are you scanning?',here:'You are here',back:'Back',block:'Block',rowsN:'{n} rows',
+ rec:'Recording',paused:'Recording paused',
+ gGood:'GPS good',gWeak:'GPS weak',gLost:'No GPS',gSearch:'Finding GPS',acc:'±{a} m',accLost:'Position is estimated',
+ end:'End scan',endQ:'End the scan?',endP:'Press “Yes, end” only when you have finished the block.',yes:'Yes, end',no:'No, keep going',
+ saved:'Scan saved',time:'Time',driver:'Driver',when:'Started – ended',
+ upWait:'Waiting for signal',upWaitP:'The unit sends the scan by itself when it has 4G or Wi‑Fi. You don’t need to do anything.',
+ upGo:'Sending over {via}',upGoP:'The unit sends the scan by itself. You can carry on working.',
+ upDone:'Sent',upDoneP:'Results will show up on Leyla’s map soon.',
+ again:'New scan',change:'Change driver',
+ unitReadyT:'Camera unit not connected',unitReadyD:'The light on the unit should be green. If it is off, check the cable. The tablet reconnects by itself.',
+ unitRecT:'Camera unit not connected',unitRecD:'Stop the tractor. Check that the light on the unit is green. Recording picks up again by itself.',
+ gpsWaitT:'Waiting for GPS',gpsWaitD:'Drive out from under the trees to open sky and wait a minute.',
+ gpsLostT:'No GPS signal',gpsLostD:'Recording goes on. Drive slowly. If GPS isn’t back in 2 minutes, stop where the sky is open.',
+ gpsWeakT:'GPS weak: about ±4 m',gpsWeakD:'You can keep driving. Accuracy improves in open sky.',
+ storeLowT:'Storage low: room for 25 minutes',storeLowD:'Finish this block, then drive to Wi‑Fi so the unit can send its scans and free up space.',
+ storeFullT:'Storage full',storeFullD:'Drive to Wi‑Fi. Once the unit has sent its scans, you can start again.',
+ storeFullRecT:'Storage full, recording stopped',storeFullRecD:'End the scan and drive to Wi‑Fi.',
+ fastT:'Too fast',fastD:'Slow down to 3–5 km/h. Photos come out blurred at speed.'}};
+const qs=new URLSearchParams(location.search);
+let lang=qs.get('lang')||(()=>{try{return localStorage.getItem('trsee-tablet-lang')}catch(e){}})()||'az';
+if(!I18N[lang])lang='az';
+const T=(k,v={})=>(I18N[lang][k]??I18N.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const dec=n=>{const s=n.toFixed(1);return lang==='en'?s:s.replace('.',',')};
+const hms=s=>{s=Math.floor(s);return`${s/3600|0}:${String((s/60|0)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+
+/* ---------- icons ---------- */
+const I={
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ warn:'<path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5M12 17.5v.01"/>',
+ stop:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
+ cam:'<rect x="3" y="7" width="18" height="12" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+ store:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ gps:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ gpsOff:'<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4 4l16 16"/>',
+ play:'<path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/>',
+ square:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+ pause:'<path d="M8 5v14M16 5v14"/>',
+ cloud:'<path d="M7 18h10.5a4 4 0 00.5-8 6 6 0 00-11.6-1.5A4.5 4.5 0 007 18z"/><path d="M12 15V10M9.5 12.5L12 10l2.5 2.5"/>',
+ wait:'<path d="M7 18h10.5a4 4 0 00.5-8 6 6 0 00-11.6-1.5A4.5 4.5 0 007 18z"/><path d="M9 13h.01M12 13h.01M15 13h.01"/>',
+ cloudOk:'<path d="M7 18h10.5a4 4 0 00.5-8 6 6 0 00-11.6-1.5A4.5 4.5 0 007 18z"/><path d="M9 13l2 2 4-4"/>',
+ tractor:'<circle cx="7" cy="16" r="4"/><circle cx="18" cy="17" r="3"/><path d="M11 16h4M3.5 12V6h6l2 6h6.5v2.5"/>',
+ swap:'<path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ speed:'<path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/>'};
+const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- state ---------- */
+const st={screen:'driver',driver:null,gpsBlock:3,block:3,
+ gps:'good',unit:true,storage:'ok',fast:false,signal:'4g',
+ checksDone:false,rec:null,up:{p:0},done:null};
+
+/* ---------- problems: one source for the ready checks and the recording banners ---------- */
+function problems(ctx){const p=[],r=ctx==='rec';
+ if(!st.unit)p.push({k:'cam',sev:'stop',t:r?'unitRecT':'unitReadyT',d:r?'unitRecD':'unitReadyD',i:'cam'});
+ if(st.storage==='full')p.push({k:'store',sev:'stop',t:r?'storeFullRecT':'storeFullT',d:r?'storeFullRecD':'storeFullD',i:'store'});
+ if(st.gps==='lost')p.push({k:'gps',sev:r?'warn':'stop',t:r?'gpsLostT':'gpsWaitT',d:r?'gpsLostD':'gpsWaitD',i:'gpsOff'});
+ if(st.gps==='weak')p.push({k:'gps',sev:'warn',t:'gpsWeakT',d:'gpsWeakD',i:'gps'});
+ if(st.storage==='low')p.push({k:'store',sev:'warn',t:'storeLowT',d:'storeLowD',i:'store'});
+ if(r&&st.fast&&!st.rec.paused)p.push({k:'fast',sev:'warn',t:'fastT',d:'fastD',i:'speed'});
+ return p}
+const paused=()=>!st.unit||st.storage==='full';
+const gpsAcc=()=>({good:0.8,weak:4,lost:8}[st.gps]);
+
+/* ---------- header ---------- */
+function renderBar(){
+ $('#unitB').innerHTML=`${ic('tractor')}<span class="mono">TR-A01</span><span class="dot ${st.unit?'':'bad'}"></span><span>${T('unit')} <span class="mono">0007</span> ${st.unit?T('unitOk'):T('unitOff')}</span>`;
+ const w=$('#whoB'),d=st.driver;w.hidden=!d||st.screen==='rec';
+ if(d)w.innerHTML=`<span class="av">${d.ini}</span>${d.short}${ic('swap','ic')}`;
+ $('#langSeg').style.visibility=st.screen==='rec'?'hidden':'visible';
+ $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang))}
+$('#whoB').onclick=()=>go('driver');
+$$('#langSeg button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function setLang(l){lang=l;try{localStorage.setItem('trsee-tablet-lang',l)}catch(e){}document.documentElement.lang=l;render()}
+
+/* ---------- screens ---------- */
+function go(s){st.screen=s;if(s==='ready'){st.checksDone=false;setTimeout(()=>{st.checksDone=true;if(st.screen==='ready')renderReady()},qs.has('instant')?0:1400)}render()}
+function render(){$$('.scr').forEach(e=>e.classList.toggle('on',e.id==='s-'+st.screen));renderBar();
+ ({driver:renderDriver,ready:renderReady,rec:renderRec,done:renderDone})[st.screen]();
+ if($('#picker').classList.contains('on'))renderPicker();if($('#confirm').classList.contains('on'))renderConfirm();renderDemo()}
+
+function renderDriver(){
+ $('#s-driver').innerHTML=`<div style="text-align:center"><h1 class="h1">${T('who')}</h1><div class="lab" style="margin-top:10px;font-size:24px">${T('tapName')}</div></div>
+ <div class="drivers">${DRIVERS.map(d=>`<button class="card drv" data-d="${d.id}"><span class="av">${d.ini}</span>${d.name}</button>`).join('')}</div>
+ <div class="lab">${T('notList')}</div>`;
+ $$('[data-d]').forEach(b=>b.onclick=()=>{st.driver=DRIVERS.find(d=>d.id===b.dataset.d);st.block=st.gpsBlock;go('ready')})}
+
+function checkRow(k,label,okText,icon){
+ const p=problems('ready').find(x=>x.k===k);
+ if(!st.checksDone)return`<div class="ck wait"><span class="st"><span class="spin"></span></span><div><b>${label}</b><div class="d">${T('checking')}</div></div></div>`;
+ if(!p)return`<div class="ck"><span class="st">${ic('check')}</span><div><b>${label}</b><div class="d">${okText}</div></div></div>`;
+ return`<div class="ck ${p.sev}" role="alert"><span class="st">${ic(p.sev==='stop'?'stop':'warn')}</span><div><b>${label}</b><div class="d" style="font-weight:700">${T(p.t)}</div><div class="do">${T(p.d)}</div></div></div>`}
+
+function renderReady(){const b=BL[st.block-1],blocked=!st.checksDone||problems('ready').some(p=>p.sev==='stop');
+ $('#s-ready').innerHTML=`<div class="card mapcard">
+  <div class="maphead"><span style="color:var(--g)">${ic('pin')}</span><div><div class="lab">${st.block===st.gpsBlock&&st.gps!=='lost'?T('youIn'):T('picked')}</div><div class="big">${T('block')} ${b.n}</div><div class="v">${b.v} · ${T('rowsN',{n:b.rows})}</div></div>
+   <button class="pick" id="pickB">${ic('grid')}${T('other')}</button></div>
+  <div class="mapwrap"><canvas class="map" id="mapR" aria-label="${T('block')} ${b.n}"></canvas>
+   ${st.block!==st.gpsBlock&&st.gps!=='lost'?`<div class="note">${ic('warn')}<span>${T('gpsOther',{n:st.gpsBlock})}</span></div>`:''}</div></div>
+ <div class="col">
+  <div class="card checks" aria-live="polite">${checkRow('cam',T('cam'),T('camOk'))}${checkRow('store',T('store'),T('storeOk'))}${checkRow('gps',T('gps'),T('gpsOk',{a:dec(gpsAcc())}))}</div>
+  <button class="btn go" id="startB" ${blocked?'disabled':''}>${blocked&&st.checksDone?ic('stop'):ic('play')}${blocked&&st.checksDone?T('notReady'):T('start')}</button>
+  ${blocked&&st.checksDone?'':`<div class="hint">${ic('speed')}${T('speed')}</div>`}
+ </div>`;
+ $('#pickB').onclick=openPicker;$('#startB').onclick=startScan;
+ requestAnimationFrame(()=>drawMap($('#mapR'),'farm'))}
+
+function renderPicker(){
+ $('#pickerD').innerHTML=`<div class="dtop"><h2 class="h1" style="font-size:38px">${T('pickT')}</h2><button class="close" id="pkClose">${ic('back')}${T('back')}</button></div>
+ <div class="pgrid">${BL.map(b=>`<button class="ptile ${b.n===st.block?'cur':''}" data-b="${b.n}"><span class="n">${b.n}</span><span><b>${T('block')} ${b.n}</b><span>${b.v} · ${T('rowsN',{n:b.rows})}</span>${b.n===st.gpsBlock&&st.gps!=='lost'?`<br><span class="here">${ic('pin','ic sm')}${T('here')}</span>`:''}</span></button>`).join('')}</div>`;
+ $('#pkClose').onclick=closeOv;$$('[data-b]').forEach(e=>e.onclick=()=>{st.block=+e.dataset.b;closeOv();renderReady()})}
+function openPicker(){$('#picker').classList.add('on');renderPicker()}
+const closeOv=()=>$$('.ov').forEach(o=>o.classList.remove('on'));
+
+/* ---------- recording ---------- */
+function buildPath(b){const yN=b.y-3,yS=b.y+b.len+9,pts=[];
+ for(let i=0;i<b.rows-1;i++){const x=b.x+3+(i+.5)*RS;i%2?pts.push([x,yS],[x,yN]):pts.push([x,yN],[x,yS])}
+ const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ return{pts,cum,len:cum[cum.length-1]}}
+function posAt(path,d){d=Math.max(0,Math.min(d,path.len));let i=1;while(i<path.cum.length-1&&path.cum[i]<d)i++;
+ const a=path.pts[i-1],b=path.pts[i],f=(d-path.cum[i-1])/((path.cum[i]-path.cum[i-1])||1);
+ return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,h:Math.atan2(b[1]-a[1],b[0]-a[0])}}
+let timer=null;
+function startScan(){st.rec={t:0,d:0,track:[],paused:false,path:buildPath(BL[st.block-1]),started:new Date()};go('rec');startTimer()}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{tick();updateRec()},200)}
+// Clock runs in real time; the simulated tractor moves ~25x faster so the track fills in during a short demo.
+function tick(){const r=st.rec;r.paused=paused();if(r.paused)return;
+ r.t+=.2;r.d=Math.min(r.path.len,r.d+(st.fast?11:5.5));const p=posAt(r.path,r.d),j=st.gps==='weak'?1.2:0;
+ r.track.push({x:p.x+(Math.random()-.5)*j,y:p.y+(Math.random()-.5)*j,lost:st.gps==='lost'})}
+function renderRec(){const b=BL[st.block-1];
+ $('#s-rec').innerHTML=`<div class="card mapcard"><div class="mapwrap"><canvas class="map" id="mapS" aria-label="${T('block')} ${b.n}"></canvas>
+  <div class="probs" id="probs" role="alert"></div>
+  <div class="blkname">${T('block')} ${b.n}<small>${b.v}</small></div></div></div>
+ <div class="col">
+  <div class="card recst" id="recSt"><div class="row"><span class="pulse"></span><span id="recL"></span></div><div class="timer" id="recT">0:00:00</div></div>
+  <div class="card gpsc" id="gpsC" aria-live="polite"></div>
+  <button class="btn end" id="endB">${ic('square')}${T('end')}</button>
+ </div>`;
+ $('#endB').onclick=()=>{$('#confirm').classList.add('on');renderConfirm()};
+ updateRec()}
+function updateRec(){if(st.screen!=='rec')return;const r=st.rec;r.paused=paused();
+ $('#recSt').classList.toggle('paused',r.paused);$('#recL').textContent=r.paused?T('paused'):T('rec');$('#recT').textContent=hms(r.t);
+ const g=st.gps,bars=g==='good'?3:g==='weak'?1:0;
+ $('#gpsC').className='card gpsc '+(g==='good'?'':g);
+ $('#gpsC').innerHTML=`<span class="gi">${ic(g==='lost'?'gpsOff':'gps')}</span><div><b>${T(g==='good'?'gGood':g==='weak'?'gWeak':'gLost')}</b><div class="d">${g==='lost'?T('accLost'):T('acc',{a:dec(gpsAcc())})}</div></div><span class="bars" aria-hidden="true">${[18,30,44].map((h,i)=>`<i style="height:${h}px" class="${i<bars?'on':''}"></i>`).join('')}</span>`;
+ const ps=problems('rec').sort((a,b)=>(a.sev==='stop'?0:1)-(b.sev==='stop'?0:1)).slice(0,2);
+ const key=ps.map(p=>p.t).join()+lang;const box=$('#probs');
+ if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=ps.map(p=>`<div class="prob ${p.sev}">${ic(p.sev==='stop'?'stop':'warn')}<div><b>${T(p.t)}</b><span>${T(p.d)}</span></div></div>`).join('')}
+ drawMap($('#mapS'),'block')}
+function renderConfirm(){
+ $('#confirmD').innerHTML=`<h2 class="h1">${T('endQ')}</h2><p>${T('endP')}</p>
+ <div class="dbtns"><button class="btn end" id="cYes">${ic('square')}${T('yes')}</button><button class="btn sec" id="cNo">${ic('play')}${T('no')}</button></div>`;
+ $('#cNo').onclick=closeOv;$('#cYes').onclick=()=>{closeOv();finish()}}
+
+/* ---------- finish + upload (the unit uploads, not the tablet) ---------- */
+let upT=null;
+function finish(){clearInterval(timer);const r=st.rec;st.done={t:r.t,start:r.started,end:new Date(r.started.getTime()+r.t*1000),block:st.block,driver:st.driver};st.up={p:0};go('done');runUpload()}
+function runUpload(){clearInterval(upT);upT=setInterval(()=>{if(st.screen!=='done'||st.signal==='none'||st.up.p>=100)return;st.up.p=Math.min(100,st.up.p+2);updateUp()},150)}
+function renderDone(){const d=st.done,b=BL[d.block-1];
+ $('#s-done').innerHTML=`<div class="card" style="padding:36px 40px;display:flex;flex-direction:column;align-items:flex-start">
+  <div class="okbig pop">${ic('check')}</div><h1 class="h1" style="margin-top:24px;font-size:52px">${T('saved')}</h1>
+  <div class="sum"><div><span>${T('block')}</span><b>${b.n} · ${b.v}</b></div><div><span>${T('time')}</span><b>${hms(d.t)}</b></div><div><span>${T('when')}</span><b>${hm(d.start)} – ${hm(d.end)}</b></div><div><span>${T('driver')}</span><b>${d.driver.name}</b></div></div></div>
+ <div class="col"><div class="card up" id="upC"></div>
+  <button class="btn go" id="againB" style="flex:1;min-height:150px;font-size:40px">${ic('play')}${T('again')}</button>
+  <button class="btn sec" id="chgB" style="height:110px">${ic('swap')}${T('change')}</button></div>`;
+ $('#againB').onclick=()=>go('ready');$('#chgB').onclick=()=>go('driver');updateUp()}
+function updateUp(){const c=$('#upC');if(!c)return;const p=st.up.p,via=st.signal==='wifi'?'Wi‑Fi':'4G';
+ const s=p>=100?'done':st.signal==='none'?'wait':'go';c.className='card up '+(s==='done'?'done':'');
+ c.innerHTML=`<div class="row"><span class="ui">${ic(s==='done'?'cloudOk':s==='wait'?'wait':'cloud')}</span><b>${s==='done'?T('upDone'):s==='wait'?T('upWait'):T('upGo',{via})}</b>${s==='go'?`<b style="margin-left:auto">${p}%</b>`:''}</div>
+ ${s!=='done'?`<div class="prog"><i style="width:${p}%"></i></div>`:''}<p>${T(s==='done'?'upDoneP':s==='wait'?'upWaitP':'upGoP')}</p>`}
+
+/* ---------- map: vector orchard plan, north up (high contrast beats satellite imagery in sun glare) ---------- */
+function drawMap(cv,mode){if(!cv)return;const w=cv.offsetWidth,h=cv.offsetHeight;if(!w||!h)return;const k=2;
+ if(cv.width!==w*k||cv.height!==h*k){cv.width=w*k;cv.height=h*k}const c=cv.getContext('2d');c.setTransform(k,0,0,k,0,0);
+ const cb=BL[st.block-1];let bx,by,bw,bh;
+ if(mode==='farm'){bx=-4;by=-4;bw=W+8;bh=H+8}else{bx=cb.x-12;by=cb.y-14;bw=cb.w+2+24;bh=cb.len+6+44}
+ const pad=mode==='farm'?20:16,S=Math.min((w-2*pad)/bw,(h-2*pad)/bh),TX=(w-bw*S)/2-bx*S,TY=(h-bh*S)/2-by*S;
+ c.fillStyle='#E9E4D6';c.fillRect(0,0,w,h);
+ c.fillStyle='#D6CBAA';c.fillRect(0,TY+124*S,w,6*S);c.fillRect(0,TY+240*S,w,7*S);c.fillRect(TX+128*S,0,7*S,h);
+ BL.forEach(b=>{const cur=b.n===cb.n,x=TX+b.x*S,y=TY+b.y*S,ww=(b.w+2)*S,hh=(b.len+6)*S;
+  c.fillStyle=cur?'#CFE5C8':'#DDE1D3';c.beginPath();c.roundRect(x,y,ww,hh,Math.min(10,S*3));c.fill();
+  c.strokeStyle=cur?'#4A8A5F':'#B3BEAC';c.lineWidth=Math.max(1.5,Math.min(1.3*S,5));c.lineCap='round';c.beginPath();
+  for(let i=0;i<b.rows;i++){const rx=TX+(b.x+3+i*RS)*S;c.moveTo(rx,y+3*S);c.lineTo(rx,y+(b.len+3)*S)}c.stroke();
+  if(cur){c.lineWidth=5;c.strokeStyle='#1F5D3A';c.beginPath();c.roundRect(x,y,ww,hh,Math.min(10,S*3));c.stroke()}
+  if(mode==='farm'){const fs=Math.round(Math.min(34,ww/5));c.font=`800 ${fs}px "Inter Tight",Inter`;c.textAlign='center';c.textBaseline='middle';
+   const lx=x+ww/2,ly=y+hh/2;c.lineWidth=8;c.strokeStyle='rgba(255,255,255,.9)';c.lineJoin='round';c.strokeText(b.n,lx,ly);c.fillStyle=cur?'#14201A':'#5B645D';c.fillText(b.n,lx,ly)}});
+ // track
+ const r=st.rec;if(mode==='block'&&r&&r.track.length>1){c.lineCap='round';c.lineJoin='round';c.lineWidth=7;
+  for(let i=1;i<r.track.length;i++){const a=r.track[i-1],q=r.track[i];c.strokeStyle=q.lost?'rgba(227,111,30,.55)':'#E36F1E';c.setLineDash(q.lost?[2,12]:[]);c.beginPath();c.moveTo(TX+a.x*S,TY+a.y*S);c.lineTo(TX+q.x*S,TY+q.y*S);c.stroke()}c.setLineDash([])}
+ // tractor
+ let p;if(mode==='block'&&r){const last=r.track[r.track.length-1];const pp=posAt(r.path,r.d);p=last?{x:last.x,y:last.y,h:pp.h}:pp}
+ else p=posAt(buildPath(BL[st.gpsBlock-1]),0);
+ if(st.gps==='lost'&&mode==='farm')return north(c,w);
+ const px=TX+p.x*S,py=TY+p.y*S,acc=Math.max(18,gpsAcc()*S);
+ c.fillStyle=st.gps==='good'?'rgba(31,93,58,.16)':st.gps==='weak'?'rgba(227,111,30,.2)':'rgba(179,38,30,.14)';
+ c.strokeStyle=st.gps==='good'?'rgba(31,93,58,.6)':st.gps==='weak'?'#E36F1E':'#B3261E';c.lineWidth=2.5;c.setLineDash(st.gps==='good'?[]:[8,6]);
+ c.beginPath();c.arc(px,py,acc,0,7);c.fill();c.stroke();c.setLineDash([]);
+ c.save();c.translate(px,py);c.rotate(p.h+Math.PI/2);
+ c.fillStyle='#14201A';c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(0,0,17,0,7);c.fill();c.stroke();
+ c.fillStyle='#fff';c.beginPath();c.moveTo(0,-10);c.lineTo(8,6);c.lineTo(0,2);c.lineTo(-8,6);c.closePath();c.fill();c.restore();
+ north(c,w)}
+function north(c,w){c.save();c.translate(w-40,40);c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.arc(0,0,24,0,7);c.fill();
+ c.fillStyle='#14201A';c.beginPath();c.moveTo(0,-16);c.lineTo(7,2);c.lineTo(-7,2);c.closePath();c.fill();
+ c.font='800 13px Inter';c.textAlign='center';c.textBaseline='middle';c.fillText('N',0,12);c.restore()}
+
+/* ---------- demo controls (outside the product) ---------- */
+const DEMO=[['GPS','gps',[['good','Good'],['weak','Weak'],['lost','Lost']]],['Camera unit','unit',[[true,'Connected'],[false,'Disconnected']]],
+ ['Storage','storage',[['ok','OK'],['low','Low'],['full','Full']]],['Speed','fast',[[false,'3–5 km/h'],[true,'Too fast']]],['Unit signal (upload)','signal',[['none','None'],['4g','4G'],['wifi','Wi‑Fi']]]];
+function renderDemo(){$('#demo').innerHTML=DEMO.map(([l,k,o])=>`<h4>${l}</h4><div class="r">${o.map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${String(st[k])===String(v)?'on':''}">${t}</button>`).join('')}</div>`).join('')+
+ `<h4>Scan</h4><div class="r"><button id="dGps">GPS finds block ${st.gpsBlock===3?5:3}</button><button id="dReset">Restart demo</button></div>`;
+ $$('#demo [data-k]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;st[b.dataset.k]=v==='true'?true:v==='false'?false:v;render()});
+ $('#dGps').onclick=()=>{st.gpsBlock=st.gpsBlock===3?5:3;render()};
+ $('#dReset').onclick=()=>{clearInterval(timer);Object.assign(st,{gps:'good',unit:true,storage:'ok',fast:false,signal:'4g',driver:null,gpsBlock:3,block:3,rec:null});closeOv();go('driver')}}
+$('#demoBtn').onclick=()=>{const o=$('#demo').classList.toggle('on');$('#demoBtn').setAttribute('aria-expanded',o)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+
+/* ---------- fit the 1280x800 tablet to the window ---------- */
+function fitTab(){const t=$('#tab'),iw=innerWidth,ih=innerHeight,bez=iw>=1340&&ih>=860,s=bez?1:Math.min(iw/1280,ih/800);
+ t.classList.toggle('bezel',bez);t.style.transform=`translate(${(iw-1280*s)/2}px,${(ih-800*s)/2}px) scale(${s})`;
+ if(st.screen==='ready')drawMap($('#mapR'),'farm');if(st.screen==='rec')drawMap($('#mapS'),'block')}
+addEventListener('resize',fitTab);
+
+/* ---------- deep links for review and screenshots: ?screen=ready|rec|done&problem=gps|weak|unit|low|full|fast&upload=wait|go|done&lang=en&clean ---------- */
+if(qs.has('clean'))document.body.classList.add('clean');
+document.documentElement.lang=lang;fitTab();
+const scr=qs.get('screen'),prob=(qs.get('problem')||'').split(',');
+prob.forEach(p=>{if(p==='gps')st.gps='lost';if(p==='weak')st.gps='weak';if(p==='unit')st.unit=false;if(p==='low')st.storage='low';if(p==='full')st.storage='full';if(p==='fast')st.fast=true});
+if(qs.get('block'))st.block=+qs.get('block');
+if(scr&&scr!=='driver'){st.driver=DRIVERS[0];
+ if(scr==='ready')go('ready');
+ else{const keep={gps:st.gps,unit:st.unit,storage:st.storage,fast:st.fast};Object.assign(st,{gps:'good',unit:true,storage:'ok',fast:false});
+  st.rec={t:0,d:0,track:[],paused:false,path:buildPath(BL[st.block-1]),started:new Date(Date.now()-3600e3)};
+  for(let i=0;i<150;i++){if(i===128&&keep.gps!=='good')st.gps=keep.gps;tick()}st.rec.t=805;Object.assign(st,keep);
+  if(scr==='rec'){go('rec');startTimer()}
+  else{const u=qs.get('upload')||'go';st.signal=u==='wait'?'none':'4g';finish();st.up.p=u==='done'?100:u==='go'?46:0;if(u!=='go')clearInterval(upT);updateUp()}}}
+else go('driver');
+document.fonts&&document.fonts.ready.then(()=>render());
+}
+</script>
+</body>
+</html>

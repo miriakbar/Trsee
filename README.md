@@ -41,6 +41,7 @@ On Windows, use `py serve.py`. The page opens at http://127.0.0.1:8000 (or the n
 | Folder | What it is | How to open |
 | --- | --- | --- |
 | `prototypes/phone-app/` | Clickable phone app: sign-in, tour, Home, Map (tap any tree), Blocks, Scan (driver presses Start once, End once) | Open `index.html` in a browser |
+| `prototypes/tablet-driver/` | Tablet app for the tractor cab: driver taps their name, checks go green, Start, live GPS on a block map, End, scan saved | Open `index.html` in a browser |
 | `prototypes/web-dashboard/` | Clickable web dashboard for the farm owner: Overview, Map with tree panel, Blocks and row analytics, Scans, Reports with export, Settings | Open `index.html` in a browser |
 | `prototypes/web-simple/` | Simpler alternative to the web dashboard: map-first, three tabs (Orchard, Scans, Reports), one side panel that goes from farm to block to tree | Open `index.html` in a browser |
 | `docs/product-vision-mvp-architecture.pdf` | Product vision, MVP scope for Feb–Mar 2027, roadmap, system architecture, admin panel, risks | Any PDF reader |
@@ -68,6 +69,23 @@ All prototypes switch between Azerbaijani, Russian and English (sign-in screen, 
 - Serve the folder over HTTP (for example `python3 -m http.server`) to see the pilot satellite photo. Opened straight from disk, the map falls back to a drawn backdrop.
 
 The comparison with the current dashboard is in `docs/trsee-web-simple-eval.html`.
+
+## Driver tablet prototype
+
+`prototypes/tablet-driver/index.html` is the app on the tablet mounted in the tractor cab (landscape, 1280×800). The driver only starts and ends a scan. It shows no tree counts and no camera feed. The only live information is GPS: how good the fix is and where the tractor is on the block.
+
+The flow:
+
+1. **Who is driving?** The driver taps their name (Elvin or Rauf). There is no password.
+2. **Ready.** The app picks the block from GPS and shows it on a plan of the farm. "Other block" lets the driver choose another one. Three checks turn green: camera unit, storage and GPS. Start stays locked until nothing blocks it.
+3. **Recording.** The screen shows the elapsed time, GPS status and accuracy, and a block map with the tractor and its track. To end the scan the driver presses End and then confirms. The confirm button sits away from where End was, so a second accidental tap lands on "keep going".
+4. **Scan saved.** A summary of the block, time and driver, plus upload status. The tablet only talks to the Trsee unit over the unit's own Wi‑Fi, and the unit sends the scan by itself over 4G or Wi‑Fi.
+
+Problems appear in plain words with one thing to do: no GPS, weak GPS, camera unit not connected (recording pauses), storage low or full, and driving too fast.
+
+The layout is built for gloves and sunlight: Start and End are 170 px tall or more, nothing tappable is smaller than 56 px, text is dark on white, and the map is a flat plan rather than satellite imagery, which washes out in glare. The block layout matches the phone and web prototypes.
+
+**Demo controls** (bottom-left button) switch GPS, camera unit, storage, speed and upload signal to show each problem. Deep links for review: `?screen=ready|rec|done`, `&problem=gps,weak,unit,low,full,fast`, `&upload=wait|go|done`, `&lang=az|ru|en`, `&clean` to hide the demo button.
 
 ## Live versions
 
