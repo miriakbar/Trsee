@@ -26,7 +26,7 @@ All prototypes switch between Azerbaijani, Russian and English (sign-in screen, 
 `prototypes/web-simple/` tries a calmer layout for the same owner and agronomist, built around four questions: how much harvest to expect, where the problems are, which trees are missing, and how to share a report.
 
 - **Orchard** is the home screen. The satellite map fills the page, and each block shows its expected tonnes. The side panel has one large number (239 t), a short "Needs a look" list, and the six blocks. Click a block or a problem and the panel moves to that block: tonnes, weak rows, fruit by row, and photos of live trees in the chosen row. Click a tree for its photo and counts. A back link returns to the level above, and Esc does the same.
-- **Scans** lists tractor runs. Click one to open its blocks on the map.
+- **Scans** lists tractor runs. Click a finished run to open its first block on the map.
 - **Reports** has three report types (harvest forecast, replant list, tree data), a block picker, a preview, and buttons to download or copy a link.
 - Settings (gear icon) holds the fruit weight used for tonnes, and the team list.
 - The July forecast (254 t, using the 0.74 share of July fruitlets that reach harvest) and the 1.22 hidden-fruit factor are explained under "How it is calculated" beneath the main number.
