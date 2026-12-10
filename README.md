@@ -74,7 +74,7 @@ The comparison with the current dashboard is in `docs/trsee-web-simple-eval.html
 
 ## One dashboard, two views
 
-The simple web app and the web dashboard work as one product with two views. A **Simple / Detailed** switch (AZ: Sadə / Ətraflı, RU: Простой / Подробный) sits in the simple app's top bar and at the top of the dashboard's sidebar. It opens the other view already signed in and in the same language, using `?intro=0&lang=az|ru|en`. The web dashboard now also accepts `?intro=0` to skip its sign-in screen. On narrow screens the switch shows only the link to the other view.
+The simple web app and the web dashboard work as one product with two views. A **Simple / Detailed** switch (AZ: Sadə / Ətraflı, RU: Простой / Подробный) sits in the simple app's top bar and at the top of the dashboard's sidebar. It opens the other view already signed in and in the same language, using `?intro=0&lang=az|ru|en`. The web dashboard now also accepts `?intro=0` to skip its sign-in screen. On narrow screens the switch shows only the link to the other view. Phones (640 px wide or less) get the Simple view only: the switch is hidden there, and opening the web dashboard on a phone sends you to the Simple view.
 
 ## Driver tablet prototype
 

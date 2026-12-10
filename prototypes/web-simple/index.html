@@ -291,6 +291,8 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  .inArt .cap b{font-size:28px}
  .inForm{padding:var(--s6) var(--s5) var(--s8);justify-content:flex-start}
 }
+/* phones get the Simple view only */
+@media (max-width:640px){.viewSeg{display:none}}
 @media print{
  body{display:block;overflow:visible;background:#fff}
  .top,#v-orchard,#v-scans,.repGrid>div:first-child,.toast,#intro,#coach{display:none!important}
