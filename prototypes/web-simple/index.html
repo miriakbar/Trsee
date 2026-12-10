@@ -60,6 +60,7 @@ h1,h2,h3,p{margin:0}
 .top{display:flex;align-items:center;gap:var(--s6);padding:0 var(--s6);background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:10}
 .brand{display:flex;align-items:center;gap:var(--s3);flex:none}
 .logo{display:flex;align-items:center;gap:var(--s2);font:800 22px 'Inter Tight';letter-spacing:-.03em}
+.viewSeg{flex:none}.viewSeg a{display:inline-flex;align-items:center;height:30px;padding:0 var(--s3);border-radius:var(--r1);font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.viewSeg a:hover{color:var(--ink)}.viewSeg a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .farmName{font-size:13px;color:var(--mut);padding-left:var(--s3);border-left:1px solid var(--line);white-space:nowrap}
 .tabs{display:flex;gap:var(--s1);height:100%}
 .tabs button{position:relative;height:100%;padding:0 var(--s4);font-weight:600;color:var(--mut);display:flex;align-items:center;gap:var(--s2)}
@@ -278,7 +279,8 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
 @media (max-width:960px){
  body{overflow:auto;grid-template-rows:auto 1fr}
  .top{flex-wrap:wrap;height:auto;padding:var(--s2) var(--s4);row-gap:0}
- .tools{margin-left:auto}
+ .tools{margin-left:auto;order:4}
+ .viewSeg{order:3}.viewSeg a[aria-current=page]{display:none}
  .search{display:none}
  main{overflow:visible}
  #v-orchard.on{grid-template-columns:1fr;grid-template-rows:56vh auto}
@@ -321,6 +323,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
   <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
   <span class="farmName">Quba Orchard</span>
  </div>
+ <nav class="seg viewSeg" data-t-aria="viewAria" aria-label="Görünüş"><a href="./" aria-current="page" data-t="viewSimple">Sadə</a><a href="../web-dashboard/" id="toDetailed" data-t="viewDetailed">Ətraflı</a></nav>
  <nav class="tabs" data-t-aria="navAria" aria-label="Əsas bölmələr">
   <button data-go="orchard" aria-current="page" data-t="nOrchard">Bağ</button>
   <button data-go="scans"><span data-t="nScans">Skanlar</span><span class="live" id="liveDot" role="img"></span></button>
@@ -473,7 +476,7 @@ const TEAM=[['LH','Leyla Həsənova','rOwner'],['NQ','Nigar Quliyeva','rAgro'],[
 
 /* ---------- language: AZ first, RU, EN ---------- */
 const I18N={
-az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sahə, Quba',attribProc:'Çəkilmiş fon (oflayn)',skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
+az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətraflı',navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sahə, Quba',attribProc:'Çəkilmiş fon (oflayn)',skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
  inCap1:'Hər ağacı tanı.',inCap2:'Hər meyvəni say.',inTitle:'Xoş gəlmisiniz, Leyla',inSub:'Bağınız, ağac-ağac.',inEmail:'E-poçt',inPw:'Şifrə',signIn:'Daxil ol',signing:'Daxil olunur…',inDemo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',
  c1T:'Hər ağac xəritədə',c1P:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Bloka, sonra istənilən ağaca basın.',c2T:'Mövsüm bir rəqəmdə',c2P:'Bütün bağ üzrə gözlənilən məhsul hər skandan sonra yenilənir. Aşağıda baxılmalı yerlər var.',c3T:'Skanlar və hesabatlar',c3P:'Skanlarda traktorun hər gedişi görünür. Hesabatlarda məhsul proqnozunu alıcı üçün PDF və ya Excel kimi yükləyə bilərsiniz.',
  tOf:'Addım {i} / {n}',tNext:'Növbəti',tSkip:'Keç',tDone:'Başla',introL:'Tanışlıq',replay:'Turu yenidən göstər',signOut:'Çıxış',
@@ -503,7 +506,7 @@ az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sah�
  replantSub:'{n} ağac · {s}',andMore:'və daha {n} ağac',dataSub:'{n} sətir, hər ağaca bir',preview:'İlk 20 sətir',allBlocksL:'bütün bloklar',blocksL:'bloklar: {b}',blockL:'blok {b}',thTreeId:'Ağac ID',thRow:'Cərgə',thTree:'Ağac',
  fwL:'Orta meyvə çəkisi',fwHint:'Ton hesabı bu çəki ilə aparılır.',fwToast:'Gözlənilən məhsul indi {n} t',team:'Komanda',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',
  tU:'t',haU:'ha',gU:'q',kgU:'kq',block:'Blok',rowN:'Cərgə {r}',rowTree:'Cərgə {r} · Ağac {k}',photoCap:'Çərçivələr Trsee modelinin tapdığı meyvələri göstərir.',photoAlt:'{id} ağacının skan fotosu, tapılan meyvələr çərçivədə'},
-ru:{navAria:'Основные разделы',attribPilot:'Эталонный спутниковый снимок · пилотный участок, Губа',attribProc:'Нарисованный фон (офлайн)',skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
+ru:{viewAria:'Вид',viewSimple:'Простой',viewDetailed:'Подробный',navAria:'Основные разделы',attribPilot:'Эталонный спутниковый снимок · пилотный участок, Губа',attribProc:'Нарисованный фон (офлайн)',skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
  inCap1:'Знайте каждое дерево.',inCap2:'Считайте каждый плод.',inTitle:'С возвращением, Лейла',inSub:'Ваш сад, дерево за деревом.',inEmail:'Эл. почта',inPw:'Пароль',signIn:'Войти',signing:'Вход…',inDemo:'Демо-аккаунт. Просто нажмите «Войти».',
  c1T:'Каждое дерево на карте',c1P:'Цвет сравнивает число плодов на дереве со средним по саду. Нажмите на блок, затем на любое дерево.',c2T:'Сезон в одной цифре',c2P:'Ожидаемый урожай по всему саду обновляется после каждого скана. Ниже — то, что требует внимания.',c3T:'Сканы и отчёты',c3P:'В «Сканах» — каждый проезд трактора. В «Отчётах» прогноз урожая можно скачать в PDF или Excel для покупателя.',
  tOf:'Шаг {i} из {n}',tNext:'Далее',tSkip:'Пропустить',tDone:'Начать',introL:'Знакомство',replay:'Показать тур снова',signOut:'Выйти',
@@ -533,7 +536,7 @@ ru:{navAria:'Основные разделы',attribPilot:'Эталонный с
  replantSub:'{n} деревьев · {s}',andMore:'и ещё {n}',dataSub:'{n} строк, по одной на дерево',preview:'Первые 20 строк',allBlocksL:'все блоки',blocksL:'блоки {b}',blockL:'блок {b}',thTreeId:'ID дерева',thRow:'Ряд',thTree:'Дерево',
  fwL:'Средний вес плода',fwHint:'По этому весу считаются тонны.',fwToast:'Ожидаемый урожай теперь {n} т',team:'Команда',rOwner:'Владелец',rAgro:'Агроном',rDriver:'Водитель',
  tU:'т',haU:'га',gU:'г',kgU:'кг',block:'Блок',rowN:'Ряд {r}',rowTree:'Ряд {r} · Дерево {k}',photoCap:'Рамками отмечены плоды, найденные моделью Trsee.',photoAlt:'Фото скана дерева {id}, найденные плоды в рамках'},
-en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba',attribProc:'Procedural backdrop (offline)',skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
+en:{viewAria:'View',viewSimple:'Simple',viewDetailed:'Detailed',navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba',attribProc:'Procedural backdrop (offline)',skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
  inCap1:'Know every tree.',inCap2:'Count every fruit.',inTitle:'Welcome back, Leyla',inSub:'Your orchard, tree by tree.',inEmail:'Email',inPw:'Password',signIn:'Sign in',signing:'Signing in…',inDemo:'Demo account. Just press Sign in.',
  c1T:'Every tree on the map',c1P:'Colour compares fruit per tree with the orchard average. Click a block, then any tree.',c2T:'The season in one number',c2P:'Expected harvest for the whole orchard, updated after every scan. Below it: places that need a look.',c3T:'Scans and reports',c3P:'Scans lists every tractor run. In Reports you download the harvest forecast as PDF or Excel for buyers.',
  tOf:'Step {i} of {n}',tNext:'Next',tSkip:'Skip',tDone:'Start',introL:'Intro',replay:'Show the tour again',signOut:'Sign out',
@@ -564,6 +567,7 @@ en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba
  fwL:'Average fruit weight',fwHint:'Tonnes are calculated with this weight.',fwToast:'Expected harvest is now {n} t',team:'Team',rOwner:'Owner',rAgro:'Agronomist',rDriver:'Driver',
  tU:'t',haU:'ha',gU:'g',kgU:'kg',block:'Block',rowN:'Row {r}',rowTree:'Row {r} · Tree {k}',photoCap:'Boxes mark the fruit the Trsee model found.',photoAlt:'Scan photo of tree {id}, detected fruit boxed'}};
 let lang='az';try{lang=localStorage.getItem('trsee-simple-lang')||'az'}catch(e){}
+{const q=new URLSearchParams(location.search).get('lang');if(q)lang=q}
 if(!I18N[lang])lang='az';
 const T=(k,v={})=>(I18N[lang][k]??I18N.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const LOC={az:'az-Latn-AZ',ru:'ru-RU',en:'en-GB'};
@@ -879,6 +883,8 @@ $('#coach').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagatio
 addEventListener('resize',()=>{drawIntro();if($('#coach').classList.contains('on'))stepCoach()});
 $('#replay').onclick=()=>{$('#settings').close();startCoach()};
 $('#signOut').onclick=()=>{$('#settings').close();showIntro(true)};
+// Simple / Detailed switch: open the other view signed in, in the same language
+$('#toDetailed').onclick=e=>{e.preventDefault();location.href='../web-dashboard/index.html?intro=0&lang='+lang};
 
 document.addEventListener('keydown',e=>{if(view!=='orchard'||document.querySelector('dialog[open]'))return;const tag=document.activeElement.tagName;
  if(e.key==='Escape'&&tag!=='INPUT'){if(lvl.k==='tree')setLvl({k:'block',b:lvl.t.b});else if(lvl.k!=='farm')setLvl({k:'farm'})}

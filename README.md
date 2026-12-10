@@ -72,6 +72,10 @@ All prototypes switch between Azerbaijani, Russian and English (sign-in screen, 
 
 The comparison with the current dashboard is in `docs/trsee-web-simple-eval.html`.
 
+## One dashboard, two views
+
+The simple web app and the web dashboard work as one product with two views. A **Simple / Detailed** switch (AZ: Sadə / Ətraflı, RU: Простой / Подробный) sits in the simple app's top bar and at the top of the dashboard's sidebar. It opens the other view already signed in and in the same language, using `?intro=0&lang=az|ru|en`. The web dashboard now also accepts `?intro=0` to skip its sign-in screen. On narrow screens the switch shows only the link to the other view.
+
 ## Driver tablet prototype
 
 `prototypes/tablet-driver/index.html` is the app on the tablet mounted in the tractor cab (landscape, 1280×800). The driver only starts and ends a scan. It shows no tree counts and no camera feed. The only live information is GPS: how good the fix is and where the tractor is on the block.
