@@ -60,6 +60,7 @@ h1,h2,h3,p{margin:0}
 .top{display:flex;align-items:center;gap:var(--s6);padding:0 var(--s6);background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:10}
 .brand{display:flex;align-items:center;gap:var(--s3);flex:none}
 .logo{display:flex;align-items:center;gap:var(--s2);font:800 22px 'Inter Tight';letter-spacing:-.03em}
+.viewSeg{flex:none}.viewSeg a{display:inline-flex;align-items:center;height:30px;padding:0 var(--s3);border-radius:var(--r1);font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.viewSeg a:hover{color:var(--ink)}.viewSeg a[aria-current=page]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .farmName{font-size:13px;color:var(--mut);padding-left:var(--s3);border-left:1px solid var(--line);white-space:nowrap}
 .tabs{display:flex;gap:var(--s1);height:100%}
 .tabs button{position:relative;height:100%;padding:0 var(--s4);font-weight:600;color:var(--mut);display:flex;align-items:center;gap:var(--s2)}
@@ -78,6 +79,17 @@ h1,h2,h3,p{margin:0}
 .sugg .err{font-size:13px;color:var(--pTxt);padding:var(--s1) var(--s2) var(--s2)}
 .sugg button{display:flex;justify-content:space-between;width:100%;padding:var(--s2);border-radius:var(--r1);font-size:13px}
 .sugg button:hover,.sugg button:focus-visible{background:var(--bg)}
+.sugg{min-width:340px;max-height:70vh;overflow:auto}
+/* search suggestions */
+.sugg .qQuick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
+.sugg .qQuick button{width:auto;height:30px;padding:0 12px;border-radius:999px;background:#EEF4EE;color:#1F5D3A;font-weight:600;font-size:13px}
+.sugg .qQuick button:hover,.sugg .qQuick button:focus-visible{background:#DDEBD9}
+.sugg .qUnd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#14201A;font-weight:600}
+.sugg .qChip{background:#DDEBD9;color:#1F5D3A;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.sugg .qAct{background:#1F5D3A;color:#fff;font-weight:600;margin:4px 0 6px;align-items:center}
+.sugg .qAct .mut{color:rgba(255,255,255,.8);font-weight:500}
+.sugg .qAct:hover,.sugg .qAct:focus-visible{background:#184C2F}
+
 .av{width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
 
 main{overflow:hidden;position:relative}
@@ -91,7 +103,7 @@ main{overflow:hidden;position:relative}
 #map.pt{cursor:pointer}
 #map:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:0}
 .mapCtl{position:absolute;display:flex;gap:var(--s2);z-index:2}
-.mapCtl.tl{top:var(--s4);left:var(--s4)}
+.mapCtl.tl{top:var(--s4);left:var(--s4);right:var(--s4);flex-wrap:wrap;pointer-events:none}.mapCtl.tl>*{pointer-events:auto}.mapCtl .seg[hidden]{display:none}
 .mapCtl.br{right:var(--s4);bottom:var(--s4);flex-direction:column;background:#fff;border-radius:var(--r2);box-shadow:var(--e1);padding:var(--s1);gap:2px}
 .mapCtl.br .ib{color:var(--ink)}
 .mapCtl .seg{background:rgba(255,255,255,.96);box-shadow:var(--e1);padding:4px}
@@ -128,6 +140,10 @@ main{overflow:hidden;position:relative}
 .how summary .sp::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 4px;transition:transform .15s}
 .how[open] summary .sp::after{transform:rotate(-135deg);margin-top:3px}
 .how p{padding:0 var(--s4) var(--s3);font-size:13px;color:var(--mut)}
+.how[open] summary{border-radius:var(--r2) var(--r2) 0 0;box-shadow:inset 0 -1px 0 var(--line);margin-bottom:var(--s3)}
+.how p:last-child{padding-bottom:var(--s4)}
+.how summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.hero .sub{line-height:1.6}
 .secH{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);font:600 15px Inter;margin:var(--s8) 0 var(--s3)}
 .secH .n{font-size:12px;font-weight:700;background:var(--pt);color:var(--pTxt);border-radius:999px;padding:1px 8px;margin-left:var(--s1)}
 .secH .h{font-size:12px;font-weight:500;color:var(--mut)}
@@ -276,10 +292,13 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
 @media (max-width:1365px){:root{--rail:368px}.search input{width:236px}.farmName{display:none}}
 @media (max-width:1180px){.top{gap:var(--s4);padding:0 var(--s4)}.hint{left:auto;right:var(--s4);transform:none}.tabs button{padding:0 var(--s3)}.repGrid{grid-template-columns:1fr}.hero .big{font-size:56px}}
 @media (max-width:960px){
- body{overflow:auto;grid-template-rows:auto 1fr}
+ body{overflow:auto;height:auto;min-height:100vh;grid-template-rows:auto 1fr}
  .top{flex-wrap:wrap;height:auto;padding:var(--s2) var(--s4);row-gap:0}
- .tools{margin-left:auto}
- .search{display:none}
+ .tools{margin-left:auto;order:4;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-end;row-gap:var(--s2)}
+ .viewSeg{order:3}.viewSeg a[aria-current=page]{display:none}
+ .search{order:5;flex:1 1 100%;padding:0 0 var(--s2)}.search input{width:100%}.sugg{min-width:0}
+ .top{min-height:var(--top)}
+ .tabs{height:48px}
  main{overflow:visible}
  #v-orchard.on{grid-template-columns:1fr;grid-template-rows:56vh auto}
  .rail{border-left:0;border-top:1px solid var(--line)}
@@ -289,6 +308,8 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  .inArt .cap b{font-size:28px}
  .inForm{padding:var(--s6) var(--s5) var(--s8);justify-content:flex-start}
 }
+/* phones get the Simple view only */
+@media (max-width:640px){.viewSeg{display:none}.hint{display:none}}
 @media print{
  body{display:block;overflow:visible;background:#fff}
  .top,#v-orchard,#v-scans,.repGrid>div:first-child,.toast,#intro,#coach{display:none!important}
@@ -321,6 +342,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
   <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1F5D3A"/><circle cx="13" cy="11" r="6" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 17v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="9.5" r="1.8" fill="#E36F1E"/></svg>trsee</div>
   <span class="farmName">Quba Orchard</span>
  </div>
+ <nav class="seg viewSeg" data-t-aria="viewAria" aria-label="Görünüş"><a href="./" aria-current="page" data-t="viewSimple">Sadə</a><a href="../web-dashboard/" id="toDetailed" data-t="viewDetailed">Ətraflı</a></nav>
  <nav class="tabs" data-t-aria="navAria" aria-label="Əsas bölmələr">
   <button data-go="orchard" aria-current="page" data-t="nOrchard">Bağ</button>
   <button data-go="scans"><span data-t="nScans">Skanlar</span><span class="live" id="liveDot" role="img"></span></button>
@@ -329,7 +351,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  <div class="tools">
   <div class="search">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-   <input id="q" type="search" autocomplete="off" data-t-ph="qPh" data-t-aria="qAria" placeholder="Ağac ID: B03-R04-T012" aria-label="Ağac axtar" aria-controls="sugg">
+   <input id="q" type="search" autocomplete="off" data-t-ph="qPh" data-t-aria="qAria" placeholder="Axtar: blok, cərgə, itkin ağaclar…" aria-label="Ağac axtar" aria-controls="sugg">
    <div class="sugg" id="sugg" role="listbox"></div>
   </div>
   <div class="seg" role="group" aria-label="Language / Dil / Язык" id="langSeg">
@@ -345,7 +367,9 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
   <div class="mapWrap">
    <canvas id="map" tabindex="0" role="img" data-t-aria="mapAria" aria-label=""></canvas>
    <div class="mapCtl tl"><div class="seg" role="group" id="layers" data-t-aria="layersAria" aria-label="">
-    <button data-layer="fruit" data-t="lFruit">Meyvə</button><button data-layer="july" data-t="lJuly">İyul</button><button data-layer="missing" data-t="lMiss">İtkin ağaclar</button>
+    <button data-show="fruit" data-t="lFruit">Meyvə</button><button data-show="missing" data-t="lMiss">İtkin ağaclar</button>
+   </div><div class="seg" role="group" id="scanSeg" data-t-aria="scanAria" aria-label="">
+    <button data-scan="jul" data-t="sJul">İyul</button><button data-scan="oct" data-t="sOct">Oktyabr</button>
    </div></div>
    <div class="hint" id="hint" data-t="mapHint"></div>
    <div class="legend" id="legend" aria-live="polite"></div>
@@ -399,6 +423,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="shared/field-georef.js"></script>
+<script src="shared/tree-search.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -473,7 +498,7 @@ const TEAM=[['LH','Leyla Həsənova','rOwner'],['NQ','Nigar Quliyeva','rAgro'],[
 
 /* ---------- language: AZ first, RU, EN ---------- */
 const I18N={
-az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sahə, Quba',attribProc:'Çəkilmiş fon (oflayn)',skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Ağac ID: B03-R04-T012',qAria:'Ağac axtar',qNone:'“{q}” tapılmadı. Format: B03-R04-T012',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
+az:{sHint:'Adi sözlərlə yazın: “3-cü blokda itkin ağaclar”, “blok 4 cərgə 18”, “az meyvəli Gala”',sUnd:'Axtarılır:',sAction:'Hamısını xəritədə göstər',sTrees:'{n} ağac',sTop:'Əvvəlcə baxılmalı olanlar',sTopHigh:'Ən çox meyvəli',sMissOne:'itkin',sFruit:'{n} meyvə',sShown:'Xəritədə {n} ağac işarələndi',pMiss:'İtkin ağaclar',pLow:'Az meyvəli ağaclar',pHigh:'Çox meyvəli ağaclar',sRow:'Cərgə {r}',viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətraflı',navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sahə, Quba',attribProc:'Çəkilmiş fon (oflayn)',skip:'Əsas məzmuna keç',nOrchard:'Bağ',nScans:'Skanlar',nReports:'Hesabatlar',liveDot:'Bir skan yüklənir',qPh:'Axtar: blok, cərgə, itkin ağaclar…',qAria:'Ağac axtar',qNone:'“{q}” üzrə heç nə tapılmadı.',sLow:'Ən az meyvəli ağaclar',settings:'Ayarlar',close:'Bağla',
  inCap1:'Hər ağacı tanı.',inCap2:'Hər meyvəni say.',inTitle:'Xoş gəlmisiniz, Leyla',inSub:'Bağınız, ağac-ağac.',inEmail:'E-poçt',inPw:'Şifrə',signIn:'Daxil ol',signing:'Daxil olunur…',inDemo:'Demo hesab. Sadəcə “Daxil ol” düyməsini basın.',
  c1T:'Hər ağac xəritədə',c1P:'Rəng ağac başına meyvəni bağ ortalaması ilə müqayisə edir. Bloka, sonra istənilən ağaca basın.',c2T:'Mövsüm bir rəqəmdə',c2P:'Bütün bağ üzrə gözlənilən məhsul hər skandan sonra yenilənir. Aşağıda baxılmalı yerlər var.',c3T:'Skanlar və hesabatlar',c3P:'Skanlarda traktorun hər gedişi görünür. Hesabatlarda məhsul proqnozunu alıcı üçün PDF və ya Excel kimi yükləyə bilərsiniz.',
  tOf:'Addım {i} / {n}',tNext:'Növbəti',tSkip:'Keç',tDone:'Başla',introL:'Tanışlıq',replay:'Turu yenidən göstər',signOut:'Çıxış',
@@ -491,7 +516,7 @@ az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sah�
  prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',copyId:'ID-ni kopyala',copied:'{id} kopyalandı',openPhoto:'Fotonu böyüt',
  noTreeH:'Bu yerdə ağac yoxdur',noTreeP:'İyul və oktyabr skanlarında burada ağac tapılmayıb. Yenidən əkin siyahısına əlavə edilib.',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortalaması',
  missH:'İtkin və ya quru ağaclar',missSub:'Ağac yerlərinin {p}%-i · iki skanda tapılmayıb',missPer:'Bloklar üzrə',dlReplant:'Yenidən əkin siyahısı',
- lFruit:'Meyvə',lJuly:'İyul',lMiss:'İtkin ağaclar',layersAria:'Xəritə qatı',legFruit:'Ağac başına meyvə, bağ ortalaması ({n}) ilə müqayisədə',legJuly:'İyulda meyvəcik, bağ ortalaması ({n}) ilə müqayisədə',legLo:'15%+ az',legHi:'15%+ çox',legMiss:'{n} itkin və ya quru ağac',
+ lFruit:'Meyvə',lJuly:'İyul',scanAria:'Skan',sJul:'İyul',sOct:'Oktyabr',lMiss:'İtkin ağaclar',layersAria:'Xəritə qatı',legFruit:'Ağac başına meyvə, bağ ortalaması ({n}) ilə müqayisədə',legJuly:'İyulda meyvəcik, bağ ortalaması ({n}) ilə müqayisədə',legLo:'15%+ az',legHi:'15%+ çox',legMiss:'{n} itkin və ya quru ağac',
  zin:'Yaxınlaşdır',zout:'Uzaqlaşdır',zfit:'Bütün bağı göstər',mapAria:'Bağın peyk xəritəsi. Hər nöqtə bir ağacdır. Blok və ağaclar sağdakı paneldə də var; + və − düymələri ilə yaxınlaşdırın.',zoomed:'Yaxınlaşdırıldı. İndi ağaca basın.',
  scansH:'Skanlar',scansSub:'Traktorun hər gedişi, ən yenisi yuxarıda. Nəticəni xəritədə görmək üçün sətrə basın.',thDate:'Tarix',thBlocks:'Bloklar',thDriver:'Sürücü',thTrees:'Ağac',thArea:'Sahə',thTime:'Müddət',thStatus:'Status',
  uploading:'Yüklənir · {p}%',processed:'Hazırdır',today:'Bu gün',dur:'{h} saat {m} dəq',durM:'{m} dəq',readySoon:'Nəticə təxminən 10 dəqiqəyə hazır olacaq',
@@ -503,7 +528,7 @@ az:{navAria:'Əsas bölmələr',attribPilot:'İstinad peyk şəkli · pilot sah�
  replantSub:'{n} ağac · {s}',andMore:'və daha {n} ağac',dataSub:'{n} sətir, hər ağaca bir',preview:'İlk 20 sətir',allBlocksL:'bütün bloklar',blocksL:'bloklar: {b}',blockL:'blok {b}',thTreeId:'Ağac ID',thRow:'Cərgə',thTree:'Ağac',
  fwL:'Orta meyvə çəkisi',fwHint:'Ton hesabı bu çəki ilə aparılır.',fwToast:'Gözlənilən məhsul indi {n} t',team:'Komanda',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',
  tU:'t',haU:'ha',gU:'q',kgU:'kq',block:'Blok',rowN:'Cərgə {r}',rowTree:'Cərgə {r} · Ağac {k}',photoCap:'Çərçivələr Trsee modelinin tapdığı meyvələri göstərir.',photoAlt:'{id} ağacının skan fotosu, tapılan meyvələr çərçivədə'},
-ru:{navAria:'Основные разделы',attribPilot:'Эталонный спутниковый снимок · пилотный участок, Губа',attribProc:'Нарисованный фон (офлайн)',skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'ID дерева: B03-R04-T012',qAria:'Поиск дерева',qNone:'«{q}» не найдено. Формат: B03-R04-T012',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
+ru:{sHint:'Пишите обычными словами: «пропавшие в блоке 3», «блок 4 ряд 18», «мало плодов Gala»',sUnd:'Ищем:',sAction:'Показать все на карте',sTrees:'{n} деревьев',sTop:'Сначала требуют внимания',sTopHigh:'Больше всего плодов',sMissOne:'пропало',sFruit:'{n} плодов',sShown:'На карте отмечено деревьев: {n}',pMiss:'Пропавшие деревья',pLow:'Мало плодов',pHigh:'Много плодов',sRow:'Ряд {r}',viewAria:'Вид',viewSimple:'Простой',viewDetailed:'Подробный',navAria:'Основные разделы',attribPilot:'Эталонный спутниковый снимок · пилотный участок, Губа',attribProc:'Нарисованный фон (офлайн)',skip:'Перейти к содержанию',nOrchard:'Сад',nScans:'Сканы',nReports:'Отчёты',liveDot:'Скан загружается',qPh:'Поиск: блок, ряд, пропавшие…',qAria:'Поиск дерева',qNone:'По запросу «{q}» ничего не найдено.',sLow:'Деревья с наименьшим числом плодов',settings:'Настройки',close:'Закрыть',
  inCap1:'Знайте каждое дерево.',inCap2:'Считайте каждый плод.',inTitle:'С возвращением, Лейла',inSub:'Ваш сад, дерево за деревом.',inEmail:'Эл. почта',inPw:'Пароль',signIn:'Войти',signing:'Вход…',inDemo:'Демо-аккаунт. Просто нажмите «Войти».',
  c1T:'Каждое дерево на карте',c1P:'Цвет сравнивает число плодов на дереве со средним по саду. Нажмите на блок, затем на любое дерево.',c2T:'Сезон в одной цифре',c2P:'Ожидаемый урожай по всему саду обновляется после каждого скана. Ниже — то, что требует внимания.',c3T:'Сканы и отчёты',c3P:'В «Сканах» — каждый проезд трактора. В «Отчётах» прогноз урожая можно скачать в PDF или Excel для покупателя.',
  tOf:'Шаг {i} из {n}',tNext:'Далее',tSkip:'Пропустить',tDone:'Начать',introL:'Знакомство',replay:'Показать тур снова',signOut:'Выйти',
@@ -521,7 +546,7 @@ ru:{navAria:'Основные разделы',attribPilot:'Эталонный с
  prevT:'Предыдущее дерево в ряду',nextT:'Следующее дерево в ряду',copyId:'Копировать ID',copied:'{id} скопирован',openPhoto:'Увеличить фото',
  noTreeH:'Здесь нет дерева',noTreeP:'Не найдено ни в июльском, ни в октябрьском скане. Добавлено в список на подсадку.',height:'высота',canopy:'ширина кроны',rowAvg:'среднее по ряду',
  missH:'Пропавшие или сухие деревья',missSub:'{p}% мест под деревья · не найдены в двух сканах',missPer:'По блокам',dlReplant:'Список на подсадку',
- lFruit:'Плоды',lJuly:'Июль',lMiss:'Пропавшие',layersAria:'Слой карты',legFruit:'Плодов на дерево относительно среднего по саду ({n})',legJuly:'Завязей в июле относительно среднего ({n})',legLo:'на 15%+ меньше',legHi:'на 15%+ больше',legMiss:'{n} пропавших или сухих деревьев',
+ lFruit:'Плоды',lJuly:'Июль',scanAria:'Скан',sJul:'Июль',sOct:'Октябрь',lMiss:'Пропавшие',layersAria:'Слой карты',legFruit:'Плодов на дерево относительно среднего по саду ({n})',legJuly:'Завязей в июле относительно среднего ({n})',legLo:'на 15%+ меньше',legHi:'на 15%+ больше',legMiss:'{n} пропавших или сухих деревьев',
  zin:'Приблизить',zout:'Отдалить',zfit:'Показать весь сад',mapAria:'Спутниковая карта сада. Каждая точка — дерево. Блоки и деревья есть и в панели справа; приближайте кнопками + и −.',zoomed:'Приближено. Теперь нажмите на дерево.',
  scansH:'Сканы',scansSub:'Каждый проезд трактора, новые сверху. Нажмите на строку, чтобы открыть результат на карте.',thDate:'Дата',thBlocks:'Блоки',thDriver:'Водитель',thTrees:'Деревья',thArea:'Площадь',thTime:'Время',thStatus:'Статус',
  uploading:'Загрузка · {p}%',processed:'Готово',today:'Сегодня',dur:'{h} ч {m} мин',durM:'{m} мин',readySoon:'Результат будет готов примерно через 10 минут',
@@ -533,7 +558,7 @@ ru:{navAria:'Основные разделы',attribPilot:'Эталонный с
  replantSub:'{n} деревьев · {s}',andMore:'и ещё {n}',dataSub:'{n} строк, по одной на дерево',preview:'Первые 20 строк',allBlocksL:'все блоки',blocksL:'блоки {b}',blockL:'блок {b}',thTreeId:'ID дерева',thRow:'Ряд',thTree:'Дерево',
  fwL:'Средний вес плода',fwHint:'По этому весу считаются тонны.',fwToast:'Ожидаемый урожай теперь {n} т',team:'Команда',rOwner:'Владелец',rAgro:'Агроном',rDriver:'Водитель',
  tU:'т',haU:'га',gU:'г',kgU:'кг',block:'Блок',rowN:'Ряд {r}',rowTree:'Ряд {r} · Дерево {k}',photoCap:'Рамками отмечены плоды, найденные моделью Trsee.',photoAlt:'Фото скана дерева {id}, найденные плоды в рамках'},
-en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba',attribProc:'Procedural backdrop (offline)',skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Tree ID: B03-R04-T012',qAria:'Find a tree',qNone:'No tree “{q}”. Format: B03-R04-T012',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
+en:{sHint:'Type it in plain words: “missing trees in block 3”, “block 4 row 18”, “low fruit Gala”',sUnd:'Looking for:',sAction:'Show all on the map',sTrees:'{n} trees',sTop:'Needs a look first',sTopHigh:'Most fruit',sMissOne:'missing',sFruit:'{n} fruit',sShown:'{n} trees marked on the map',pMiss:'Missing trees',pLow:'Low-fruit trees',pHigh:'High-fruit trees',sRow:'Row {r}',viewAria:'View',viewSimple:'Simple',viewDetailed:'Detailed',navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba',attribProc:'Procedural backdrop (offline)',skip:'Skip to content',nOrchard:'Orchard',nScans:'Scans',nReports:'Reports',liveDot:'A scan is uploading',qPh:'Search: block, row, missing trees…',qAria:'Find a tree',qNone:'Nothing found for “{q}”.',sLow:'Trees with the least fruit',settings:'Settings',close:'Close',
  inCap1:'Know every tree.',inCap2:'Count every fruit.',inTitle:'Welcome back, Leyla',inSub:'Your orchard, tree by tree.',inEmail:'Email',inPw:'Password',signIn:'Sign in',signing:'Signing in…',inDemo:'Demo account. Just press Sign in.',
  c1T:'Every tree on the map',c1P:'Colour compares fruit per tree with the orchard average. Click a block, then any tree.',c2T:'The season in one number',c2P:'Expected harvest for the whole orchard, updated after every scan. Below it: places that need a look.',c3T:'Scans and reports',c3P:'Scans lists every tractor run. In Reports you download the harvest forecast as PDF or Excel for buyers.',
  tOf:'Step {i} of {n}',tNext:'Next',tSkip:'Skip',tDone:'Start',introL:'Intro',replay:'Show the tour again',signOut:'Sign out',
@@ -551,7 +576,7 @@ en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba
  prevT:'Previous tree in row',nextT:'Next tree in row',copyId:'Copy ID',copied:'{id} copied',openPhoto:'Enlarge photo',
  noTreeH:'No tree here',noTreeP:'Not found in the July or October scan. It is on the replant list.',height:'height',canopy:'canopy width',rowAvg:'row average',
  missH:'Missing or dead trees',missSub:'{p}% of tree spots · not found in two scans',missPer:'By block',dlReplant:'Replant list',
- lFruit:'Fruit',lJuly:'July',lMiss:'Missing trees',layersAria:'Map layer',legFruit:'Fruit per tree vs orchard average ({n})',legJuly:'July fruitlets vs orchard average ({n})',legLo:'15%+ less',legHi:'15%+ more',legMiss:'{n} missing or dead trees',
+ lFruit:'Fruit',lJuly:'July',scanAria:'Scan',sJul:'July',sOct:'October',lMiss:'Missing trees',layersAria:'Map layer',legFruit:'Fruit per tree vs orchard average ({n})',legJuly:'July fruitlets vs orchard average ({n})',legLo:'15%+ less',legHi:'15%+ more',legMiss:'{n} missing or dead trees',
  zin:'Zoom in',zout:'Zoom out',zfit:'Show whole orchard',mapAria:'Satellite map of the orchard. Each dot is a tree. Blocks and trees are also in the side panel; zoom with + and −.',zoomed:'Zoomed in. Now click a tree.',
  scansH:'Scans',scansSub:'Every tractor run, newest first. Click a row to see the result on the map.',thDate:'Date',thBlocks:'Blocks',thDriver:'Driver',thTrees:'Trees',thArea:'Area',thTime:'Time',thStatus:'Status',
  uploading:'Uploading · {p}%',processed:'Ready',today:'Today',dur:'{h} h {m} min',durM:'{m} min',readySoon:'Results in about 10 minutes',
@@ -564,6 +589,7 @@ en:{navAria:'Main sections',attribPilot:'Reference satellite · pilot site, Quba
  fwL:'Average fruit weight',fwHint:'Tonnes are calculated with this weight.',fwToast:'Expected harvest is now {n} t',team:'Team',rOwner:'Owner',rAgro:'Agronomist',rDriver:'Driver',
  tU:'t',haU:'ha',gU:'g',kgU:'kg',block:'Block',rowN:'Row {r}',rowTree:'Row {r} · Tree {k}',photoCap:'Boxes mark the fruit the Trsee model found.',photoAlt:'Scan photo of tree {id}, detected fruit boxed'}};
 let lang='az';try{lang=localStorage.getItem('trsee-simple-lang')||'az'}catch(e){}
+{const q=new URLSearchParams(location.search).get('lang');if(q)lang=q}
 if(!I18N[lang])lang='az';
 const T=(k,v={})=>(I18N[lang][k]??I18N.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
 const LOC={az:'az-Latn-AZ',ru:'ru-RU',en:'en-GB'};
@@ -576,7 +602,7 @@ const dt=s=>s==='Today'?T('today'):s.replace(/\b[A-Z][a-z]{2}\b/,m=>MON[lang].sp
 const rowsLabel=rows=>{const run=rows.every((r,i)=>!i||r===rows[i-1]+1);return T('rowsWord',{r:run&&rows.length>2?`${rows[0]}–${rows[rows.length-1]}`:rows.join(T('and'))})};
 
 /* ---------- state ---------- */
-let view='orchard',layer='fruit';
+let view='orchard',layer='fruit',scanPick='oct';
 let lvl={k:'farm'}; // {k:'farm'} | {k:'block',b} | {k:'tree',t} | {k:'missing'}
 const selRow={};
 BL.forEach(b=>selRow[b.n]=b.weak[0]||Math.ceil(b.rows/2));
@@ -624,6 +650,7 @@ function draw(){if(!vw||!cx)return;const c=cx;
   c.fillStyle=layer==='july'?ramp(((near?t.july:t.js)-farmJul)/farmJul):ramp(((near?t.f:t.fs)-farmPer)/farmPer);
   c.globalAlpha=(focusB&&t.b!==focusB)?.35:(c.fillStyle===NEUTRAL?.55:1);c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
  c.globalAlpha=1;
+ if(searchHL){c.lineWidth=2;for(const t of trees){if(!searchHL.has(t.id)||!inBlock(t))continue;const x=TX+t.x*S,y=TY+t.y*S;if(x<-10||y<-10||x>vw+10||y>vh+10)continue;const rr=Math.max(rad+2.5,4.5);c.strokeStyle='#fff';c.beginPath();c.arc(x,y,rr,0,7);c.stroke();c.strokeStyle='#14201A';c.lineWidth=1;c.beginPath();c.arc(x,y,rr+1.5,0,7);c.stroke();c.lineWidth=2}}
  TrseeFields.drawFieldPolygons(c,BL,TX,TY,S,{fill:null,stroke:'rgba(255,255,255,.7)',lineWidth:1.5});
  if(focusB){const b=BL[focusB-1];if(b.poly)TrseeFields.drawFieldPolygons(c,[b],TX,TY,S,{fill:null,stroke:'#fff',lineWidth:3});else{const q=bboxOf(b);c.strokeStyle='#fff';c.lineWidth=3;c.strokeRect(TX+q.x0*S,TY+q.y0*S,(q.x1-q.x0)*S,(q.y1-q.y0)*S)}
   if(lvl.k==='block'&&layer!=='missing'){const r=selRow[b.n],rt=b.trees.filter(t=>t.row===r&&inBlock(t));if(rt.length){const xs=rt.map(t=>TX+t.x*S),ys=rt.map(t=>TY+t.y*S),w=Math.max(6,RS*S*.8);c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([4,3]);c.strokeRect(Math.min(...xs)-w/2,Math.min(...ys)-6,w,Math.max(...ys)-Math.min(...ys)+12);c.setLineDash([])}}}
@@ -666,12 +693,16 @@ cv.onpointerup=e=>{pts.delete(e.pointerId);if(moved>=6||pts.size)return;const r=
 cv.onpointercancel=e=>pts.delete(e.pointerId);
 cv.onpointerleave=()=>{$('#hov').style.display='none';if(hovT){hovT=null;draw()}};
 
-function setLayer(l){layer=l;$$('#layers [data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===l));
+function setLayer(l){layer=l;if(l!=='missing')scanPick=l==='july'?'jul':'oct';
+ $$('#layers [data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===(l==='missing'?'missing':'fruit')));
+ $$('#scanSeg [data-scan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scan===scanPick));
  const sm=$('[data-showmiss]');if(sm){sm.textContent=T(l==='missing'?'hideMissing':'showMissing');sm.setAttribute('aria-pressed',l==='missing')}
  const rh=`<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="ends"><span>${T('legLo')}</span><span>${T('legHi')}</span></div>`;
  $('#legend').innerHTML=l==='missing'?`<span style="display:flex;align-items:center;gap:8px"><span class="flag" style="width:10px;height:10px"></span><b style="margin:0">${T('legMiss',{n:totalMiss})}</b></span>`:`<b>${T(l==='july'?'legJuly':'legFruit',{n:l==='july'?farmJul:farmPer})}</b>${rh}`;
  draw()}
-$$('#layers [data-layer]').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
+// What to show (fruit or missing trees) and which scan (July or October) are separate choices
+$$('#layers [data-show]').forEach(b=>b.onclick=()=>setLayer(b.dataset.show==='missing'?'missing':scanPick==='jul'?'july':'fruit'));
+$$('#scanSeg [data-scan]').forEach(b=>b.onclick=()=>{scanPick=b.dataset.scan;setLayer(layer==='missing'?'missing':scanPick==='jul'?'july':'fruit')});
 
 /* ---------- side panel: farm -> block -> tree ---------- */
 function setLvl(n,refocus=true){lvl=n;
@@ -686,8 +717,8 @@ function renderRail(){const rail=$('#rail');let body='',foot='';
  if(lvl.k==='farm'){const TT=farmTons(),JT=julyTons();
   const issues=BL.filter(b=>b.weak.length).sort((a,b)=>rowGap(b,b.weak)-rowGap(a,a.weak));
   body=`${head(null,`Quba Orchard · ${T('farmMeta',{ha:nf(totalHa,1),n:BL.length})}`)}
-  <div class="hero"><h1 class="lbl" id="railTitle">${T('expH')}</h1><div class="big">${nf(TT)}<small>${T('tU')}</small></div><div class="sub">${T('range',{lo:nf(TT*.92),hi:nf(TT*1.08)})}</div>
-   <details class="how"><summary>${T('howT')}<span class="sp">${T('julyWas',{t:nf(JT)})}</span></summary><p>${T('howP1')}</p><p>${T('howP2',{g:fw})}</p><p>${T('howP3')}</p></details></div>
+  <div class="hero"><h1 class="lbl" id="railTitle">${T('expH')}</h1><div class="big">${nf(TT)}<small>${T('tU')}</small></div><div class="sub">${T('range',{lo:nf(TT*.92),hi:nf(TT*1.08)})}<br>${T('julyWas',{t:nf(JT)})}</div>
+   <details class="how"><summary>${T('howT')}<span class="sp" aria-hidden="true"></span></summary><p>${T('howP1')}</p><p>${T('howP2',{g:fw})}</p><p>${T('howP3')}</p></details></div>
   <h2 class="secH"><span>${T('issuesH')}<span class="n">${issues.length+1}</span></span></h2>
   <div class="list">${issues.map(b=>`<button class="item" data-issue="${b.n}"><span class="ic">${IC.warn}</span><span class="tx"><b>${T('block')} ${b.n}, ${rowsLabel(b.weak).toLocaleLowerCase(LOC[lang])}</b><span>${T('issLess',{p:rowGap(b,b.weak)})}</span></span>${IC.chev}</button>`).join('')}
    <button class="item" data-missing><span class="ic grey">${IC.tree}</span><span class="tx"><b>${T('issMissT',{n:totalMiss})}</b><span>${T('issMissS')}</span></span>${IC.chev}</button></div>
@@ -762,21 +793,46 @@ function openViewer(t,src){$('#vTitle').textContent=t.id;$('#vSub').textContent=
 $$('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('#setBtn').onclick=()=>{renderSettings();$('#settings').showModal()};
-function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');$('#team').innerHTML=TEAM.map(([i,n,r])=>`<div><span class="av">${i}</span><b>${n}</b><span class="chip ${r==='rOwner'?'':'blue'}">${T(r)}</span></div>`).join('')}
+// Drivers added in the Detailed view's settings (kept in this browser under trsee-drivers) show here too
+function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');let drv=[];try{drv=JSON.parse(localStorage.getItem('trsee-drivers')||'[]');if(!Array.isArray(drv))drv=[]}catch(e){}
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const all=TEAM.concat(drv.map(d=>[String(d.name||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(),d.name,'rDriver']));
+ $('#team').innerHTML=all.map(([i,n,r])=>`<div><span class="av">${esc(i)}</span><b>${esc(n)}</b><span class="chip ${r==='rOwner'?'':'blue'}">${T(r)}</span></div>`).join('')}
 $('#fw').oninput=e=>{fw=+e.target.value;$('#fwV').textContent=fw+' '+T('gU')};
 $('#fw').onchange=()=>{toast(T('fwToast',{n:nf(farmTons())}));renderRail();draw();if(view==='reports')renderReports()};
 
-/* ---------- search ---------- */
 const lowest=trees.filter(t=>!t.miss).sort((a,b)=>a.f-b.f).slice(0,4);
-function showSugg(err){const g=$('#sugg');g.innerHTML=(err?`<div class="err">${err}</div>`:'')+`<div class="h">${T('sLow')}</div>`+lowest.map(t=>`<button role="option" data-id="${t.id}"><span class="mono">${t.id}</span><span class="mut">${t.f}</span></button>`).join('');g.classList.add('on');
- g.querySelectorAll('[data-id]').forEach(b=>b.onmousedown=e=>{e.preventDefault();openTreeById(b.dataset.id)})}
-function openTreeById(id){const t=trees.find(x=>x.id===id);if(!t)return;$('#sugg').classList.remove('on');$('#q').blur();go('orchard');setLvl({k:'tree',t})}
+function openTreeById(id){const t=trees.find(x=>x.id===id);if(t)SEARCH_OPEN(t)}
+const SEARCH_ESC=esc,SEARCH_NUM=n=>nf(n),SEARCH_NONE=q=>T('qNone',{q:esc(q)});
+function SEARCH_OPEN(t){if(!t)return;$('#sugg').classList.remove('on');$('#q').blur();go('orchard');setLvl({k:'tree',t})}
+function SEARCH_SHOW(r){go('orchard');const bs=r.block!=null?[r.block]:r.blocks;
+ if(bs&&bs.length===1){if(r.row!=null)selRow[bs[0]]=r.row;setLvl({k:'block',b:bs[0]})}else if(r.problem==='missing')setLvl({k:'missing'});else setLvl({k:'farm'});
+ if(r.problem==='missing'&&layer!=='missing')setLayer('missing');else if(r.problem!=='missing'&&layer==='missing')setLayer(scanPick==='jul'?'july':'fruit');draw()}
+/* ---------- search: plain words for blocks, rows and problems, tree codes still work (shared/tree-search.js) ---------- */
+let searchHL=null,searchLast=null;const QUICK=['pMiss','pLow','pHigh'],PROB={missing:'pMiss',low:'pLow',high:'pHigh'};
+const treeOpt=t=>`<button role="option" data-id="${t.id}"><span class="mono">${t.id}</span><span class="mut">${t.miss?T('sMissOne'):T('sFruit',{n:t.f})}</span></button>`;
+function showSugg(){const g=$('#sugg'),q=$('#q').value.trim();let h='';searchLast=null;
+ if(!q)h=`<div class="h">${T('sHint')}</div><div class="qQuick">${QUICK.map(k=>`<button type="button" data-fill="${SEARCH_ESC(T(k))}">${T(k)}</button>`).join('')}</div><div class="h">${T('sLow')}</div>`+lowest.map(treeOpt).join('');
+ else{const r=TrseeSearch.run(q,{trees,blocks:BL,farmPer});
+  if(r.empty||r.badBlock!=null||!r.matches.length)h=`<div class="err">${SEARCH_NONE(q)}</div><div class="h">${T('sHint')}</div>`;
+  else{searchLast=r;const chips=[];if(r.block!=null)chips.push(T('block')+' '+r.block);if(r.variety)chips.push(SEARCH_ESC(r.variety));if(r.row!=null)chips.push(T('sRow',{r:r.row}));if(r.problem)chips.push(T(PROB[r.problem]));
+   h=`<div class="h qUnd">${T('sUnd')} ${chips.map(c=>`<span class="qChip">${c}</span>`).join('')}</div>`+
+    (r.matches.length>1?`<button type="button" class="qAct" data-act><span>${T('sAction')}</span><span class="mut">${T('sTrees',{n:SEARCH_NUM(r.matches.length)})}</span></button>`:'')+
+    `<div class="h">${T(r.problem==='high'?'sTopHigh':'sTop')}</div>`+r.ranked.slice(0,6).map(treeOpt).join('')}}
+ g.innerHTML=h;g.classList.add('on');
+ g.querySelectorAll('[data-id]').forEach(b=>b.onmousedown=e=>{e.preventDefault();SEARCH_OPEN(trees.find(x=>x.id===b.dataset.id))});
+ g.querySelectorAll('[data-fill]').forEach(b=>b.onmousedown=e=>{e.preventDefault();$('#q').value=b.dataset.fill;showSugg()});
+ g.querySelectorAll('[data-act]').forEach(b=>b.onmousedown=e=>{e.preventDefault();applySearch(searchLast)})}
+// "Show all on the map": mark every match, move to the block or row it names, switch to missing trees when asked
+function applySearch(r){if(!r)return;searchHL=new Set(r.matches.map(t=>t.id));$('#sugg').classList.remove('on');$('#q').blur();SEARCH_SHOW(r);toast(T('sShown',{n:SEARCH_NUM(r.matches.length)}))}
 $('#q').onfocus=()=>showSugg();$('#q').onblur=()=>$('#sugg').classList.remove('on');
+$('#q').oninput=()=>{if(!$('#q').value.trim()&&searchHL){searchHL=null;draw()}showSugg()};
 $('#q').onkeydown=e=>{if(e.key==='Escape'){e.target.blur();return}
- if(e.key==='ArrowDown'){e.preventDefault();$('#sugg [data-id]')?.focus();return}
- if(e.key!=='Enter')return;const m=e.target.value.match(/(\d+)\D+(\d+)\D+(\d+)/);const t=m&&trees.find(t=>t.b===+m[1]&&t.row===+m[2]&&t.k===+m[3]);
- if(t)openTreeById(t.id);else showSugg(T('qNone',{q:esc(e.target.value)}))};
-$('#sugg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id){e.preventDefault();openTreeById(e.target.dataset.id)}});
+ if(e.key==='ArrowDown'){e.preventDefault();$('#sugg button')?.focus();return}
+ if(e.key!=='Enter')return;e.preventDefault();showSugg();const r=searchLast;if(!r)return;
+ if(r.matches.length===1)SEARCH_OPEN(r.matches[0]);else applySearch(r)};
+$('#sugg').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const b=e.target;if(b.dataset.id){e.preventDefault();SEARCH_OPEN(trees.find(x=>x.id===b.dataset.id))}else if(b.dataset.fill!=null){e.preventDefault();$('#q').value=b.dataset.fill;$('#q').focus();showSugg()}else if(b.dataset.act!=null){e.preventDefault();applySearch(searchLast)}});
+
 
 /* ---------- scans ---------- */
 const durT=m=>m<60?T('durM',{m}):T('dur',{h:m/60|0,m:String(m%60).padStart(2,'0')});
@@ -879,6 +935,8 @@ $('#coach').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagatio
 addEventListener('resize',()=>{drawIntro();if($('#coach').classList.contains('on'))stepCoach()});
 $('#replay').onclick=()=>{$('#settings').close();startCoach()};
 $('#signOut').onclick=()=>{$('#settings').close();showIntro(true)};
+// Simple / Detailed switch: open the other view signed in, in the same language
+$('#toDetailed').onclick=e=>{e.preventDefault();location.href='../web-dashboard/index.html?intro=0&lang='+lang};
 
 document.addEventListener('keydown',e=>{if(view!=='orchard'||document.querySelector('dialog[open]'))return;const tag=document.activeElement.tagName;
  if(e.key==='Escape'&&tag!=='INPUT'){if(lvl.k==='tree')setLvl({k:'block',b:lvl.t.b});else if(lvl.k!=='farm')setLvl({k:'farm'})}
