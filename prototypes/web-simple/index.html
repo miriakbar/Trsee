@@ -92,7 +92,7 @@ main{overflow:hidden;position:relative}
 #map.pt{cursor:pointer}
 #map:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:0}
 .mapCtl{position:absolute;display:flex;gap:var(--s2);z-index:2}
-.mapCtl.tl{top:var(--s4);left:var(--s4)}
+.mapCtl.tl{top:var(--s4);left:var(--s4);right:var(--s4);flex-wrap:wrap;pointer-events:none}.mapCtl.tl>*{pointer-events:auto}.mapCtl .seg[hidden]{display:none}
 .mapCtl.br{right:var(--s4);bottom:var(--s4);flex-direction:column;background:#fff;border-radius:var(--r2);box-shadow:var(--e1);padding:var(--s1);gap:2px}
 .mapCtl.br .ib{color:var(--ink)}
 .mapCtl .seg{background:rgba(255,255,255,.96);box-shadow:var(--e1);padding:4px}
@@ -292,7 +292,7 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
  .inForm{padding:var(--s6) var(--s5) var(--s8);justify-content:flex-start}
 }
 /* phones get the Simple view only */
-@media (max-width:640px){.viewSeg{display:none}}
+@media (max-width:640px){.viewSeg{display:none}.hint{display:none}}
 @media print{
  body{display:block;overflow:visible;background:#fff}
  .top,#v-orchard,#v-scans,.repGrid>div:first-child,.toast,#intro,#coach{display:none!important}
@@ -350,7 +350,9 @@ dialog::backdrop{background:rgba(20,32,26,.45)}
   <div class="mapWrap">
    <canvas id="map" tabindex="0" role="img" data-t-aria="mapAria" aria-label=""></canvas>
    <div class="mapCtl tl"><div class="seg" role="group" id="layers" data-t-aria="layersAria" aria-label="">
-    <button data-layer="fruit" data-t="lFruit">Meyvə</button><button data-layer="july" data-t="lJuly">İyul</button><button data-layer="missing" data-t="lMiss">İtkin ağaclar</button>
+    <button data-show="fruit" data-t="lFruit">Meyvə</button><button data-show="missing" data-t="lMiss">İtkin ağaclar</button>
+   </div><div class="seg" role="group" id="scanSeg" data-t-aria="scanAria" aria-label="">
+    <button data-scan="jul" data-t="sJul">İyul</button><button data-scan="oct" data-t="sOct">Oktyabr</button>
    </div></div>
    <div class="hint" id="hint" data-t="mapHint"></div>
    <div class="legend" id="legend" aria-live="polite"></div>
@@ -496,7 +498,7 @@ az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətraflı',navAria:'
  prevT:'Cərgədə əvvəlki ağac',nextT:'Cərgədə növbəti ağac',copyId:'ID-ni kopyala',copied:'{id} kopyalandı',openPhoto:'Fotonu böyüt',
  noTreeH:'Bu yerdə ağac yoxdur',noTreeP:'İyul və oktyabr skanlarında burada ağac tapılmayıb. Yenidən əkin siyahısına əlavə edilib.',height:'hündürlük',canopy:'çətir eni',rowAvg:'cərgə ortalaması',
  missH:'İtkin və ya quru ağaclar',missSub:'Ağac yerlərinin {p}%-i · iki skanda tapılmayıb',missPer:'Bloklar üzrə',dlReplant:'Yenidən əkin siyahısı',
- lFruit:'Meyvə',lJuly:'İyul',lMiss:'İtkin ağaclar',layersAria:'Xəritə qatı',legFruit:'Ağac başına meyvə, bağ ortalaması ({n}) ilə müqayisədə',legJuly:'İyulda meyvəcik, bağ ortalaması ({n}) ilə müqayisədə',legLo:'15%+ az',legHi:'15%+ çox',legMiss:'{n} itkin və ya quru ağac',
+ lFruit:'Meyvə',lJuly:'İyul',scanAria:'Skan',sJul:'İyul',sOct:'Oktyabr',lMiss:'İtkin ağaclar',layersAria:'Xəritə qatı',legFruit:'Ağac başına meyvə, bağ ortalaması ({n}) ilə müqayisədə',legJuly:'İyulda meyvəcik, bağ ortalaması ({n}) ilə müqayisədə',legLo:'15%+ az',legHi:'15%+ çox',legMiss:'{n} itkin və ya quru ağac',
  zin:'Yaxınlaşdır',zout:'Uzaqlaşdır',zfit:'Bütün bağı göstər',mapAria:'Bağın peyk xəritəsi. Hər nöqtə bir ağacdır. Blok və ağaclar sağdakı paneldə də var; + və − düymələri ilə yaxınlaşdırın.',zoomed:'Yaxınlaşdırıldı. İndi ağaca basın.',
  scansH:'Skanlar',scansSub:'Traktorun hər gedişi, ən yenisi yuxarıda. Nəticəni xəritədə görmək üçün sətrə basın.',thDate:'Tarix',thBlocks:'Bloklar',thDriver:'Sürücü',thTrees:'Ağac',thArea:'Sahə',thTime:'Müddət',thStatus:'Status',
  uploading:'Yüklənir · {p}%',processed:'Hazırdır',today:'Bu gün',dur:'{h} saat {m} dəq',durM:'{m} dəq',readySoon:'Nəticə təxminən 10 dəqiqəyə hazır olacaq',
@@ -526,7 +528,7 @@ ru:{viewAria:'Вид',viewSimple:'Простой',viewDetailed:'Подробны
  prevT:'Предыдущее дерево в ряду',nextT:'Следующее дерево в ряду',copyId:'Копировать ID',copied:'{id} скопирован',openPhoto:'Увеличить фото',
  noTreeH:'Здесь нет дерева',noTreeP:'Не найдено ни в июльском, ни в октябрьском скане. Добавлено в список на подсадку.',height:'высота',canopy:'ширина кроны',rowAvg:'среднее по ряду',
  missH:'Пропавшие или сухие деревья',missSub:'{p}% мест под деревья · не найдены в двух сканах',missPer:'По блокам',dlReplant:'Список на подсадку',
- lFruit:'Плоды',lJuly:'Июль',lMiss:'Пропавшие',layersAria:'Слой карты',legFruit:'Плодов на дерево относительно среднего по саду ({n})',legJuly:'Завязей в июле относительно среднего ({n})',legLo:'на 15%+ меньше',legHi:'на 15%+ больше',legMiss:'{n} пропавших или сухих деревьев',
+ lFruit:'Плоды',lJuly:'Июль',scanAria:'Скан',sJul:'Июль',sOct:'Октябрь',lMiss:'Пропавшие',layersAria:'Слой карты',legFruit:'Плодов на дерево относительно среднего по саду ({n})',legJuly:'Завязей в июле относительно среднего ({n})',legLo:'на 15%+ меньше',legHi:'на 15%+ больше',legMiss:'{n} пропавших или сухих деревьев',
  zin:'Приблизить',zout:'Отдалить',zfit:'Показать весь сад',mapAria:'Спутниковая карта сада. Каждая точка — дерево. Блоки и деревья есть и в панели справа; приближайте кнопками + и −.',zoomed:'Приближено. Теперь нажмите на дерево.',
  scansH:'Сканы',scansSub:'Каждый проезд трактора, новые сверху. Нажмите на строку, чтобы открыть результат на карте.',thDate:'Дата',thBlocks:'Блоки',thDriver:'Водитель',thTrees:'Деревья',thArea:'Площадь',thTime:'Время',thStatus:'Статус',
  uploading:'Загрузка · {p}%',processed:'Готово',today:'Сегодня',dur:'{h} ч {m} мин',durM:'{m} мин',readySoon:'Результат будет готов примерно через 10 минут',
@@ -556,7 +558,7 @@ en:{viewAria:'View',viewSimple:'Simple',viewDetailed:'Detailed',navAria:'Main se
  prevT:'Previous tree in row',nextT:'Next tree in row',copyId:'Copy ID',copied:'{id} copied',openPhoto:'Enlarge photo',
  noTreeH:'No tree here',noTreeP:'Not found in the July or October scan. It is on the replant list.',height:'height',canopy:'canopy width',rowAvg:'row average',
  missH:'Missing or dead trees',missSub:'{p}% of tree spots · not found in two scans',missPer:'By block',dlReplant:'Replant list',
- lFruit:'Fruit',lJuly:'July',lMiss:'Missing trees',layersAria:'Map layer',legFruit:'Fruit per tree vs orchard average ({n})',legJuly:'July fruitlets vs orchard average ({n})',legLo:'15%+ less',legHi:'15%+ more',legMiss:'{n} missing or dead trees',
+ lFruit:'Fruit',lJuly:'July',scanAria:'Scan',sJul:'July',sOct:'October',lMiss:'Missing trees',layersAria:'Map layer',legFruit:'Fruit per tree vs orchard average ({n})',legJuly:'July fruitlets vs orchard average ({n})',legLo:'15%+ less',legHi:'15%+ more',legMiss:'{n} missing or dead trees',
  zin:'Zoom in',zout:'Zoom out',zfit:'Show whole orchard',mapAria:'Satellite map of the orchard. Each dot is a tree. Blocks and trees are also in the side panel; zoom with + and −.',zoomed:'Zoomed in. Now click a tree.',
  scansH:'Scans',scansSub:'Every tractor run, newest first. Click a row to see the result on the map.',thDate:'Date',thBlocks:'Blocks',thDriver:'Driver',thTrees:'Trees',thArea:'Area',thTime:'Time',thStatus:'Status',
  uploading:'Uploading · {p}%',processed:'Ready',today:'Today',dur:'{h} h {m} min',durM:'{m} min',readySoon:'Results in about 10 minutes',
@@ -582,7 +584,7 @@ const dt=s=>s==='Today'?T('today'):s.replace(/\b[A-Z][a-z]{2}\b/,m=>MON[lang].sp
 const rowsLabel=rows=>{const run=rows.every((r,i)=>!i||r===rows[i-1]+1);return T('rowsWord',{r:run&&rows.length>2?`${rows[0]}–${rows[rows.length-1]}`:rows.join(T('and'))})};
 
 /* ---------- state ---------- */
-let view='orchard',layer='fruit';
+let view='orchard',layer='fruit',scanPick='oct';
 let lvl={k:'farm'}; // {k:'farm'} | {k:'block',b} | {k:'tree',t} | {k:'missing'}
 const selRow={};
 BL.forEach(b=>selRow[b.n]=b.weak[0]||Math.ceil(b.rows/2));
@@ -672,12 +674,16 @@ cv.onpointerup=e=>{pts.delete(e.pointerId);if(moved>=6||pts.size)return;const r=
 cv.onpointercancel=e=>pts.delete(e.pointerId);
 cv.onpointerleave=()=>{$('#hov').style.display='none';if(hovT){hovT=null;draw()}};
 
-function setLayer(l){layer=l;$$('#layers [data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===l));
+function setLayer(l){layer=l;if(l!=='missing')scanPick=l==='july'?'jul':'oct';
+ $$('#layers [data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===(l==='missing'?'missing':'fruit')));
+ $$('#scanSeg [data-scan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scan===scanPick));$('#scanSeg').hidden=l==='missing';
  const sm=$('[data-showmiss]');if(sm){sm.textContent=T(l==='missing'?'hideMissing':'showMissing');sm.setAttribute('aria-pressed',l==='missing')}
  const rh=`<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="ends"><span>${T('legLo')}</span><span>${T('legHi')}</span></div>`;
  $('#legend').innerHTML=l==='missing'?`<span style="display:flex;align-items:center;gap:8px"><span class="flag" style="width:10px;height:10px"></span><b style="margin:0">${T('legMiss',{n:totalMiss})}</b></span>`:`<b>${T(l==='july'?'legJuly':'legFruit',{n:l==='july'?farmJul:farmPer})}</b>${rh}`;
  draw()}
-$$('#layers [data-layer]').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
+// What to show (fruit or missing trees) and which scan (July or October) are separate choices; missing trees have no scan choice
+$$('#layers [data-show]').forEach(b=>b.onclick=()=>setLayer(b.dataset.show==='missing'?'missing':scanPick==='jul'?'july':'fruit'));
+$$('#scanSeg [data-scan]').forEach(b=>b.onclick=()=>setLayer(b.dataset.scan==='jul'?'july':'fruit'));
 
 /* ---------- side panel: farm -> block -> tree ---------- */
 function setLvl(n,refocus=true){lvl=n;
