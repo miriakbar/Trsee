@@ -25,6 +25,7 @@
   blockquote { margin: 1em 0; padding: 4px 16px; border-left: 4px solid #E36F1E; background: #fff; }
   hr { border: 0; border-top: 1px solid #E2DED3; margin: 2em 0; }
   .error { color: #A33; }
+  main img { display: block; max-width: 100%; height: auto; border-radius: 8px; margin: 16px 0 4px; }
 </style>
 </head>
 <body>
@@ -43,6 +44,9 @@ function inline(s, base) {
   var codes = [];
   s = s.replace(/`([^`]+)`/g, function (_, c) { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
   s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
+    return '<img src="' + new URL(src, base).href + '" alt="' + alt + '">';
+  });
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
     var url = href.charAt(0) === "#" || /^[a-z]+:/i.test(href) ? href : new URL(href, base).href;
     var ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : "";
