@@ -129,6 +129,10 @@ main{overflow:hidden;position:relative}
 .how summary .sp::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 4px;transition:transform .15s}
 .how[open] summary .sp::after{transform:rotate(-135deg);margin-top:3px}
 .how p{padding:0 var(--s4) var(--s3);font-size:13px;color:var(--mut)}
+.how[open] summary{border-radius:var(--r2) var(--r2) 0 0;box-shadow:inset 0 -1px 0 var(--line);margin-bottom:var(--s3)}
+.how p:last-child{padding-bottom:var(--s4)}
+.how summary:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.hero .sub{line-height:1.6}
 .secH{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);font:600 15px Inter;margin:var(--s8) 0 var(--s3)}
 .secH .n{font-size:12px;font-weight:700;background:var(--pt);color:var(--pTxt);border-radius:999px;padding:1px 8px;margin-left:var(--s1)}
 .secH .h{font-size:12px;font-weight:500;color:var(--mut)}
@@ -698,8 +702,8 @@ function renderRail(){const rail=$('#rail');let body='',foot='';
  if(lvl.k==='farm'){const TT=farmTons(),JT=julyTons();
   const issues=BL.filter(b=>b.weak.length).sort((a,b)=>rowGap(b,b.weak)-rowGap(a,a.weak));
   body=`${head(null,`Quba Orchard · ${T('farmMeta',{ha:nf(totalHa,1),n:BL.length})}`)}
-  <div class="hero"><h1 class="lbl" id="railTitle">${T('expH')}</h1><div class="big">${nf(TT)}<small>${T('tU')}</small></div><div class="sub">${T('range',{lo:nf(TT*.92),hi:nf(TT*1.08)})}</div>
-   <details class="how"><summary>${T('howT')}<span class="sp">${T('julyWas',{t:nf(JT)})}</span></summary><p>${T('howP1')}</p><p>${T('howP2',{g:fw})}</p><p>${T('howP3')}</p></details></div>
+  <div class="hero"><h1 class="lbl" id="railTitle">${T('expH')}</h1><div class="big">${nf(TT)}<small>${T('tU')}</small></div><div class="sub">${T('range',{lo:nf(TT*.92),hi:nf(TT*1.08)})}<br>${T('julyWas',{t:nf(JT)})}</div>
+   <details class="how"><summary>${T('howT')}<span class="sp" aria-hidden="true"></span></summary><p>${T('howP1')}</p><p>${T('howP2',{g:fw})}</p><p>${T('howP3')}</p></details></div>
   <h2 class="secH"><span>${T('issuesH')}<span class="n">${issues.length+1}</span></span></h2>
   <div class="list">${issues.map(b=>`<button class="item" data-issue="${b.n}"><span class="ic">${IC.warn}</span><span class="tx"><b>${T('block')} ${b.n}, ${rowsLabel(b.weak).toLocaleLowerCase(LOC[lang])}</b><span>${T('issLess',{p:rowGap(b,b.weak)})}</span></span>${IC.chev}</button>`).join('')}
    <button class="item" data-missing><span class="ic grey">${IC.tree}</span><span class="tx"><b>${T('issMissT',{n:totalMiss})}</b><span>${T('issMissS')}</span></span>${IC.chev}</button></div>
