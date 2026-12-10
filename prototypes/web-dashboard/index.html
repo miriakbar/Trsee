@@ -378,6 +378,23 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 #blkTableCard{overflow:auto}
 .sbFold.hidden{display:none}
 .pageLead{display:none}
+/* settings: add a tractor driver */
+.drvForm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,.8fr);gap:12px;padding:6px 20px 16px;border-bottom:1px solid var(--line)}
+.drvForm[hidden]{display:none}
+.drvForm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.drvForm input,.drvForm select{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:15px;font-weight:400}
+.drvForm input:focus,.drvForm select:focus{outline:2px solid var(--g);outline-offset:0;border-color:var(--g)}
+.drvForm .drvHint,.drvForm .drvErr,.drvForm .row{grid-column:1/-1;margin:0}
+.drvForm .drvHint{font-size:13px;color:var(--mut)}
+.drvForm .drvErr{font-size:13px;color:var(--warnTxt);font-weight:600}
+.drvForm .drvErr:empty{display:none}
+#addDrvBtn[hidden]{display:none}
+#team .drvRm{color:var(--warnTxt);font-weight:600}
+#team td.r{white-space:nowrap}
+#p-settings .grid2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+@media(max-width:1100px){#p-settings .grid2{grid-template-columns:1fr!important}}
+@media(max-width:720px){.drvForm{grid-template-columns:1fr}}
+
 #ovBlocks td,#blkTbl td{white-space:nowrap}
 @media(max-width:1100px){.ovTop,.ovMain{grid-template-columns:1fr}}
 
@@ -515,7 +532,15 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   <!-- settings -->
   <section class="page" id="p-settings">
    <div class="grid2" style="grid-template-columns:1fr 1fr">
-    <div class="card"><div class="ch" style="padding-bottom:6px"><h3 data-t="team">Team</h3><button class="link" id="invite" data-t="invite">Invite</button></div>
+    <div class="card"><div class="ch" style="padding-bottom:6px"><h3 data-t="team">Team</h3><div class="row" style="gap:16px"><button class="link" id="invite" data-t="invite">Invite</button><button type="button" class="btn sec" id="addDrvBtn" style="height:34px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span data-t="addDriver">Add driver</span></button></div></div>
+     <form class="drvForm" id="drvForm" hidden novalidate>
+      <label><span data-t="dName">Full name</span><input id="drvName" autocomplete="off" maxlength="60"></label>
+      <label><span data-t="dPhone">Phone</span><input id="drvPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="+994 50 000 00 00"></label>
+      <label><span data-t="dTractor">Tractor</span><select id="drvTr"><option>TR-A01</option><option>TR-A02</option></select></label>
+      <p class="drvHint" data-t="dHint">The driver installs nothing.</p>
+      <p class="drvErr" id="drvErr" role="alert"></p>
+      <div class="row" style="gap:8px"><button type="submit" class="btn" data-t="dSave">Add</button><button type="button" class="btn sec" id="drvCancel" data-t="dCancel">Cancel</button></div>
+     </form>
      <table class="tbl" id="team"></table></div>
     <div class="card" style="padding:16px 20px">
      <h3 style="font:600 15px Inter;margin-bottom:14px" data-t="unitsLang">Units and language</h3>
@@ -738,7 +763,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  footnote:'Ton hesabı meyvə başına {g} q və kameradan gizli qalan meyvələr üçün 1,22 əmsalı ilə aparılır. Əmsal 40 ağacda əl ilə sayımla yoxlanılıb.',
  blkReport:'Blok {n} hesabatı',fptL:'ağac başına meyvə',missTrees:'itkin ağac',replantSub:'{n} ağac · {s}',thTreeId:'Ağac ID',andMore:'və daha {n}',
  dataSub:'{n} sətir · hər ağaca bir',preview26:'İlk 26 sətrin önizləməsi',downloading:'Yüklənir…',printPdf:'PDF kimi saxlamaq üçün çap pəncərəsi açılır',
- csvXl:'CSV kimi yükləndi, Excel-də açılır',dlDone:'Hesabat yükləndi',saved:'Hesabat saxlanıldı',cancelled:'Yükləmə ləğv edildi',team:'Komanda',invite:'Dəvət et',
+ csvXl:'CSV kimi yükləndi, Excel-də açılır',dlDone:'Hesabat yükləndi',saved:'Hesabat saxlanıldı',cancelled:'Yükləmə ləğv edildi',addDriver:'Sürücü əlavə et',dName:'Ad və soyad',dPhone:'Telefon',dTractor:'Traktor',dSave:'Əlavə et',dCancel:'Ləğv et',dHint:'Sürücünün heç nə quraşdırmasına ehtiyac yoxdur. Adı skan tarixçəsində görünəcək.',dNameErr:'Sürücünün adını yazın',dAdded:'{n} əlavə edildi',dRemoved:'{n} silindi',dRemove:'Sil',uTractor:'Traktor {t}',team:'Komanda',invite:'Dəvət et',
  unitsLang:'Vahidlər və dil',avgFw:'Orta meyvə çəkisi',usedT:'ton hesabı üçün',langL:'Dil',tourL:'Tur',replay:'Turu yenidən göstər',account:'Hesab',signOut:'Çıxış',
  thName:'Ad',thRole:'Rol',thUses:'İstifadə edir',rOwner:'Bağ sahibi',rAgro:'Aqronom',rDriver:'Sürücü',uWeb:'Veb',uPhone:'Telefon tətbiqi',uBoth:'Veb, telefon tətbiqi',
  fwToast:'Gözlənilən məhsul indi {n} t',inviteToast:'Dəvət linki kopyalandı',
@@ -786,7 +811,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  footnote:'Тонны считаются по {g} г на плод с коэффициентом 1.22 на плоды, скрытые от камеры. Коэффициент откалиброван ручным подсчётом на 40 деревьях.',
  blkReport:'Отчёт по блоку {n}',fptL:'плодов на дерево',missTrees:'пропавших деревьев',replantSub:'{n} деревьев · {s}',thTreeId:'ID дерева',andMore:'и ещё {n}',
  dataSub:'{n} строк · по одной на дерево',preview26:'Предпросмотр первых 26 строк',downloading:'Загрузка…',printPdf:'Открываем печать, чтобы сохранить PDF',
- csvXl:'Скачано в CSV, открывается в Excel',dlDone:'Отчёт скачан',saved:'Отчёт сохранён',cancelled:'Загрузка отменена',team:'Команда',invite:'Пригласить',
+ csvXl:'Скачано в CSV, открывается в Excel',dlDone:'Отчёт скачан',saved:'Отчёт сохранён',cancelled:'Загрузка отменена',addDriver:'Добавить водителя',dName:'Имя и фамилия',dPhone:'Телефон',dTractor:'Трактор',dSave:'Добавить',dCancel:'Отмена',dHint:'Водителю ничего не нужно устанавливать. Его имя появится в истории сканов.',dNameErr:'Введите имя водителя',dAdded:'Водитель {n} добавлен',dRemoved:'Водитель {n} удалён',dRemove:'Удалить',uTractor:'Трактор {t}',team:'Команда',invite:'Пригласить',
  unitsLang:'Единицы и язык',avgFw:'Средний вес плода',usedT:'для расчёта тонн',langL:'Язык',tourL:'Тур',replay:'Показать тур снова',account:'Аккаунт',signOut:'Выйти',
  thName:'Имя',thRole:'Роль',thUses:'Использует',rOwner:'Владелец',rAgro:'Агроном',rDriver:'Водитель',uWeb:'Веб',uPhone:'Приложение',uBoth:'Веб, приложение',
  fwToast:'Ожидаемый урожай теперь {n} т',inviteToast:'Ссылка-приглашение скопирована',
@@ -832,7 +857,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  footnote:'Tonnes use {g} g per fruit and a 1.22 factor for fruit hidden from the camera, calibrated with hand counts on 40 trees.',blkReport:'Block {n} report',
  fptL:'fruit per tree',missTrees:'missing trees',replantSub:'{n} trees · {s}',thTreeId:'Tree ID',andMore:'and {n} more',dataSub:'{n} rows · one per tree',
  preview26:'Preview of the first 26 rows',downloading:'Downloading…',printPdf:'Opening print to save as PDF',csvXl:'Downloaded as CSV, which opens in Excel',
- dlDone:'Report downloaded',saved:'Report saved',cancelled:'Download cancelled',team:'Team',invite:'Invite',unitsLang:'Units and language',avgFw:'Average fruit weight',
+ dlDone:'Report downloaded',saved:'Report saved',cancelled:'Download cancelled',addDriver:'Add driver',dName:'Full name',dPhone:'Phone',dTractor:'Tractor',dSave:'Add',dCancel:'Cancel',dHint:'The driver installs nothing. Their name will show in the scan history.',dNameErr:'Enter the driver\'s name',dAdded:'{n} added',dRemoved:'{n} removed',dRemove:'Remove',uTractor:'Tractor {t}',team:'Team',invite:'Invite',unitsLang:'Units and language',avgFw:'Average fruit weight',
  usedT:'used for tonnes',langL:'Language',tourL:'Tour',replay:'Show the tour again',account:'Account',signOut:'Sign out',thName:'Name',thRole:'Role',thUses:'Uses',
  rOwner:'Owner',rAgro:'Agronomist',rDriver:'Driver',uWeb:'Web',uPhone:'Phone app',uBoth:'Web, phone app',fwToast:'Expected harvest is now {n} t',
  inviteToast:'Invite link copied',
@@ -1177,7 +1202,22 @@ $('#rGo').onclick=()=>{const tpl=TPL.find(x=>x.k===rep.t);
 
 /* ---------- settings ---------- */
 const TEAM=[['LH','Leyla Həsənova','rOwner','uBoth'],['NQ','Nigar Quliyeva','rAgro','uWeb'],['EM','Elvin Məmmədov','rDriver','uPhone'],['RH','Rauf Hüseynov','rDriver','uPhone']];
-function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');$('#team').innerHTML=`<thead><tr><th>${T('thName')}</th><th>${T('thRole')}</th><th class="r">${T('thUses')}</th></tr></thead><tbody>${TEAM.map(([i,n,r,u])=>`<tr><td><div class="row" style="gap:10px"><span class="av">${i}</span><b style="font-weight:600">${n}</b></div></td><td><span class="chip ${r==='rOwner'?'':'grey'}">${T(r)}</span></td><td class="r mut">${T(u)}</td></tr>`).join('')}</tbody>`}
+/* Added drivers: prototype only, kept in this browser under trsee-drivers (the Simple view reads the same list) */
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DRV=[];try{DRV=JSON.parse(localStorage.getItem('trsee-drivers')||'[]');if(!Array.isArray(DRV))DRV=[]}catch(e){DRV=[]}
+const saveDrv=()=>{try{localStorage.setItem('trsee-drivers',JSON.stringify(DRV))}catch(e){}};
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');
+ const base=TEAM.map(([i,n,r,u])=>`<tr><td><div class="row" style="gap:10px"><span class="av">${i}</span><b style="font-weight:600">${n}</b></div></td><td><span class="chip ${r==='rOwner'?'':'grey'}">${T(r)}</span></td><td class="r mut">${T(u)}</td><td></td></tr>`).join('');
+ const added=DRV.map(d=>`<tr class="drvNew"><td><div class="row" style="gap:10px"><span class="av">${escH(initials(d.name))}</span><div><b style="font-weight:600">${escH(d.name)}</b>${d.phone?`<div class="mut" style="font-size:12px">${escH(d.phone)}</div>`:''}</div></div></td><td><span class="chip grey">${T('rDriver')}</span></td><td class="r mut">${escH(T('uTractor',{t:d.tractor}))}</td><td class="r"><button type="button" class="link drvRm" data-rm="${escH(d.id)}">${T('dRemove')}</button></td></tr>`).join('');
+ $('#team').innerHTML=`<thead><tr><th>${T('thName')}</th><th>${T('thRole')}</th><th class="r">${T('thUses')}</th><th></th></tr></thead><tbody>${base}${added}</tbody>`;
+ $$('#team [data-rm]').forEach(b=>b.onclick=()=>{const d=DRV.find(x=>x.id===b.dataset.rm);DRV=DRV.filter(x=>x.id!==b.dataset.rm);saveDrv();renderSettings();if(d)toast(T('dRemoved',{n:d.name}))})}
+function openDrvForm(on){$('#drvForm').hidden=!on;$('#addDrvBtn').hidden=on;$('#drvErr').textContent='';if(on){$('#drvName').value='';$('#drvPhone').value='';$('#drvName').focus()}}
+$('#addDrvBtn').onclick=()=>openDrvForm(true);
+$('#drvCancel').onclick=()=>openDrvForm(false);
+$('#drvForm').onsubmit=e=>{e.preventDefault();const name=$('#drvName').value.trim().replace(/\s+/g,' ');
+ if(name.length<2){$('#drvErr').textContent=T('dNameErr');$('#drvName').focus();return}
+ DRV.push({id:'d'+Date.now(),name,phone:$('#drvPhone').value.trim(),tractor:$('#drvTr').value});saveDrv();openDrvForm(false);renderSettings();toast(T('dAdded',{n:name}))};
 $('#fw').oninput=e=>{fw=+e.target.value;$('#fwV').textContent=fw+' '+T('gU')};
 $('#fw').onchange=()=>toast(T('fwToast',{n:Math.round(BL.reduce((s,b)=>s+tonsOf(b),0))}));
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

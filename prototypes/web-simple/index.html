@@ -774,7 +774,11 @@ function openViewer(t,src){$('#vTitle').textContent=t.id;$('#vSub').textContent=
 $$('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('#setBtn').onclick=()=>{renderSettings();$('#settings').showModal()};
-function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');$('#team').innerHTML=TEAM.map(([i,n,r])=>`<div><span class="av">${i}</span><b>${n}</b><span class="chip ${r==='rOwner'?'':'blue'}">${T(r)}</span></div>`).join('')}
+// Drivers added in the Detailed view's settings (kept in this browser under trsee-drivers) show here too
+function renderSettings(){$('#fwV').textContent=fw+' '+T('gU');let drv=[];try{drv=JSON.parse(localStorage.getItem('trsee-drivers')||'[]');if(!Array.isArray(drv))drv=[]}catch(e){}
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const all=TEAM.concat(drv.map(d=>[String(d.name||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(),d.name,'rDriver']));
+ $('#team').innerHTML=all.map(([i,n,r])=>`<div><span class="av">${esc(i)}</span><b>${esc(n)}</b><span class="chip ${r==='rOwner'?'':'blue'}">${T(r)}</span></div>`).join('')}
 $('#fw').oninput=e=>{fw=+e.target.value;$('#fwV').textContent=fw+' '+T('gU')};
 $('#fw').onchange=()=>{toast(T('fwToast',{n:nf(farmTons())}));renderRail();draw();if(view==='reports')renderReports()};
 
