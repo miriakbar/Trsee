@@ -358,6 +358,29 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 #shell:has(.orchardAi.open) .toast{bottom:calc(var(--orchard-ai-bar) + var(--orchard-ai-sheet) + 16px)}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .blkTableToggle{margin-bottom:12px}
+/* overview, product pass: harvest and problems first, numbers second, detail last */
+.ovTop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
+.ovTop .insight{height:100%;display:flex;flex-direction:column;padding:26px 28px}
+.ovTop .insight .v{font-size:64px;margin:12px 0 8px}
+.ovTop .insight .v small{font-size:26px}
+.ovTop .heroToolbar{margin-top:auto;padding-top:20px}
+.insight .heroToolbar button.pri{background:#fff;color:var(--g);border-color:#fff}
+.insight .heroToolbar button.pri:hover{background:#F1F7F2}
+#attCard{display:flex;flex-direction:column}
+.ovMain{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.ovMapCard{overflow:hidden}
+#ovMap{width:100%;height:388px;display:block;cursor:pointer;background:var(--bg)}
+.kpi{border-left:0;box-shadow:none}
+.kpi .l{font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
+#kpis .kpi.accent .v{color:var(--g)}
+#kpis .kpi.warn .v{color:var(--pd)}
+.statusRibbon{padding:6px 36px;min-height:0}
+#blkTableCard{overflow:auto}
+.sbFold.hidden{display:none}
+.pageLead{display:none}
+#ovBlocks td,#blkTbl td{white-space:nowrap}
+@media(max-width:1100px){.ovTop,.ovMain{grid-template-columns:1fr}}
+
 @media(max-width:1180px){.viewSeg{padding:2px}.viewSeg a[aria-current=page]{display:none}.viewSeg a{font-size:11px;padding:4px 2px}#shell{grid-template-columns:72px 1fr}:root{--sidebar-w:72px}.navStrip{grid-template-columns:1fr;gap:var(--s1)}.navStrip button span.t,.me div,.sbFold>summary span.t,.blockDataHead,.blockFilters,.orchardAiBrand span,.orchardAiNew,.sbPrimary span:last-child{display:none}.navStrip button{min-height:40px}.me{justify-content:center;padding:8px}.kpis{grid-template-columns:1fr}.blockGrid{grid-template-columns:1fr}.grid2,.bhead,.rgrid{grid-template-columns:1fr}#signin{grid-template-columns:1fr}#siArt{display:none}.pageHeader,.statusRibbon{padding-left:16px;padding-right:16px}.scanLive{display:none!important}.page{padding-left:16px;padding-right:16px}.mapTopBar{width:calc(100% - 96px)}.mapCoach{left:var(--s4);width:min(280px,calc(100% - 32px))}.orchardAi{left:72px}.orchardAiSheet{margin:0 var(--s2)}.orchardAiBar{padding:var(--s2)}}
 @media(max-width:720px){:root{--orchard-ai-sheet:min(48vh,360px)}.orchardAi{left:0;right:0}.orchardAiSheet{margin:0;border-left:0;border-right:0;border-radius:var(--radius-md) var(--radius-md) 0 0;max-height:min(52vh,420px)}.orchardAiBar{flex-wrap:wrap;align-items:stretch;gap:var(--s2);padding:var(--s2) var(--s3) max(var(--s2),env(safe-area-inset-bottom))}.orchardAiBar .chatForm{flex:1 1 100%;min-width:0;order:2}.orchardAiToggle{order:1;flex:1;min-width:0}.orchardAiToggle .t{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orchardAiHead{flex-wrap:wrap;padding:var(--s2) var(--s3)}.orchardAiNew{display:inline-flex!important;font-size:11px;padding:0 10px}.chatHints{padding:0 var(--s3) var(--s2)}.chatLog{padding:var(--s2) var(--s3)}#p-map.tp #tp{left:8px;right:8px;width:auto;top:auto;bottom:calc(var(--orchard-ai-bar) + 12px);max-height:min(40vh,320px);transform:none}.mapTopBar{width:calc(100% - 24px);left:12px;transform:none}.mapFabBar{right:10px}.mapLayerPanel{right:58px;left:10px;min-width:0;width:auto}}
 @media(max-width:480px){.orchardAiToggle .t,.orchardAiBrand span{display:none}.orchardAiGlyph{width:28px;height:28px}.orchardAiToggle{padding:4px 8px 4px 4px}.chatForm input{font-size:16px;height:var(--touch)}.chatForm button{height:var(--touch);width:var(--touch)}#shell:has(.orchardAi.open) main .page.on:not(#p-map){padding-bottom:calc(var(--orchard-ai-bar) + min(52vh,420px) + 20px)}}
@@ -411,23 +434,18 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
 
  <main id="main">
   <header class="pageHeader" id="pageHeader"></header>
-  <div class="statusRibbon" id="statusRibbon"><span class="scanLive" id="scanLive"><i></i><span data-t="actUp1">Block 1 scan uploading</span></span><button class="btn sec" style="height:34px" data-go="map" data-t="mapOpen">Open orchard map</button></div>
+  <div class="statusRibbon" id="statusRibbon"><span class="scanLive" id="scanLive"><i></i><span data-t="actUp1">Block 1 scan uploading</span></span></div>
   <!-- overview -->
   <section class="page on" id="p-overview">
-   <div class="overviewTop">
+   <div class="ovTop">
     <div class="heroBand" id="heroBand"></div>
-    <div class="kpis" id="kpis"></div>
-   </div>
-   <div class="blockStrip" id="ovBlockStrip" data-t-aria="aStrip" aria-label="Blocks at a glance"></div>
-   <div class="ovRow">
-    <div class="card" id="ovActivity" style="box-shadow:var(--shadow-sm)"></div>
-    <div class="card" id="ovRoadmap" style="box-shadow:var(--shadow-sm)"></div>
-   </div>
-   <div class="grid2">
-    <div class="card" style="overflow:hidden;box-shadow:var(--shadow-md)"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="mapOpen">Open orchard map</button></div><div class="panelNote" id="ovCap"></div><canvas id="ovMap" style="width:100%;height:380px;display:block;cursor:pointer;background:var(--bg)"></canvas></div>
     <div class="card" id="attCard"><div class="ch" style="padding-bottom:12px"><h3 data-t="needs">Needs a look</h3><span class="chip warn">3</span></div><div class="att" id="att"></div></div>
    </div>
-   <div class="card"><div class="ch" style="padding-bottom:6px"><h3 data-t="nBlocks">Blocks</h3><button class="link" data-go="blocks" data-t="allBlocks">All blocks</button></div><table class="tbl" id="ovBlocks"></table></div>
+   <div class="kpis" id="kpis"></div>
+   <div class="ovMain">
+    <div class="card"><div class="ch" style="padding-bottom:6px"><h3 data-t="nBlocks">Blocks</h3><button class="link" data-go="blocks" data-t="allBlocks">All blocks</button></div><table class="tbl" id="ovBlocks"></table></div>
+    <div class="card ovMapCard"><div class="ch"><h3 data-t="oMap">Orchard map</h3><button class="link" data-go="map" data-t="mapOpen">Open orchard map</button></div><div class="panelNote" id="ovCap"></div><canvas id="ovMap"></canvas></div>
+   </div>
   </section>
 
   <!-- map -->
@@ -463,9 +481,7 @@ main{overflow-y:auto;position:relative;background:#E8E6DF}
   <!-- blocks -->
   <section class="page" id="p-blocks">
    <p class="pageLead" data-t="pBlocks">Compare blocks at a glance, then open one for row photos and weak-spot detail.</p>
-   <div class="blockGrid" id="blockGrid"></div>
-   <button type="button" class="btn sec blkTableToggle" id="blkTableBtn" data-t="blkTableShow">Show full comparison table</button>
-   <div class="card hidden" id="blkTableCard" style="box-shadow:var(--shadow-sm)"><div class="ch" style="padding-bottom:6px"><h3 data-t="blkTable">Full comparison</h3></div><table class="tbl" id="blkTbl"></table></div>
+   <div class="card" id="blkTableCard"><table class="tbl" id="blkTbl"></table></div>
   </section>
 
   <!-- block detail -->
@@ -728,7 +744,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  fwToast:'Gözlənilən məhsul indi {n} t',inviteToast:'Dəvət linki kopyalandı',
  qaMapB:'Xəritəni yoxla',qaMapS:'Foto və saylar üçün ağaca basın',qaAlertB:'3 xəbərdarlıq',qaAlertS:'Zəif cərgələr və yenidən əkin siyahısı',qaRepB:'Hesabat paylaş',qaRepS:'Alıcılar üçün PDF və ya Excel',
  pBlocks:'Blokları bir baxışda müqayisə edin, cərgə fotoları üçün birini açın.',pScans:'Hər sətir traktorun bir gedişidir. Xəritədə əhatəni görmək üçün sətrə basın.',pReports:'Şablon seçin, parametrləri tənzimləyin, yükləyin və ya PDF kimi çap edin.',blkTable:'Tam müqayisə',repPick:'Hesabat növü',repRecent:'Son yükləmələr',
- sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaclar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'Ton iyul meyvəciklərindən hesablanır: onların 74%-i yığıma qədər ağacda qalır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, qida çatışmazlığı və zəif cərgələr skan şəkillərindən izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB və dərinlik kameraları kabinin üstündəki kronşteyndədir — sürücü yalnız “Başlat” və “Bitir” düymələrini basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Davam edir',actPub:'Blok {n} dərc edildi',actPubS:'3 okt · yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul proqnozu paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',hBlocks:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
+ sbChat:'Yeni söhbət',aiBrand:'Trsee köməkçisi',aiSub:'Son skanlarınızdan cavablar',chatPh:'Məhsul, zəif cərgələr, itkin ağaclar…',chatWelcome:'Son skanlarınıza əsasən cavab verə bilərəm — ən zəif blok, gözlənilən məhsul və ya itkin ağaclar haqqında soruşun.',chatHintWeak:'Ən zəif blok?',chatHintMiss:'İtkin ağaclar',chatHintHarv:'Gözlənilən məhsul',ovAct:'Son aktivlik',ovRoad:'Yol xəritəsi',ovRoadL:'Sonra',ovYield:'Məhsul proqnozu',ovYieldD:'Ton iyul meyvəciklərindən hesablanır: onların 74%-i yığıma qədər ağacda qalır. İcmalda önizləmə kimi göstərilir.' ,ovHealth:'Bitki sağlamlığı',ovHealthD:'Stress, qida çatışmazlığı və zəif cərgələr skan şəkillərindən izlənəcək.',ovHard:'Traktor qurğusu',ovHardD:'RGB və dərinlik kameraları kabinin üstündəki kronşteyndədir — sürücü yalnız “Başlat” və “Bitir” düymələrini basır.',actUp1:'Blok 1 skanı yüklənir',ovRoadC:'MVP · fev–mar 2027',mvpPlan:'MVP · planlaşdırılıb',kFcast:'Proqnoz (MVP önizləmə)',allScans:'Bütün skanlar',actUp:'Blok {n} skanı yüklənir',actUpS:'Elvin M. · TR-A01 · ~{m} dəq qalıb',actFly:'Davam edir',actPub:'Blok {n} dərc edildi',actPubS:'3 okt · yığımdan əvvəl · {n} ağac',actOpen:'Aç ›',actShare:'Məhsul proqnozu paylaşıldı',actShareS:'Alıcıya PDF · 6 dek',hPre:'yığımdan əvvəl skan',hFl:'meyvəcik sayı',nBlk:'{n} blok',hFpt:'{n} meyvə/ağac',hardAlt:'Bağ cərgəsində traktora quraşdırılmış RGB və dərinlik kameraları'},
  ru:{viewAria:'Вид',viewSimple:'Простой',viewDetailed:'Подробный',aFarmNav:'Навигация по саду',aPrimary:'Основные разделы',aBadge:'2 блока требуют внимания',aFind:'Найти дерево по ID',aStrip:'Обзор блоков',aMap:'Карта сада. Нажмите на дерево, чтобы открыть его.',aToggleLayers:'Показать или скрыть слои',aLayers:'Слои',aZin:'Приблизить',aZout:'Отдалить',aZfit:'Показать весь сад',aTreeDet:'Сведения о дереве',aFw:'Средний вес плода в граммах',aAiConv:'Разговор с помощником Trsee',aAiMin:'Свернуть помощника Trsee',aAiMsg:'Сообщение помощнику Trsee',aSend:'Отправить',aScanDet:'Детали скана',aPhoto:'Фото дерева',sbNew:'Новый отчёт',sbBlocks:'Данные по блокам',mapInfra:'Слои карты',mapHint:'Выберите блок на боковой панели или нажмите на зелёную полосу на карте.',coachT:'Откройте блок',coachP:'Выберите блок на боковой панели или нажмите на полосу на карте, чтобы увидеть счёт, фото и ряды.',coachSkip:'Пропустить подсказку',coachCta:'Открыть блок',skipMain:'Перейти к содержанию',seasonYear:'Год сезона',scanDate:'Дата скана',scanOct:'Скан 3 октября',scanJul:'Скан 14 июля',sbItem:'{n} плодов/дер. · 1 скан · {ha} га · {d}',mapMeta:'блоков: {n} · деревьев: {t} · {ha} га',kTreesS:'Посчитано в блоках: {n}',kMissS:'{p}% мест под деревья · список на подсадку готов',cardVs:'{p}% к саду',cardMiss:'пропавших: {n}',kGaps:'Деревья и пропуски',kGapsS:'рядов: {r} · пропавших: {m} ({p}%)',runsShown:'Показано проездов',allPasses:'Все проезды трактора',treesCov:'Охвачено деревьев',haList:'{ha} га в этом списке',inProg:'В процессе',upCloud:'Скан загружается в облако',allProc:'Все сканы в списке обработаны',attPilot:'Эталонный спутниковый снимок · аналитика по выбранным полосам',attSix:'на снимке выбрано шесть полей',attParcels:'Границы полей',attOutlines:'Контуры пилотных полей',attImagery:'Снимки',attLocal:'Локальный спутниковый снимок',attProc:'Нарисованный фон (офлайн)',nOverview:'Обзор',nMap:'Карта',nBlocks:'Блоки',nScans:'Сканы',nReports:'Отчёты',nSettings:'Настройки',setSub:'Хозяйство, команда, единицы',
  hOverview:'Обзор',hBlocks:'Блоки',hScans:'Сканы',hReports:'Отчёты',hSettings:'Настройки',sBlocks:'Последний скан каждого блока',sScans:'Все проезды трактора, новые сверху',sReports:'Выберите отчёт, проверьте, скачайте',
  signIn:'Войти',siSub:'Ваш сад, дерево за деревом.',email:'Эл. почта',pw:'Пароль',demo:'Демо-аккаунт. Просто нажмите «Войти».',signing:'Вход…',
@@ -776,7 +792,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  fwToast:'Ожидаемый урожай теперь {n} т',inviteToast:'Ссылка-приглашение скопирована',
  qaMapB:'Открыть карту',qaMapS:'Нажмите на дерево — фото и счёт',qaAlertB:'3 замечания',qaAlertS:'Слабые ряды и список подсадки',qaRepB:'Поделиться отчётом',qaRepS:'PDF или Excel для покупателей',
  pBlocks:'Сравните блоки с первого взгляда, затем откройте один для фото по рядам.',pScans:'Каждая строка — проезд трактора; нажмите, чтобы увидеть охват на карте.',pReports:'Выберите шаблон, настройте блоки и формат, скачайте или печать в PDF.',blkTable:'Полное сравнение',repPick:'Тип отчёта',repRecent:'Недавние загрузки',
- sbChat:'Новый чат',aiBrand:'Помощник Trsee',aiSub:'Ответы по последним сканам',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай',ovAct:'Недавняя активность',ovRoad:'Дорожная карта',ovRoadL:'Позже',ovYield:'Прогноз урожая',ovYieldD:'Тонны по июльской завязи: до уборки доходит 0.74. На обзоре показан как предпросмотр.',ovHealth:'Здоровье насаждений',ovHealthD:'Стресс, дефициты и слабые ряды по данным сканов.',ovHard:'Крепление на трактор',ovHardD:'RGB и глубина над кабиной — водителю достаточно «Старт» и «Стоп».',actUp1:'Скан блока 1 загружается',ovRoadC:'MVP · фев–мар 2027',mvpPlan:'MVP · в планах',kFcast:'Прогноз (предпросмотр MVP)',allScans:'Все сканы',actUp:'Скан блока {n} загружается',actUpS:'Элвин М. · TR-A01 · осталось ~{m} мин',actFly:'В пути',actPub:'Блок {n} опубликован',actPubS:'3 окт, перед уборкой · {n} деревьев',actOpen:'Открыть ›',actShare:'Оценка урожая отправлена',actShareS:'PDF покупателю · 6 дек',hPre:'скан перед уборкой',hFl:'подсчёт завязи',hBlocks:'{n} блоков',hFpt:'{n} плодов/дерево',hardAlt:'RGB- и глубинные камеры на тракторе в ряду сада'},
+ sbChat:'Новый чат',aiBrand:'Помощник Trsee',aiSub:'Ответы по последним сканам',chatPh:'Урожай, слабые ряды, пропавшие деревья…',chatWelcome:'Отвечу по последним сканам — спросите про самый слабый блок, урожай или пропавшие деревья.',chatHintWeak:'Самый слабый блок?',chatHintMiss:'Пропавшие деревья',chatHintHarv:'Ожидаемый урожай',ovAct:'Недавняя активность',ovRoad:'Дорожная карта',ovRoadL:'Позже',ovYield:'Прогноз урожая',ovYieldD:'Тонны по июльской завязи: до уборки доходит 0.74. На обзоре показан как предпросмотр.',ovHealth:'Здоровье насаждений',ovHealthD:'Стресс, дефициты и слабые ряды по данным сканов.',ovHard:'Крепление на трактор',ovHardD:'RGB и глубина над кабиной — водителю достаточно «Старт» и «Стоп».',actUp1:'Скан блока 1 загружается',ovRoadC:'MVP · фев–мар 2027',mvpPlan:'MVP · в планах',kFcast:'Прогноз (предпросмотр MVP)',allScans:'Все сканы',actUp:'Скан блока {n} загружается',actUpS:'Элвин М. · TR-A01 · осталось ~{m} мин',actFly:'В пути',actPub:'Блок {n} опубликован',actPubS:'3 окт, перед уборкой · {n} деревьев',actOpen:'Открыть ›',actShare:'Оценка урожая отправлена',actShareS:'PDF покупателю · 6 дек',hPre:'скан перед уборкой',hFl:'подсчёт завязи',nBlk:'{n} блоков',hFpt:'{n} плодов/дерево',hardAlt:'RGB- и глубинные камеры на тракторе в ряду сада'},
  en:{viewAria:'View',viewSimple:'Simple',viewDetailed:'Detailed',aFarmNav:'Farm navigation',aPrimary:'Primary',aBadge:'2 blocks need attention',aFind:'Find a tree by ID',aStrip:'Blocks at a glance',aMap:'Orchard map. Click a tree to open it.',aToggleLayers:'Toggle layers',aLayers:'Layers',aZin:'Zoom in',aZout:'Zoom out',aZfit:'Show whole farm',aTreeDet:'Tree details',aFw:'Average fruit weight in grams',aAiConv:'Trsee assistant conversation',aAiMin:'Minimize Trsee assistant',aAiMsg:'Message Trsee assistant',aSend:'Send message',aScanDet:'Scan details',aPhoto:'Tree photo',skipMain:'Skip to main content',seasonYear:'Season year',scanDate:'Scan date',scanOct:'3 Oct scan',scanJul:'14 Jul scan',sbItem:'{n} fruit/tree · 1 scan · {ha} ha · {d}',mapMeta:'{n} blocks · {t} trees · {ha} ha',kTreesS:'Counted across {n} blocks',kMissS:'{p}% of tree spots · replant ready',cardVs:'{p}% vs farm',cardMiss:'{n} missing',kGaps:'Trees & gaps',kGapsS:'{r} rows · {m} missing ({p}%)',runsShown:'Runs shown',allPasses:'All tractor passes',treesCov:'Trees covered',haList:'{ha} ha in this list',inProg:'In progress',upCloud:'Uploading scan to the cloud',allProc:'All listed scans processed',attPilot:'Reference satellite · crop analytics on selected strips',attSix:'Six fields selected on reference satellite',attParcels:'Field parcels',attOutlines:'Pilot field outlines',attImagery:'Imagery',attLocal:'Local satellite photo',attProc:'Procedural backdrop (offline)',nOverview:'Overview',nMap:'Map',nBlocks:'Blocks',nScans:'Scans',nReports:'Reports',nSettings:'Settings',setSub:'Farm, team, units',
  hOverview:'Overview',hBlocks:'Blocks',hScans:'Scans',hReports:'Reports',hSettings:'Settings',sBlocks:'Latest scan of each block',sScans:'Every tractor run, newest first',sReports:'Pick a report, check the preview, download',
  signIn:'Sign in',siSub:'Your orchard, tree by tree.',email:'Email',pw:'Password',demo:'Demo account. Just press Sign in.',signing:'Signing in…',
@@ -823,7 +839,7 @@ const I18N={az:{viewAria:'Görünüş',viewSimple:'Sadə',viewDetailed:'Ətrafl�
  qaMapB:'Inspect the map',qaMapS:'Tap any tree for photos and counts',qaAlertB:'3 alerts',qaAlertS:'Weak rows and replant list',qaRepB:'Share a report',qaRepS:'PDF or Excel for buyers',
  pBlocks:'Compare blocks at a glance, then open one for row photos and weak-spot detail.',pScans:'Each row is one tractor pass — open it to see coverage on the farm map.',pReports:'Choose a template, tune blocks and format, then download or print to PDF.',blkTable:'Full comparison',repPick:'Report type',repRecent:'Recent downloads',
  sbNew:'New report',sbChat:'New chat',sbBlocks:'Block data',mapInfra:'Map layers',mapHint:'Select a block from the sidebar, or tap a green strip on the map.',coachT:'Open a block',coachP:'Pick a block in the sidebar, or tap a strip on the map for counts, photos, and rows.',coachSkip:'Skip tutorial',coachCta:'Open block',
- aiBrand:'Trsee assistant',aiSub:'Answers from your latest scans',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I pull answers from your latest scans — try weakest block, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest',ovAct:'Latest activity',ovRoad:'Roadmap',ovRoadL:'Later',ovYield:'Yield prediction',ovYieldD:'Tonnes from July fruitlets, 0.74 of which reach harvest. Shown on the Overview as a preview.',ovHealth:'Crop health monitoring',ovHealthD:'Stress, nutrient gaps, and weak rows from scan imagery.',ovHard:'Tractor rig',ovHardD:'RGB + depth cameras on a roof bracket — driver only taps Start and End.',actUp1:'Block 1 scan uploading',ovRoadC:'MVP · Feb–Mar 2027',mvpPlan:'MVP · planned',kFcast:'Forecast (MVP preview)',allScans:'All scans',actUp:'Block {n} scan uploading',actUpS:'Elvin M. · TR-A01 · ~{m} min left',actFly:'In flight',actPub:'Block {n} published',actPubS:'3 Oct pre-harvest · {n} trees',actOpen:'Open ›',actShare:'Harvest estimate shared',actShareS:'PDF to buyer · 6 Dec',hPre:'pre-harvest scan',hFl:'fruitlet count',hBlocks:'{n} blocks',hFpt:'{n} fruit/tree',hardAlt:'RGB and depth cameras mounted on a farm tractor in an orchard row'}};
+ aiBrand:'Trsee assistant',aiSub:'Answers from your latest scans',chatPh:'Ask about yield, weak rows, missing trees…',chatWelcome:'I pull answers from your latest scans — try weakest block, expected harvest, or missing trees.',chatHintWeak:'Weakest block?',chatHintMiss:'Missing trees',chatHintHarv:'Expected harvest',ovAct:'Latest activity',ovRoad:'Roadmap',ovRoadL:'Later',ovYield:'Yield prediction',ovYieldD:'Tonnes from July fruitlets, 0.74 of which reach harvest. Shown on the Overview as a preview.',ovHealth:'Crop health monitoring',ovHealthD:'Stress, nutrient gaps, and weak rows from scan imagery.',ovHard:'Tractor rig',ovHardD:'RGB + depth cameras on a roof bracket — driver only taps Start and End.',actUp1:'Block 1 scan uploading',ovRoadC:'MVP · Feb–Mar 2027',mvpPlan:'MVP · planned',kFcast:'Forecast (MVP preview)',allScans:'All scans',actUp:'Block {n} scan uploading',actUpS:'Elvin M. · TR-A01 · ~{m} min left',actFly:'In flight',actPub:'Block {n} published',actPubS:'3 Oct pre-harvest · {n} trees',actOpen:'Open ›',actShare:'Harvest estimate shared',actShareS:'PDF to buyer · 6 Dec',hPre:'pre-harvest scan',hFl:'fruitlet count',nBlk:'{n} blocks',hFpt:'{n} fruit/tree',hardAlt:'RGB and depth cameras mounted on a farm tractor in an orchard row'}};
 let lang='en';try{lang=localStorage.getItem('trsee-web-lang')||'en'}catch(e){}
 {const q=new URLSearchParams(location.search).get('lang');if(q)lang=q}if(!I18N[lang])lang='en';
 // Phones get the Simple view only: send them there with the same ?intro / ?lang
@@ -858,7 +874,7 @@ function setPageHeader(titleKey,sub,actions=''){
 function go(p,arg){page=p;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
  $$('#nav [data-p]').forEach(b=>{const on=b.dataset.p===(p==='block'?'blocks':p);b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#meBtn').classList.toggle('on',p==='settings');
  $('#statusRibbon').classList.toggle('hidden',p==='map');
- $('#sbSearchWrap')?.classList.toggle('hidden',p!=='map');
+ $('#sbSearchWrap')?.classList.toggle('hidden',p!=='map');$('#blocksFold')?.classList.toggle('hidden',p!=='map');
  if(p==='map'){const bf=$('#blocksFold');if(bf)bf.open=true}
  $('#main').scrollTop=0;
  if(p==='overview'){const jul=season==='jul';setPageHeader('hOverview',T(jul?'ovSubJ':'ovSubO'),`<div class="seg" id="seasonSeg"><button data-s="jul" data-d="14 Jul"${season==='jul'?' class="on"':''}>${dt('14 Jul')}</button><button data-s="oct" data-d="3 Oct"${season==='oct'?' class="on"':''}>${dt('3 Oct')}</button></div>${exportBtnHtml()}`);bindSeasonSeg();renderOverview()}
@@ -912,12 +928,10 @@ function renderOverview(){
  $('#ovCap').textContent=T(jul?'ovCapJ':'ovCapO');
  $('#heroBand').innerHTML=`
  <div class="card insight"><div class="l">${jul?`${T('kFcast')} <span class="mvpBadge">${T('mvpPlan')}</span>`:T('kExp')}</div><div class="v">${Math.round(tons)}<small>${T('tU')}</small></div><div class="s">${Math.round(tons*.92)}–${Math.round(tons*1.08)} ${T('tU')} ${T('kRange')} · ${season==='oct'?T('hPre'):T('hFl')}</div>
-  <div class="meta"><span>${totalHa.toFixed(1)} ${T('haU')}</span><span>${T('hBlocks',{n:BL.length})}</span><span>${T('hFpt',{n:jul?farmJul:farmPer})}</span></div>
   <div class="heroToolbar">
-   <button type="button" data-qa="map">${T('mapOpen')}</button>
-   <button type="button" data-qa="alerts">${T('qaAlertB')}</button>
-   <button type="button" data-qa="reports">${T('qaRepB')}</button></div></div>`;
- $$('#heroBand [data-qa]').forEach(b=>b.onclick=()=>{const q=b.dataset.qa;if(q==='map')go('map');else if(q==='reports')go('reports');else $('#attCard').scrollIntoView({behavior:'smooth',block:'nearest'})});
+   <button type="button" class="pri" data-qa="reports">${T('qaRepB')}</button>
+   <button type="button" data-qa="map">${T('mapOpen')}</button></div></div>`;
+ $$('#heroBand [data-qa]').forEach(b=>b.onclick=()=>{const q=b.dataset.qa;if(q==='map')go('map');else go('reports')});
  $('#kpis').innerHTML=`
  <div class="card kpi accent"><div class="l">${T(jul?'kFruitlets':'kFruit')}</div><div class="v">${jul?farmJul:farmPer}</div><div class="s">${jul?T('kAfterDrop'):T('kSince',{p:'<span class="down">'+Math.round((farmPer/farmJul-1)*100)+'%</span>'})}</div></div>
  <div class="card kpi"><div class="l">${T('kTrees')}</div><div class="v">${fmt(totalTrees)}</div><div class="s">${T('kTreesS',{n:BL.length})}</div></div>
@@ -927,25 +941,6 @@ function renderOverview(){
  <button data-a="3"><span class="ic">${ICON.warn}</span><span><b>${T('att2')}</b><span>${T('attLess',{p:rowGap(BL[2],BL[2].weak)})}</span></span></button>
  <button data-a="m"><span class="ic" style="background:#EFECE4;color:var(--mut)">${ICON.tree}</span><span><b>${T('attMiss',{n:totalMiss})}</b><span>${T('attMissP')}</span></span></button>`;
  $$('#att [data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='m'){go('map');setLayer('missing');fit()}else{go('block',+a)}});
- $('#ovBlockStrip').innerHTML=BL.map(blockCard).join('');
- $$('#ovBlockStrip [data-b]').forEach(r=>{r.onclick=()=>go('block',+r.dataset.b)});
- bindBlockRows('#ovBlockStrip');
- const act=$('#ovActivity');
- if(act)act.innerHTML=`<div class="ch" style="padding-bottom:10px"><h3>${T('ovAct')}</h3><button class="link" data-go="scans">${T('allScans')}</button></div>
- <div class="list" style="padding:0 18px 14px">
- <button type="button" class="row click" style="width:100%;justify-content:space-between;padding:12px 0;border-top:0;border-bottom:1px solid var(--line);text-align:left" data-go="scans"><span><b style="font-weight:600">${T('actUp',{n:1})}</b><span class="mut" style="display:block;font-size:13px;margin-top:2px">${T('actUpS',{m:10})}</span></span><span class="chip">${T('actFly')}</span></button>
- <button type="button" class="row click ovActBlock" style="width:100%;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);text-align:left" data-b="3"><span><b style="font-weight:600">${T('actPub',{n:3})}</b><span class="mut" style="display:block;font-size:13px;margin-top:2px">${T('actPubS',{n:fmt(BL[2].count)})}</span></span><span class="mut">${T('actOpen')}</span></button>
- <button type="button" class="row click" style="width:100%;justify-content:space-between;padding:12px 0;text-align:left" data-go="reports"><span><b style="font-weight:600">${T('actShare')}</b><span class="mut" style="display:block;font-size:13px;margin-top:2px">${T('actShareS')}</span></span><span class="mut">›</span></button>
- </div>`;
- $$('#ovActivity .ovActBlock').forEach(b=>b.onclick=()=>go('block',+b.dataset.b));
- const road=$('#ovRoadmap');
- if(road)road.innerHTML=`<div class="ch" style="padding-bottom:10px"><h3>${T('ovRoad')}</h3><span class="chip">${T('ovRoadC')}</span></div>
- <div class="roadmap" style="padding:0 18px 16px">
- <div class="item"><span class="tag">${T('mvpPlan')}</span><div><b>${T('ovYield')}</b><span>${T('ovYieldD')}</span></div></div>
- <div class="item"><span class="tag">${T('ovRoadL')}</span><div><b>${T('ovHealth')}</b><span>${T('ovHealthD')}</span></div></div>
- <div class="item" style="flex-direction:column;align-items:stretch"><div class="row" style="align-items:flex-start"><span class="tag">MVP</span><div><b>${T('ovHard')}</b><span>${T('ovHardD')}</span></div></div>
- <div class="hardPhoto"><img src="img/tractor-camera-mount.png" alt="${T('hardAlt')}" loading="lazy" width="640" height="360"></div></div>
- </div>`;
  $('#ovBlocks').innerHTML=blockTable(true);bindBlockRows('#ovBlocks');
  paintOverviewMap();
 }
@@ -958,9 +953,9 @@ function blockTable(compact){
  <td><div class="row" style="gap:10px"><div class="bar"><i style="width:${b.per/mx*100}%;background:${p<=-5?'#E36F1E':'#2E7D4F'}"></i></div><b class="num" style="font-size:15px;width:34px">${b.per}</b></div></td>
  <td class="r"><span class="${p<=-5?'down':p>=5?'up':'mut'}" style="font-weight:600">${sgn(p)}%</span></td>
  <td class="r"><b class="num" style="font-size:15px">${Math.round(tonsOf(b))} ${T('tU')}</b></td>
- <td class="r mut">${dt(SCAN_OF[b.n])}</td>
+ ${compact?'':`<td class="r mut">${dt(SCAN_OF[b.n])}</td>`}
  ${compact?'':`<td class="r">${b.weak.length?`<span class="chip warn">${T('lowRows')}</span>`:`<span class="chip">${T('ok')}</span>`}</td>`}</tr>`}).join('');
- return`<thead><tr><th>${T('block')}</th>${compact?'':`<th class="r">${T('thHa')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thMiss')}</th>`}<th>${T('kFruit')}</th><th class="r">${T('thVs')}</th><th class="r">${T('thExp')}</th><th class="r">${T('thScanned')}</th>${compact?'':`<th class="r">${T('thStatus')}</th>`}</tr></thead><tbody>${rows}</tbody>`}
+ return`<thead><tr><th>${T('block')}</th>${compact?'':`<th class="r">${T('thHa')}</th><th class="r">${T('thTrees')}</th><th class="r">${T('thMiss')}</th>`}<th>${T('kFruit')}</th><th class="r">${T('thVs')}</th><th class="r">${T('thExp')}</th>${compact?'':`<th class="r">${T('thScanned')}</th>`}${compact?'':`<th class="r">${T('thStatus')}</th>`}</tr></thead><tbody>${rows}</tbody>`}
 function bindBlockRows(sel){$$(sel+' [data-b]').forEach(r=>{r.tabIndex=0;r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});$$(sel+' [data-th]').forEach(cv=>thumb(cv,BL[cv.dataset.th-1]))}
 function thumb(cv,b){const c=cv.getContext('2d'),kx=cv.width/(b.w+2),ky=cv.height/(b.len+6);c.drawImage(sat,(b.x+M)*PX,(b.y+M)*PX,(b.w+2)*PX,(b.len+6)*PX,0,0,cv.width,cv.height);
  b.trees.forEach(t=>{if(t.miss)return;c.fillStyle=ramp((t.fs-farmPer)/farmPer);c.fillRect((t.x-b.x)*kx-1,(t.y-b.y)*ky-1,2,2)})}
@@ -968,14 +963,8 @@ function blockCard(b){const p=pct(b.per),ton=fmt(tonsOf(b),1),flag=b.weak.length
  return`<button type="button" class="card blockCard ${flag}" data-b="${b.n}"><div class="bh"><div><b>${T('block')} ${b.n}</b><div class="mut" style="font-size:12px;margin-top:2px">${b.v}</div></div><canvas class="thumbC" width="80" height="80" data-th="${b.n}" style="width:48px;height:48px;border-radius:8px"></canvas></div>
  <div class="row" style="justify-content:space-between;align-items:baseline"><span class="num" style="font-size:26px">${ton}<small style="font-size:14px;color:var(--mut);font-weight:600"> ${T('tU')}</small></span><span class="${p<=-5?'down':'mut'}" style="font-weight:600;font-size:13px">${T('cardVs',{p:sgn(p)})}</span></div>
  <div class="meta"><span>${T('hFpt',{n:b.per})}</span><span>${T('cardMiss',{n:b.miss})}</span>${b.weak.length?`<span class="chip warn" style="height:22px;padding:0 8px">${T('lowRows')}</span>`:`<span class="chip" style="height:22px;padding:0 8px">${T('ok')}</span>`}</div></button>`}
-let blkTableOpen=false;
 function renderBlocks(){
- $('#blockGrid').innerHTML=BL.map(blockCard).join('');
- $$('#blockGrid [data-b]').forEach(r=>{r.onclick=()=>go('block',+r.dataset.b);r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}});
- bindBlockRows('#blockGrid');
- $('#blkTbl').innerHTML=blockTable(false);bindBlockRows('#blkTbl');
- $('#blkTableCard').classList.toggle('hidden',!blkTableOpen);
- const bb=$('#blkTableBtn');if(bb){bb.textContent=T(blkTableOpen?'blkTableHide':'blkTableShow');bb.onclick=()=>{blkTableOpen=!blkTableOpen;renderBlocks()}}}
+ $('#blkTbl').innerHTML=blockTable(false);bindBlockRows('#blkTbl')}
 
 /* ---------- block detail ---------- */
 let selRow=null;

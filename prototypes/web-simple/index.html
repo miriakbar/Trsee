@@ -676,14 +676,14 @@ cv.onpointerleave=()=>{$('#hov').style.display='none';if(hovT){hovT=null;draw()}
 
 function setLayer(l){layer=l;if(l!=='missing')scanPick=l==='july'?'jul':'oct';
  $$('#layers [data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===(l==='missing'?'missing':'fruit')));
- $$('#scanSeg [data-scan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scan===scanPick));$('#scanSeg').hidden=l==='missing';
+ $$('#scanSeg [data-scan]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scan===scanPick));
  const sm=$('[data-showmiss]');if(sm){sm.textContent=T(l==='missing'?'hideMissing':'showMissing');sm.setAttribute('aria-pressed',l==='missing')}
  const rh=`<div class="ramp"><i style="background:#E36F1E"></i><i style="background:#F4B27E"></i><i style="background:#F1EEE4"></i><i style="background:#9FD3A8"></i><i style="background:#3FA466"></i></div><div class="ends"><span>${T('legLo')}</span><span>${T('legHi')}</span></div>`;
  $('#legend').innerHTML=l==='missing'?`<span style="display:flex;align-items:center;gap:8px"><span class="flag" style="width:10px;height:10px"></span><b style="margin:0">${T('legMiss',{n:totalMiss})}</b></span>`:`<b>${T(l==='july'?'legJuly':'legFruit',{n:l==='july'?farmJul:farmPer})}</b>${rh}`;
  draw()}
-// What to show (fruit or missing trees) and which scan (July or October) are separate choices; missing trees have no scan choice
+// What to show (fruit or missing trees) and which scan (July or October) are separate choices
 $$('#layers [data-show]').forEach(b=>b.onclick=()=>setLayer(b.dataset.show==='missing'?'missing':scanPick==='jul'?'july':'fruit'));
-$$('#scanSeg [data-scan]').forEach(b=>b.onclick=()=>setLayer(b.dataset.scan==='jul'?'july':'fruit'));
+$$('#scanSeg [data-scan]').forEach(b=>b.onclick=()=>{scanPick=b.dataset.scan;setLayer(layer==='missing'?'missing':scanPick==='jul'?'july':'fruit')});
 
 /* ---------- side panel: farm -> block -> tree ---------- */
 function setLvl(n,refocus=true){lvl=n;
