@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/imu.schema.json",
+  "title": "One row of sensors/imu/part-NNNN.parquet (capture/1.0)",
+  "description": "Motion sensor readings from the GNSS receiver. Acceleration in m/s2, turn rate in rad/s, tractor frame (x forward, y left, z up). Optional: present only when the manifest says sensors.imu is true.",
+  "x-trsee-table": {"folder": "sensors/imu", "time_column": "t_ns", "required_file": false, "manifest_flag": "imu"},
+  "type": "object",
+  "required": ["t_ns", "ax", "ay", "az", "gx", "gy", "gz"],
+  "properties": {
+    "t_ns": {"type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000},
+    "ax": {"type": "number", "minimum": -200, "maximum": 200},
+    "ay": {"type": "number", "minimum": -200, "maximum": 200},
+    "az": {"type": "number", "minimum": -200, "maximum": 200},
+    "gx": {"type": "number", "minimum": -40, "maximum": 40},
+    "gy": {"type": "number", "minimum": -40, "maximum": 40},
+    "gz": {"type": "number", "minimum": -40, "maximum": 40}
+  }
+}

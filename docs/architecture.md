@@ -410,6 +410,8 @@ M0 and M1 are mostly embedded work; M2 and M3 are mostly data science work on re
 
 The capture bundle is the contract between the embedded engineer and the data scientist. The results bundle is the contract between the data scientist and whoever builds the backend and dashboard. Both carry a `schema_version` and are checked by a small validator script that lives in the repo and runs in CI.
 
+The full draft of both formats, with JSON Schemas, the checker script and sample folders, is in [`data-format/`](../data-format/README.md). Where it differs from the summary below, it says why.
+
 **Capture bundle (unit output, pipeline input)**
 
 ```text

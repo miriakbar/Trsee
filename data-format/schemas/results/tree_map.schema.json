@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/results/tree_map.schema.json",
+  "title": "Tree map (results/1.0)",
+  "description": "tree_map.json: the farm, its blocks, rows and every tree slot with its stable ID and position. A mapping scan produces a new version; count scans carry a copy of the version they were matched to. A slot keeps its ID forever: a missing tree keeps its slot, and a replanted tree fills it again.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "frozen_at", "source_scan_id", "farm", "blocks"],
+  "properties": {
+    "schema_version": {"const": "tree_map/1.0"},
+    "version": {"type": "integer", "minimum": 1},
+    "frozen_at": {"type": ["string", "null"], "format": "date-time", "description": "null while the map is a draft that has not been checked yet."},
+    "source_scan_id": {"type": "string", "format": "uuid"},
+    "farm": {
+      "type": "object", "additionalProperties": false,
+      "required": ["farm_id", "name", "country", "timezone", "crs"],
+      "properties": {
+        "farm_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "examples": ["quba-orchard"]},
+        "name": {"type": "string", "minLength": 1},
+        "country": {"type": "string", "pattern": "^[A-Z]{2}$", "examples": ["AZ"]},
+        "region": {"type": "string"},
+        "timezone": {"type": "string", "examples": ["Asia/Baku"], "pattern": "^[A-Za-z_]+/[A-Za-z_]+$"},
+        "crs": {"description": "Metric grid for easting and northing.", "const": "EPSG:32639"},
+        "basemap_offset_m": {
+          "description": "Shift to apply to the satellite picture so it lines up with measured trees.",
+          "type": "object", "additionalProperties": false, "required": ["east", "north"],
+          "properties": {"east": {"type": "number"}, "north": {"type": "number"}}
+        }
+      }
+    },
+    "blocks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/block"}}
+  },
+  "$defs": {
+    "lonlat": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "block": {
+      "type": "object", "additionalProperties": false,
+      "required": ["block_id", "number", "crop", "variety", "row_spacing_m", "tree_spacing_m", "numbering", "polygon", "rows"],
+      "properties": {
+        "block_id": {"type": "string", "pattern": "^B[0-9]{2}$", "examples": ["B03"]},
+        "number": {"type": "integer", "minimum": 1, "maximum": 99},
+        "crop": {"enum": ["apple", "pear", "cherry", "persimmon", "citrus", "other"]},
+        "variety": {"type": "string", "minLength": 1},
+        "planting_year": {"type": ["integer", "null"], "minimum": 1950, "maximum": 2100},
+        "row_spacing_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+        "tree_spacing_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 20},
+        "numbering": {
+          "description": "Where row 1 and tree 1 are, for example row 1 is the westmost row and tree 1 is at the south end.",
+          "type": "object", "additionalProperties": false, "required": ["row_1", "tree_1"],
+          "properties": {
+            "row_1": {"enum": ["north", "east", "south", "west"]},
+            "tree_1": {"enum": ["north", "east", "south", "west"]}
+          }
+        },
+        "polygon": {
+          "description": "Block outline as [longitude, latitude] points (WGS84). The last point repeats the first.",
+          "type": "array", "minItems": 4, "items": {"$ref": "#/$defs/lonlat"}
+        },
+        "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}}
+      }
+    },
+    "row": {
+      "type": "object", "additionalProperties": false,
+      "required": ["row_id", "number", "line", "trees"],
+      "properties": {
+        "row_id": {"type": "string", "pattern": "^B[0-9]{2}-R[0-9]{2}$", "examples": ["B03-R12"]},
+        "number": {"type": "integer", "minimum": 1, "maximum": 99},
+        "line": {"description": "Row line from tree 1 end to the far end, [longitude, latitude] points.", "type": "array", "minItems": 2, "items": {"$ref": "#/$defs/lonlat"}},
+        "trees": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tree"}}
+      }
+    },
+    "tree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tree_id", "index", "lat", "lon", "easting_m", "northing_m", "status"],
+      "properties": {
+        "tree_id": {"type": "string", "pattern": "^B[0-9]{2}-R[0-9]{2}-T[0-9]{3}$", "examples": ["B03-R12-T047"]},
+        "index": {"type": "integer", "minimum": 1, "maximum": 999},
+        "lat": {"type": "number", "minimum": -90, "maximum": 90},
+        "lon": {"type": "number", "minimum": -180, "maximum": 180},
+        "easting_m": {"type": "number", "minimum": 100000, "maximum": 900000},
+        "northing_m": {"type": "number", "minimum": 0, "maximum": 10000000},
+        "status": {
+          "description": "ok: a live tree. missing: an empty slot (the replant list). dead: trunk there, no canopy. replanted: a young tree in an old slot.",
+          "enum": ["ok", "missing", "dead", "replanted"]
+        }
+      }
+    }
+  }
+}

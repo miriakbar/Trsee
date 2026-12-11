@@ -48,6 +48,7 @@ On Windows, use `py serve.py`. The page opens at http://127.0.0.1:8000 (or the n
 | `docs/architecture.md` | End-to-end system architecture: scan process, tractor unit, cloud, data volumes, team split, milestones, interfaces, risks | GitHub renders it, diagrams included |
 | `docs/trsee-product-journey.html` | End-to-end user journey map, gap review, and screenshot walkthrough (phone + web prototypes) | Open in a browser (images in `docs/product-journey/images/`) |
 | `docs/trsee-web-simple-eval.html` | Design evaluation of the current web dashboard next to the simple version, with screenshots | Open in a browser (images in `docs/trsee-web-simple-eval/`) |
+| `data-format/` | Draft data formats: what the tractor unit records in a scan, and what the analysis hands to the cloud and dashboard. JSON Schemas, a checker script and sample Quba folders | Start with `data-format/README.md`; run `python3 check.py FOLDER` |
 | `design/brand-board/` | Brand identity v0.1: logo, colour, type, voice | Source files of a Claude design canvas (`.dc.html`); see the live board link below |
 | `design/archive/first-mockups/` | First static mockups, superseded by the prototypes | Kept for reference only |
 | `index.html`, `serve.py`, `Open Trsee …` | The hub page and the local server behind the launchers | See "Open everything on your computer" above |

@@ -1,0 +1,34 @@
+{
+  "schema_version": "results/1.0",
+  "run_id": "e2e09e96-eeb8-5d1f-9771-f8a367f34e9d",
+  "scan_id": "5f1aba11-91df-5adb-abc1-62ca2aed2ff0",
+  "farm_id": "quba-orchard",
+  "block_ids": [
+    "B03"
+  ],
+  "scan_kind": "preharvest",
+  "scan_date": "2027-10-04",
+  "tree_map_version": 1,
+  "model_version": "apple-fruit-trunk@0.4.0",
+  "pipeline_version": "0.2.0",
+  "calibration": {
+    "calibration_id": "k-golden-preharvest-2027a",
+    "k": 1.22,
+    "k_ci_low": 1.15,
+    "k_ci_high": 1.3,
+    "n_trees": 40,
+    "method": "both_sides",
+    "measured_on": {
+      "variety": "Golden Delicious",
+      "scan_kind": "preharvest",
+      "model_version": "apple-fruit-trunk@0.4.0"
+    }
+  },
+  "started_at": "2027-10-04T09:00:00Z",
+  "finished_at": "2027-10-04T09:41:00Z",
+  "status": "complete",
+  "privacy": {
+    "faces_blurred": false
+  },
+  "notes": "Sample data, cut down to 4 rows of 12 trees."
+}

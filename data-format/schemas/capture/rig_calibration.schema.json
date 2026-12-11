@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/rig_calibration.schema.json",
+  "title": "Rig calibration (capture/1.0)",
+  "description": "rig_calibration.json: a copy of the camera and antenna calibration in force for this scan. Offsets are from the GNSS antenna to each camera, in the tractor's frame: x forward, y to the left, z up, in metres.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "calibration_id", "unit_serial", "created_at", "antenna", "cameras", "check_residual_m"],
+  "properties": {
+    "schema_version": {"const": "rig_calibration/1.0"},
+    "calibration_id": {"type": "string", "pattern": "^cal-[0-9]{8}-[0-9]{2}$", "examples": ["cal-20270301-01"]},
+    "unit_serial": {"type": "string", "pattern": "^TRS-U[0-9]{3}$", "examples": ["TRS-U001"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "antenna": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model", "position"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "position": {"enum": ["cab_roof_centre", "other"]}
+      }
+    },
+    "cameras": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["camera_id", "intrinsics_source", "x_m", "y_m", "z_m", "roll_deg", "pitch_deg", "yaw_deg"],
+        "properties": {
+          "camera_id": {"type": "string", "pattern": "^(left|right)(_[a-z0-9]+)?$", "examples": ["left"]},
+          "intrinsics_source": {"enum": ["factory", "measured"]},
+          "x_m": {"type": "number", "minimum": -10, "maximum": 10},
+          "y_m": {"type": "number", "minimum": -5, "maximum": 5},
+          "z_m": {"type": "number", "minimum": -5, "maximum": 5},
+          "roll_deg": {"type": "number", "minimum": -180, "maximum": 180},
+          "pitch_deg": {"type": "number", "minimum": -90, "maximum": 90},
+          "yaw_deg": {"type": "number", "minimum": -180, "maximum": 180}
+        }
+      }
+    },
+    "check_residual_m": {
+      "description": "Result of the drive-both-ways self-test: how far apart the same trunks land from each direction. Should be under 0.10. null if the test has not been run.",
+      "type": ["number", "null"], "minimum": 0
+    }
+  }
+}

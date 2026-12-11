@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/results/tree_counts.schema.json",
+  "title": "One row of tree_counts.parquet (results/1.0)",
+  "description": "One row per tree slot per canopy face. Counts are visible fruit only. A tree's total is the sum of its faces; the hidden-fruit factor covers both hidden fruit and fruit seen from both faces.",
+  "x-trsee-table": {"file": "tree_counts.parquet", "key": ["tree_id", "side"]},
+  "type": "object",
+  "required": ["tree_id", "side", "observed", "visible_fruit", "confidence", "photo_file", "boxes_json"],
+  "properties": {
+    "tree_id": {"type": "string", "pattern": "^B[0-9]{2}-R[0-9]{2}-T[0-9]{3}$", "examples": ["B03-R12-T047"]},
+    "side": {
+      "description": "Which face of the canopy: the compass side it faces. In Quba's north-south rows that is west or east, matching the dashboard's tree panel.",
+      "enum": ["north", "east", "south", "west"]
+    },
+    "observed": {"description": "false when this face was not driven past or failed quality checks. Its counts are then null, never 0.", "type": "boolean"},
+    "visible_fruit": {"type": ["integer", "null"], "minimum": 0, "maximum": 5000},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "photo_file": {"type": ["string", "null"], "pattern": "^photos/B[0-9]{2}-R[0-9]{2}-T[0-9]{3}_(north|east|south|west)\\.jpg$", "examples": ["photos/B03-R12-T047_west.jpg"]},
+    "boxes_json": {"description": "Detection boxes on the photo, as JSON text: a list of [x, y, width, height, score] in pixels.", "type": ["string", "null"]},
+    "height_m": {"type": ["number", "null"], "minimum": 0, "maximum": 15},
+    "canopy_width_m": {"type": ["number", "null"], "minimum": 0, "maximum": 15}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"observed": {"const": false}}},
+      "then": {"properties": {"visible_fruit": {"type": "null"}, "confidence": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"observed": {"const": true}}},
+      "then": {"properties": {"visible_fruit": {"type": "integer"}, "confidence": {"type": "number"}}}
+    }
+  ]
+}

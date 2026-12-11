@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/events.schema.json",
+  "title": "One line of events.jsonl (capture/1.0)",
+  "description": "events.jsonl is a log with one JSON object per line, in time order. The unit adds a line and flushes it straight away, so after a power cut only the last line can be broken.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["t_ns", "type"],
+  "properties": {
+    "t_ns": {"type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000},
+    "type": {
+      "enum": ["start", "end", "segment_start", "segment_end", "warning", "power", "recovery"]
+    },
+    "segment_id": {"type": "string", "pattern": "^s[0-9]{3}$", "examples": ["s001"]},
+    "code": {
+      "description": "For warnings: the same problems the driver tablet shows.",
+      "enum": ["gps_lost", "gps_weak", "unit_disconnected", "storage_low", "storage_full", "too_fast", "camera_dropout", "clock_offset", "ignition_off", "power_restored"]
+    },
+    "message": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"enum": ["segment_start", "segment_end"]}}}, "then": {"required": ["segment_id"]}},
+    {"if": {"properties": {"type": {"enum": ["warning", "power"]}}}, "then": {"required": ["code"]}}
+  ]
+}

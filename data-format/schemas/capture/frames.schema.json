@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/frames.schema.json",
+  "title": "One row of segments/<segment_id>/frames.parquet (capture/1.0)",
+  "description": "Index of every video frame in a segment, for all cameras, so each frame can be matched to a position by its time.",
+  "x-trsee-table": {"file": "segments/<segment_id>/frames.parquet", "time_column": "t_ns", "per_camera": true},
+  "type": "object",
+  "required": ["t_ns", "camera_id", "frame_no"],
+  "properties": {
+    "t_ns": {"type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000},
+    "camera_id": {"type": "string", "pattern": "^(left|right)(_[a-z0-9]+)?$", "examples": ["left"]},
+    "frame_no": {"description": "Frame number inside this camera's video file, from 0.", "type": "integer", "minimum": 0},
+    "exposure_us": {"type": ["number", "null"], "minimum": 0},
+    "gain_db": {"type": ["number", "null"]}
+  }
+}

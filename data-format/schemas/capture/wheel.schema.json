@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/wheel.schema.json",
+  "title": "One row of sensors/wheel/part-NNNN.parquet (capture/1.0)",
+  "description": "Wheel-speed sensor readings. Optional: present only when the manifest says sensors.wheel is true.",
+  "x-trsee-table": {"folder": "sensors/wheel", "time_column": "t_ns", "required_file": false, "manifest_flag": "wheel"},
+  "type": "object",
+  "required": ["t_ns", "ticks", "speed_mps"],
+  "properties": {
+    "t_ns": {"type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000},
+    "ticks": {"description": "Running total of wheel pulses since Start.", "type": "integer", "minimum": 0},
+    "speed_mps": {"type": "number", "minimum": 0, "maximum": 10}
+  }
+}

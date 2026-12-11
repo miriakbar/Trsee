@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/results/qa.schema.json",
+  "title": "One row of qa.parquet (results/1.0)",
+  "description": "Quality check per row face. Faces that fail are listed for a re-drive, and their trees are greyed out on the map instead of showing low counts.",
+  "x-trsee-table": {"file": "qa.parquet", "key": ["row_id", "side"]},
+  "type": "object",
+  "required": ["row_id", "side", "passed", "observed_share", "fix_share", "speed_ok", "exposure_ok"],
+  "properties": {
+    "row_id": {"type": "string", "pattern": "^B[0-9]{2}-R[0-9]{2}$", "examples": ["B03-R12"]},
+    "side": {"enum": ["north", "east", "south", "west"]},
+    "passed": {"type": "boolean"},
+    "observed_share": {"description": "Share of tree slots in the row seen on this face.", "type": "number", "minimum": 0, "maximum": 1},
+    "fix_share": {"description": "Share of the pass with an RTK fixed or PPK position.", "type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "speed_ok": {"type": ["boolean", "null"]},
+    "exposure_ok": {"type": ["boolean", "null"]},
+    "issues": {"description": "Short codes, comma separated, for example not_driven, too_fast, backlit, dusty_lens.", "type": ["string", "null"]}
+  }
+}

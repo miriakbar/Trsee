@@ -1,0 +1,9 @@
+{"t_ns": 1822633923000000000, "type": "start"}
+{"t_ns": 1822633928000000000, "type": "segment_start", "segment_id": "s001"}
+{"t_ns": 1822633943428571429, "type": "segment_end", "segment_id": "s001"}
+{"t_ns": 1822633951428571429, "type": "segment_start", "segment_id": "s002"}
+{"t_ns": 1822633954428571429, "type": "warning", "code": "gps_weak", "message": "RTK float for 2 s"}
+{"t_ns": 1822633966857142857, "type": "segment_end", "segment_id": "s002"}
+{"t_ns": 1822633974857142857, "type": "segment_start", "segment_id": "s003"}
+{"t_ns": 1822633990285714286, "type": "segment_end", "segment_id": "s003"}
+{"t_ns": 1822633995285714286, "type": "end", "message": "driver pressed End"}

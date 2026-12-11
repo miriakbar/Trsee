@@ -1,0 +1,553 @@
+{
+  "schema_version": "tree_map/1.0",
+  "version": 1,
+  "frozen_at": "2027-03-20T12:00:00Z",
+  "source_scan_id": "124b4df2-b6d1-5af9-b1bf-c9c3cfd85c1e",
+  "farm": {
+    "farm_id": "quba-orchard",
+    "name": "Quba Orchard",
+    "country": "AZ",
+    "region": "Quba",
+    "timezone": "Asia/Baku",
+    "crs": "EPSG:32639",
+    "basemap_offset_m": {
+      "east": 0.8,
+      "north": -0.4
+    }
+  },
+  "blocks": [
+    {
+      "block_id": "B03",
+      "number": 3,
+      "crop": "apple",
+      "variety": "Golden Delicious",
+      "planting_year": 2016,
+      "row_spacing_m": 4.2,
+      "tree_spacing_m": 1.6,
+      "numbering": {
+        "row_1": "west",
+        "tree_1": "south"
+      },
+      "polygon": [
+        [
+          48.51197754,
+          41.360491
+        ],
+        [
+          48.51217861,
+          41.360491
+        ],
+        [
+          48.51217861,
+          41.36068537
+        ],
+        [
+          48.51197754,
+          41.36068537
+        ],
+        [
+          48.51197754,
+          41.360491
+        ]
+      ],
+      "rows": [
+        {
+          "row_id": "B03-R11",
+          "number": 11,
+          "line": [
+            [
+              48.51200267,
+              41.3605
+            ],
+            [
+              48.51200267,
+              41.36067637
+            ]
+          ],
+          "trees": [
+            {
+              "tree_id": "B03-R11-T001",
+              "index": 1,
+              "lat": 41.360509,
+              "lon": 48.51200267,
+              "easting_m": 291891.47,
+              "northing_m": 4581764.994,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T002",
+              "index": 2,
+              "lat": 41.3605234,
+              "lon": 48.51200267,
+              "easting_m": 291891.516,
+              "northing_m": 4581766.593,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T003",
+              "index": 3,
+              "lat": 41.36053779,
+              "lon": 48.51200267,
+              "easting_m": 291891.562,
+              "northing_m": 4581768.191,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T004",
+              "index": 4,
+              "lat": 41.36055219,
+              "lon": 48.51200267,
+              "easting_m": 291891.608,
+              "northing_m": 4581769.79,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T005",
+              "index": 5,
+              "lat": 41.36056659,
+              "lon": 48.51200267,
+              "easting_m": 291891.653,
+              "northing_m": 4581771.388,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T006",
+              "index": 6,
+              "lat": 41.36058098,
+              "lon": 48.51200267,
+              "easting_m": 291891.699,
+              "northing_m": 4581772.987,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T007",
+              "index": 7,
+              "lat": 41.36059538,
+              "lon": 48.51200267,
+              "easting_m": 291891.745,
+              "northing_m": 4581774.585,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T008",
+              "index": 8,
+              "lat": 41.36060978,
+              "lon": 48.51200267,
+              "easting_m": 291891.791,
+              "northing_m": 4581776.184,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T009",
+              "index": 9,
+              "lat": 41.36062418,
+              "lon": 48.51200267,
+              "easting_m": 291891.837,
+              "northing_m": 4581777.782,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T010",
+              "index": 10,
+              "lat": 41.36063857,
+              "lon": 48.51200267,
+              "easting_m": 291891.883,
+              "northing_m": 4581779.381,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T011",
+              "index": 11,
+              "lat": 41.36065297,
+              "lon": 48.51200267,
+              "easting_m": 291891.929,
+              "northing_m": 4581780.979,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R11-T012",
+              "index": 12,
+              "lat": 41.36066737,
+              "lon": 48.51200267,
+              "easting_m": 291891.975,
+              "northing_m": 4581782.578,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "row_id": "B03-R12",
+          "number": 12,
+          "line": [
+            [
+              48.51205294,
+              41.3605
+            ],
+            [
+              48.51205294,
+              41.36067637
+            ]
+          ],
+          "trees": [
+            {
+              "tree_id": "B03-R12-T001",
+              "index": 1,
+              "lat": 41.360509,
+              "lon": 48.51205294,
+              "easting_m": 291895.675,
+              "northing_m": 4581764.873,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T002",
+              "index": 2,
+              "lat": 41.3605234,
+              "lon": 48.51205294,
+              "easting_m": 291895.721,
+              "northing_m": 4581766.472,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T003",
+              "index": 3,
+              "lat": 41.36053779,
+              "lon": 48.51205294,
+              "easting_m": 291895.767,
+              "northing_m": 4581768.071,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T004",
+              "index": 4,
+              "lat": 41.36055219,
+              "lon": 48.51205294,
+              "easting_m": 291895.812,
+              "northing_m": 4581769.669,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T005",
+              "index": 5,
+              "lat": 41.36056659,
+              "lon": 48.51205294,
+              "easting_m": 291895.858,
+              "northing_m": 4581771.268,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T006",
+              "index": 6,
+              "lat": 41.36058098,
+              "lon": 48.51205294,
+              "easting_m": 291895.904,
+              "northing_m": 4581772.866,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T007",
+              "index": 7,
+              "lat": 41.36059538,
+              "lon": 48.51205294,
+              "easting_m": 291895.95,
+              "northing_m": 4581774.465,
+              "status": "missing"
+            },
+            {
+              "tree_id": "B03-R12-T008",
+              "index": 8,
+              "lat": 41.36060978,
+              "lon": 48.51205294,
+              "easting_m": 291895.996,
+              "northing_m": 4581776.063,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T009",
+              "index": 9,
+              "lat": 41.36062418,
+              "lon": 48.51205294,
+              "easting_m": 291896.042,
+              "northing_m": 4581777.662,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T010",
+              "index": 10,
+              "lat": 41.36063857,
+              "lon": 48.51205294,
+              "easting_m": 291896.088,
+              "northing_m": 4581779.26,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T011",
+              "index": 11,
+              "lat": 41.36065297,
+              "lon": 48.51205294,
+              "easting_m": 291896.134,
+              "northing_m": 4581780.859,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R12-T012",
+              "index": 12,
+              "lat": 41.36066737,
+              "lon": 48.51205294,
+              "easting_m": 291896.18,
+              "northing_m": 4581782.457,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "row_id": "B03-R13",
+          "number": 13,
+          "line": [
+            [
+              48.51210321,
+              41.3605
+            ],
+            [
+              48.51210321,
+              41.36067637
+            ]
+          ],
+          "trees": [
+            {
+              "tree_id": "B03-R13-T001",
+              "index": 1,
+              "lat": 41.360509,
+              "lon": 48.51210321,
+              "easting_m": 291899.88,
+              "northing_m": 4581764.753,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T002",
+              "index": 2,
+              "lat": 41.3605234,
+              "lon": 48.51210321,
+              "easting_m": 291899.926,
+              "northing_m": 4581766.351,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T003",
+              "index": 3,
+              "lat": 41.36053779,
+              "lon": 48.51210321,
+              "easting_m": 291899.972,
+              "northing_m": 4581767.95,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T004",
+              "index": 4,
+              "lat": 41.36055219,
+              "lon": 48.51210321,
+              "easting_m": 291900.017,
+              "northing_m": 4581769.548,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T005",
+              "index": 5,
+              "lat": 41.36056659,
+              "lon": 48.51210321,
+              "easting_m": 291900.063,
+              "northing_m": 4581771.147,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T006",
+              "index": 6,
+              "lat": 41.36058098,
+              "lon": 48.51210321,
+              "easting_m": 291900.109,
+              "northing_m": 4581772.745,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T007",
+              "index": 7,
+              "lat": 41.36059538,
+              "lon": 48.51210321,
+              "easting_m": 291900.155,
+              "northing_m": 4581774.344,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T008",
+              "index": 8,
+              "lat": 41.36060978,
+              "lon": 48.51210321,
+              "easting_m": 291900.201,
+              "northing_m": 4581775.942,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T009",
+              "index": 9,
+              "lat": 41.36062418,
+              "lon": 48.51210321,
+              "easting_m": 291900.247,
+              "northing_m": 4581777.541,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T010",
+              "index": 10,
+              "lat": 41.36063857,
+              "lon": 48.51210321,
+              "easting_m": 291900.293,
+              "northing_m": 4581779.139,
+              "status": "replanted"
+            },
+            {
+              "tree_id": "B03-R13-T011",
+              "index": 11,
+              "lat": 41.36065297,
+              "lon": 48.51210321,
+              "easting_m": 291900.339,
+              "northing_m": 4581780.738,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R13-T012",
+              "index": 12,
+              "lat": 41.36066737,
+              "lon": 48.51210321,
+              "easting_m": 291900.385,
+              "northing_m": 4581782.337,
+              "status": "ok"
+            }
+          ]
+        },
+        {
+          "row_id": "B03-R14",
+          "number": 14,
+          "line": [
+            [
+              48.51215348,
+              41.3605
+            ],
+            [
+              48.51215348,
+              41.36067637
+            ]
+          ],
+          "trees": [
+            {
+              "tree_id": "B03-R14-T001",
+              "index": 1,
+              "lat": 41.360509,
+              "lon": 48.51215348,
+              "easting_m": 291904.085,
+              "northing_m": 4581764.632,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T002",
+              "index": 2,
+              "lat": 41.3605234,
+              "lon": 48.51215348,
+              "easting_m": 291904.131,
+              "northing_m": 4581766.231,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T003",
+              "index": 3,
+              "lat": 41.36053779,
+              "lon": 48.51215348,
+              "easting_m": 291904.177,
+              "northing_m": 4581767.829,
+              "status": "missing"
+            },
+            {
+              "tree_id": "B03-R14-T004",
+              "index": 4,
+              "lat": 41.36055219,
+              "lon": 48.51215348,
+              "easting_m": 291904.222,
+              "northing_m": 4581769.428,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T005",
+              "index": 5,
+              "lat": 41.36056659,
+              "lon": 48.51215348,
+              "easting_m": 291904.268,
+              "northing_m": 4581771.026,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T006",
+              "index": 6,
+              "lat": 41.36058098,
+              "lon": 48.51215348,
+              "easting_m": 291904.314,
+              "northing_m": 4581772.625,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T007",
+              "index": 7,
+              "lat": 41.36059538,
+              "lon": 48.51215348,
+              "easting_m": 291904.36,
+              "northing_m": 4581774.223,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T008",
+              "index": 8,
+              "lat": 41.36060978,
+              "lon": 48.51215348,
+              "easting_m": 291904.406,
+              "northing_m": 4581775.822,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T009",
+              "index": 9,
+              "lat": 41.36062418,
+              "lon": 48.51215348,
+              "easting_m": 291904.452,
+              "northing_m": 4581777.42,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T010",
+              "index": 10,
+              "lat": 41.36063857,
+              "lon": 48.51215348,
+              "easting_m": 291904.498,
+              "northing_m": 4581779.019,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T011",
+              "index": 11,
+              "lat": 41.36065297,
+              "lon": 48.51215348,
+              "easting_m": 291904.544,
+              "northing_m": 4581780.617,
+              "status": "ok"
+            },
+            {
+              "tree_id": "B03-R14-T012",
+              "index": 12,
+              "lat": 41.36066737,
+              "lon": 48.51215348,
+              "easting_m": 291904.59,
+              "northing_m": 4581782.216,
+              "status": "ok"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

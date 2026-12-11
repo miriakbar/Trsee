@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/manifest.schema.json",
+  "title": "Trsee scan manifest (capture/1.0)",
+  "description": "manifest.json at the top of a scan folder. The unit writes it at Start and rewrites it (write to a temporary file, then rename) each time a segment closes, and once more at End. See capture-format.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "scan_id", "status", "unit_serial", "sw_version",
+    "farm_id", "block_ids", "tree_map_version", "scan_kind", "operator_id",
+    "started_at", "ended_at", "end_reason", "time_sync", "cameras", "gnss",
+    "sensors", "privacy", "segments", "files_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "capture/1.0"},
+    "scan_id": {
+      "description": "Made on the unit at Start, so it works offline. Never reused.",
+      "type": "string", "format": "uuid"
+    },
+    "status": {
+      "description": "recording: Start pressed, End not reached yet (or the power went before End and the unit has not tidied up yet). complete: ended normally. recovered: the power went during the scan and the unit tidied up after restarting.",
+      "enum": ["recording", "complete", "recovered"]
+    },
+    "unit_serial": {"type": "string", "pattern": "^TRS-U[0-9]{3}$", "examples": ["TRS-U001"]},
+    "sw_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "examples": ["0.3.2"]},
+    "farm_id": {"$ref": "#/$defs/farm_id"},
+    "block_ids": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/block_id"}
+    },
+    "tree_map_version": {
+      "description": "The frozen tree map the unit used to name rows. null for the first mapping scan of a farm.",
+      "type": ["integer", "null"], "minimum": 1
+    },
+    "scan_kind": {
+      "description": "mapping: dormant trees, to build the tree map. fruitlet: July count. preharvest: October count. test: rig checks, never shown to farm owners.",
+      "enum": ["mapping", "fruitlet", "preharvest", "test"]
+    },
+    "operator_id": {
+      "description": "Short ID of the driver, never their name. Names stay in the cloud team list, apart from scan data.",
+      "type": "string", "pattern": "^driver-[0-9]{2}$", "examples": ["driver-01"]
+    },
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": ["string", "null"], "format": "date-time"},
+    "end_reason": {
+      "description": "Why recording stopped. null while still recording.",
+      "enum": ["driver", "auto_stationary", "ignition_off", "power_loss", "storage_full", null]
+    },
+    "recovery": {
+      "description": "Only for a recovered scan: what the unit did after restarting.",
+      "type": "object", "additionalProperties": false,
+      "required": ["recovered_at", "last_data_at", "partial_segment_id"],
+      "properties": {
+        "recovered_at": {"type": "string", "format": "date-time"},
+        "last_data_at": {
+          "description": "Time of the last data that survived. ended_at is set to this.",
+          "type": "string", "format": "date-time"
+        },
+        "partial_segment_id": {
+          "description": "The segment that was open when the power went, or null if none was open.",
+          "type": ["string", "null"]
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "time_sync": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "max_offset_ms"],
+      "properties": {
+        "source": {"enum": ["gnss_pps", "ntp", "none"]},
+        "max_offset_ms": {
+          "description": "Largest gap seen between camera and GNSS clocks. The target is under 5 ms.",
+          "type": ["number", "null"], "minimum": 0
+        }
+      }
+    },
+    "cameras": {
+      "description": "Every camera that recorded. The first unit has two: left and right. The format allows a second camera on each side post (left_upper, right_upper).",
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["camera_id", "side", "model", "serial", "resolution", "fps", "codec", "orientation"],
+        "properties": {
+          "camera_id": {"$ref": "#/$defs/camera_id"},
+          "side": {
+            "description": "Which side of the tractor the camera looks at, seen from the driver's seat.",
+            "enum": ["left", "right"]
+          },
+          "model": {"type": "string", "minLength": 1},
+          "serial": {"type": "string", "minLength": 1},
+          "resolution": {"type": "string", "pattern": "^[0-9]+x[0-9]+$", "examples": ["1920x1200"]},
+          "fps": {"type": "number", "exclusiveMinimum": 0, "maximum": 120},
+          "codec": {"enum": ["h264", "h265", "lossless"]},
+          "orientation": {
+            "description": "portrait means the camera is turned on its side, as recommended in docs/field-implementation.md.",
+            "enum": ["portrait", "landscape"]
+          },
+          "height_m": {"type": "number", "minimum": 0, "maximum": 5}
+        }
+      }
+    },
+    "gnss": {
+      "type": "object", "additionalProperties": false,
+      "required": ["receiver", "corrections", "raw_log"],
+      "properties": {
+        "receiver": {"type": "string", "minLength": 1},
+        "corrections": {
+          "description": "Where live corrections came from, for example ntrip:AzPOS, base:farm, or none.",
+          "type": "string", "pattern": "^(none|ntrip:[A-Za-z0-9_-]+|base:[A-Za-z0-9_-]+)$",
+          "examples": ["ntrip:AzPOS"]
+        },
+        "raw_log": {
+          "description": "true when gnss/raw.ubx was recorded, so positions can be corrected afterwards (PPK).",
+          "type": "boolean"
+        },
+        "fix_share": {
+          "description": "Share of scan time in each fix quality. Filled in at End.",
+          "type": "object", "additionalProperties": false,
+          "required": ["fixed", "float", "none"],
+          "properties": {
+            "fixed": {"type": "number", "minimum": 0, "maximum": 1},
+            "float": {"type": "number", "minimum": 0, "maximum": 1},
+            "none": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "sensors": {
+      "description": "Optional sensors. The wheel-speed sensor may be dropped if position from the camera images turns out good enough, so it is optional here.",
+      "type": "object", "additionalProperties": false,
+      "required": ["wheel", "imu"],
+      "properties": {
+        "wheel": {"type": "boolean"},
+        "imu": {"type": "boolean"}
+      }
+    },
+    "privacy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["faces_blurred"],
+      "properties": {
+        "faces_blurred": {
+          "description": "true once people's faces in the video are blurred. Faces count as personal data and must be blurred before upload.",
+          "type": "boolean"
+        },
+        "method": {"type": ["string", "null"]}
+      }
+    },
+    "segments": {
+      "description": "One segment per alley pass, in time order. A segment is added only when it closes.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/segment"}
+    },
+    "files_sha256": {
+      "description": "Checksum of every closed file, by path inside the scan folder. Uploads are checked against these.",
+      "type": "object",
+      "propertyNames": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+$", "examples": ["segments/s001/left.svo2"]},
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$", "examples": ["64 lower-case hex characters"]}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "recording"}}},
+      "then": {"properties": {"ended_at": {"type": "null"}, "end_reason": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "complete"}}},
+      "then": {
+        "properties": {
+          "ended_at": {"type": "string"},
+          "end_reason": {"enum": ["driver", "auto_stationary", "ignition_off", "storage_full"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "recovered"}}},
+      "then": {
+        "required": ["recovery"],
+        "properties": {"ended_at": {"type": "string"}, "end_reason": {"const": "power_loss"}}
+      }
+    }
+  ],
+  "$defs": {
+    "farm_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "examples": ["quba-orchard"]},
+    "block_id": {"type": "string", "pattern": "^B[0-9]{2}$", "examples": ["B03"]},
+    "row_id": {"type": "string", "pattern": "^B[0-9]{2}-R[0-9]{2}$", "examples": ["B03-R12"]},
+    "camera_id": {"type": "string", "pattern": "^(left|right)(_[a-z0-9]+)?$", "examples": ["left"]},
+    "segment": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "segment_id", "alley", "rows_seen", "direction", "t_start_ns", "t_end_ns",
+        "complete", "mean_speed_mps", "dropped_frames", "video", "frames_file"
+      ],
+      "properties": {
+        "segment_id": {"type": "string", "pattern": "^s[0-9]{3}$", "examples": ["s001"]},
+        "alley": {
+          "description": "The alley driven. Alley B03-A12 runs between rows B03-R12 and B03-R13; A00 is outside row 1. null if the unit could not tell (for example on a first mapping scan).",
+          "type": ["string", "null"], "pattern": "^B[0-9]{2}-A[0-9]{2}$", "examples": ["B03-A12"]
+        },
+        "rows_seen": {
+          "description": "Row in view of the cameras on each side. null where there is no row (edge of the block) or the unit could not tell.",
+          "type": "object", "additionalProperties": false,
+          "required": ["left", "right"],
+          "properties": {
+            "left": {"anyOf": [{"$ref": "#/$defs/row_id"}, {"type": "null"}], "description": "a row ID like B03-R12, or null"},
+            "right": {"anyOf": [{"$ref": "#/$defs/row_id"}, {"type": "null"}], "description": "a row ID like B03-R13, or null"}
+          }
+        },
+        "direction": {"enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]},
+        "t_start_ns": {"$ref": "#/$defs/t_ns"},
+        "t_end_ns": {"$ref": "#/$defs/t_ns"},
+        "complete": {
+          "description": "false only for the segment that was open when the power went. Its files are cut short.",
+          "type": "boolean"
+        },
+        "mean_speed_mps": {"type": "number", "minimum": 0, "maximum": 10},
+        "dropped_frames": {"type": "integer", "minimum": 0},
+        "video": {
+          "description": "Video file for each camera, by camera_id.",
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/camera_id"},
+          "additionalProperties": {"type": "string", "pattern": "^segments/s[0-9]{3}/[a-z0-9_]+\\.svo2$", "examples": ["segments/s001/left.svo2"]}
+        },
+        "frames_file": {"type": "string", "pattern": "^segments/s[0-9]{3}/frames\\.parquet$", "examples": ["segments/s001/frames.parquet"]}
+      }
+    },
+    "t_ns": {
+      "description": "Nanoseconds since 1970-01-01 UTC (Unix time), GNSS-disciplined clock.",
+      "type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000
+    }
+  }
+}

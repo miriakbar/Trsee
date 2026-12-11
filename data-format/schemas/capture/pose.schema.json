@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trsee.az/schemas/capture/pose.schema.json",
+  "title": "One row of gnss/pose/part-NNNN.parquet (capture/1.0)",
+  "description": "Where the tractor was, 20 to 50 times a second. Easting and northing are in UTM zone 39N (EPSG:32639), which covers Quba. The unit writes it in parts of up to 60 seconds, so a power cut loses at most the open part. After correcting positions later (PPK), the parts are replaced by ones with the same columns and source ppk.",
+  "x-trsee-table": {"folder": "gnss/pose", "time_column": "t_ns", "required_file": true},
+  "type": "object",
+  "required": ["t_ns", "lat", "lon", "easting_m", "northing_m", "heading_deg", "speed_mps", "fix_type", "h_acc_m", "source"],
+  "properties": {
+    "t_ns": {"type": "integer", "minimum": 1500000000000000000, "maximum": 4100000000000000000},
+    "lat": {"type": "number", "minimum": -90, "maximum": 90},
+    "lon": {"type": "number", "minimum": -180, "maximum": 180},
+    "alt_m": {"type": ["number", "null"]},
+    "easting_m": {"type": "number", "minimum": 100000, "maximum": 900000},
+    "northing_m": {"type": "number", "minimum": 0, "maximum": 10000000},
+    "heading_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "speed_mps": {"type": "number", "minimum": 0, "maximum": 10},
+    "fix_type": {"enum": ["rtk_fixed", "rtk_float", "dgps", "single", "dead_reckoning", "none"]},
+    "h_acc_m": {"type": "number", "minimum": 0},
+    "source": {
+      "description": "rtk: live corrections. ppk: corrected afterwards. gnss: plain GPS. dead_reckoning: carried on from wheel and IMU under canopy. visual: worked out from the camera images, if the team chooses that over the wheel sensor.",
+      "enum": ["rtk", "ppk", "gnss", "dead_reckoning", "visual"]
+    }
+  }
+}

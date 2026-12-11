@@ -1,0 +1,61 @@
+{
+  "schema_version": "block_summary/1.0",
+  "run_id": "e2e09e96-eeb8-5d1f-9771-f8a367f34e9d",
+  "blocks": [
+    {
+      "block_id": "B03",
+      "tree_slots": 48,
+      "trees_missing": 2,
+      "trees_observed": 46,
+      "visible_fruit": 4920,
+      "visible_per_tree": 106.7,
+      "estimate": {
+        "k": 1.22,
+        "fruit_weight_g": 200,
+        "keep_rate": 1,
+        "fruit": 5990,
+        "tonnes": 1.198,
+        "tonnes_low": 1.016,
+        "tonnes_high": 1.404
+      },
+      "rows": [
+        {
+          "row_id": "B03-R11",
+          "tree_slots": 12,
+          "trees_missing": 0,
+          "trees_observed": 12,
+          "visible_fruit": 865,
+          "visible_per_tree": 72.1,
+          "qa_passed": false
+        },
+        {
+          "row_id": "B03-R12",
+          "tree_slots": 12,
+          "trees_missing": 1,
+          "trees_observed": 11,
+          "visible_fruit": 1618,
+          "visible_per_tree": 147.1,
+          "qa_passed": true
+        },
+        {
+          "row_id": "B03-R13",
+          "tree_slots": 12,
+          "trees_missing": 0,
+          "trees_observed": 12,
+          "visible_fruit": 1623,
+          "visible_per_tree": 135.2,
+          "qa_passed": true
+        },
+        {
+          "row_id": "B03-R14",
+          "tree_slots": 12,
+          "trees_missing": 1,
+          "trees_observed": 11,
+          "visible_fruit": 804,
+          "visible_per_tree": 73.1,
+          "qa_passed": false
+        }
+      ]
+    }
+  ]
+}

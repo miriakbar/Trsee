@@ -1,0 +1,113 @@
+{
+  "schema_version": "capture/1.0",
+  "scan_id": "5f1aba11-91df-5adb-abc1-62ca2aed2ff0",
+  "status": "recording",
+  "unit_serial": "TRS-U001",
+  "sw_version": "0.3.2",
+  "farm_id": "quba-orchard",
+  "block_ids": [
+    "B03"
+  ],
+  "tree_map_version": 1,
+  "scan_kind": "preharvest",
+  "operator_id": "driver-01",
+  "started_at": "2027-10-04T07:12:03Z",
+  "ended_at": null,
+  "end_reason": null,
+  "time_sync": {
+    "source": "gnss_pps",
+    "max_offset_ms": 1.8
+  },
+  "cameras": [
+    {
+      "camera_id": "left",
+      "side": "left",
+      "model": "ZED X",
+      "serial": "ZX-001",
+      "resolution": "1920x1200",
+      "fps": 15,
+      "codec": "h265",
+      "orientation": "portrait",
+      "height_m": 1.3
+    },
+    {
+      "camera_id": "right",
+      "side": "right",
+      "model": "ZED X",
+      "serial": "ZX-002",
+      "resolution": "1920x1200",
+      "fps": 15,
+      "codec": "h265",
+      "orientation": "portrait",
+      "height_m": 1.3
+    }
+  ],
+  "gnss": {
+    "receiver": "ZED-F9R",
+    "corrections": "ntrip:AzPOS",
+    "raw_log": true
+  },
+  "sensors": {
+    "wheel": true,
+    "imu": true
+  },
+  "privacy": {
+    "faces_blurred": true,
+    "method": "on-unit face detector, Gaussian blur"
+  },
+  "segments": [
+    {
+      "segment_id": "s001",
+      "alley": "B03-A11",
+      "rows_seen": {
+        "left": "B03-R11",
+        "right": "B03-R12"
+      },
+      "direction": "N",
+      "t_start_ns": 1822633928000000000,
+      "t_end_ns": 1822633943428571429,
+      "complete": true,
+      "mean_speed_mps": 1.4,
+      "dropped_frames": 0,
+      "video": {
+        "left": "segments/s001/left.svo2",
+        "right": "segments/s001/right.svo2"
+      },
+      "frames_file": "segments/s001/frames.parquet"
+    },
+    {
+      "segment_id": "s002",
+      "alley": "B03-A12",
+      "rows_seen": {
+        "left": "B03-R13",
+        "right": "B03-R12"
+      },
+      "direction": "S",
+      "t_start_ns": 1822633951428571429,
+      "t_end_ns": 1822633966857142857,
+      "complete": true,
+      "mean_speed_mps": 1.4,
+      "dropped_frames": 0,
+      "video": {
+        "left": "segments/s002/left.svo2",
+        "right": "segments/s002/right.svo2"
+      },
+      "frames_file": "segments/s002/frames.parquet"
+    }
+  ],
+  "files_sha256": {
+    "gnss/pose/part-0001.parquet": "4fc09431374cab002dcb61734541a4c08f2ce209f876b1a50454cce47d2cbff1",
+    "gnss/pose/part-0002.parquet": "364e651abfc13b939303eb6f438c5a11c55c04e9be3f65e953514e9e193d72ee",
+    "rig_calibration.json": "91547d370a1b9729226ff80eff7f4b201ffcd544727ffd24e0ac5448ba266eef",
+    "segments/s001/frames.parquet": "bdad422c68f38fac73ffc9a50107975abbecd6ab0e6645b72cecd058c74990c7",
+    "segments/s001/left.svo2": "d2b7cc341fb510de90b077f6247cdc08f438dcf0c0d618b3edcd041a7d65393e",
+    "segments/s001/right.svo2": "92aa3bc0e10a5126694c33465e9a9d3c41a21dec764cce6038cbfc90611b7ca0",
+    "segments/s002/frames.parquet": "46b7de0d4f122eaaf1437656da6bf4f2dccca81669a3a3df8d9e190d69c0c669",
+    "segments/s002/left.svo2": "4c865476dba81fe87e7a1d1a9e23a988913b25d8ff01f05e5eb89b6095033bdb",
+    "segments/s002/right.svo2": "f1caf7ab46500330ead78f6dcc64ab9d2fd27cbba816bfc197f1100bac36f963",
+    "sensors/imu/part-0001.parquet": "089f6ed411bf422b56b52f24d71d1c8a472388aad0b733db7c915cdce31e4c23",
+    "sensors/imu/part-0002.parquet": "077ba67e26d22ad1c458b1a479fe5de88c43c0cc8d4a6c703130a2ba420fcb68",
+    "sensors/wheel/part-0001.parquet": "31aa2acf48d1d1b61928a8016e7c28608cb1b5e103966150027e06eb1f16701e",
+    "sensors/wheel/part-0002.parquet": "12a2afcf6dab1f3082d84c90df4a34ef732e133d0892845e2b2e02a7572db3e5"
+  }
+}
